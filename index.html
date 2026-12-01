@@ -526,6 +526,45 @@ body.v-has-cart .wa-float{display:none!important}
 .v-flag.v-dc{left:16px;right:auto;top:16px;bottom:auto;background:rgba(255,255,255,.92);color:var(--wine);box-shadow:inset 0 0 0 1.5px var(--wine)}
 .v-more{display:flex;margin:1.1rem auto 0;min-height:46px;padding:.6rem 1.2rem;font-weight:700}
 
+
+/* v17 : colonnes 2/3/4, barre rayons une ligne, dock iOS, livraison */
+.v-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:768px){.v-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1024px){.v-cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.v-rayons{display:flex;flex-wrap:nowrap;gap:.35rem;padding:.45rem 0 .15rem;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.v-rayons::-webkit-scrollbar{display:none}
+.v-rayons .v-chip{flex:0 0 auto;white-space:nowrap;padding:.35rem .7rem;font-size:.86rem}
+.v-dock{position:fixed;left:50%;bottom:0;transform:translateX(-50%) translateY(160%);z-index:40;width:min(640px,calc(100% - 1.2rem));padding-bottom:max(.55rem,env(safe-area-inset-bottom));transition:transform .45s var(--ease)}
+.v-dock.v-show{transform:translateX(-50%) translateY(0)}
+.v-bar{position:relative;left:auto;bottom:auto;transform:none;width:100%;margin:0}
+.v-bar.v-show{transform:none}
+.v-prog{background:#fff;color:var(--ink);border-radius:16px 16px 0 0;padding:.45rem .8rem .35rem;font-size:.78rem;box-shadow:0 -8px 24px rgba(20,11,20,.12)}
+.v-prog .v-track{height:6px;border-radius:99px;background:rgba(20,11,20,.1);overflow:hidden;margin-top:.3rem}
+.v-prog .v-fill{height:100%;background:var(--tang,#E07A5F);border-radius:99px;transition:width .3s}
+.v-stk{background:#E4F3EA;color:#173326}
+.v-sugg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:.8rem}
+.v-sugg button{display:flex;gap:.4rem;align-items:center;text-align:left;border:1px solid rgba(20,11,20,.12);border-radius:14px;padding:.4rem;background:#fff;cursor:pointer;font:inherit}
+.v-sugg img{width:44px;height:44px;object-fit:cover;border-radius:8px;flex:none}
+.v-liv{border:1px solid rgba(20,11,20,.12);border-radius:16px;padding:.8rem;margin:1rem 0;display:flex;flex-direction:column;gap:.55rem}
+.v-liv legend{font-weight:700;padding:0 .3rem}
+.v-liv label{display:flex;flex-direction:column;gap:.15rem;padding:.45rem .5rem;border-radius:12px;background:rgba(20,11,20,.04);cursor:pointer}
+.v-liv label:has(input:checked){background:#F7E9DA;outline:2px solid var(--ink)}
+.v-liv small{color:var(--muted);font-size:.8rem;font-weight:400}
+.v-flag-ok{background:#E4F3EA;color:#173326}
+@media (max-width:700px){
+  .v-filtres-mob{display:none}
+  .v-prices{display:none}
+}
+.v-bar{gap:.45rem;padding:.4rem .4rem .4rem .75rem}
+.v-bar .v-wa{flex:1 1 0;min-width:0;justify-content:center}
+.v-bar .v-wa span{font-size:.7rem;line-height:1.2;text-align:center;max-width:none;white-space:normal}
+
+.v-bar .v-wa svg{width:16px;height:16px;flex:none}
+@media (max-width:430px){.v-bar .v-wa svg{display:none}.v-bar .v-wa span{font-size:.75rem;font-weight:700}}
+
+/* cacher le bouton flottant quand la barre panier est visible, pour ne pas couvrir « Commander sur WhatsApp » */
+body:has(#dock.v-show) .wa-float, html:has(.v-dock.v-show) .wa-float{opacity:0;visibility:hidden;pointer-events:none}
+
 </style>
 </head>
 <body data-badge="b">
@@ -612,9 +651,12 @@ body.v-has-cart .wa-float{display:none!important}
   <div class="v-grid" id="grid"></div>
 </main>
 
-<div class="v-bar" id="bar" aria-hidden="true">
+<div class="v-dock" id="dock" aria-hidden="true">
+  <div class="v-prog" id="barProg" hidden></div>
+  <div class="v-bar" id="bar">
   <button class="v-open" id="openCart" type="button" aria-label="Voir mon panier"><span class="v-bk" aria-hidden="true">🧺<span class="v-cnt" id="cnt">0</span></span><span class="v-tot" id="barTot">0 DH<small>Voir mon panier</small></span></button>
-  <a class="v-btn v-wa" id="barWa" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.05 2A9.9 9.9 0 0 0 3.6 17.1L2 22l5.03-1.6A9.9 9.9 0 1 0 12.05 2zm5.8 13.9c-.25.7-1.44 1.33-2 1.42-.51.07-1.16.1-1.87-.12-.44-.14-.99-.32-1.7-.63-2.98-1.29-4.93-4.3-5.08-4.49-.14-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.59-.37.79-.37h.57c.18.01.43-.07.67.51.25.59.84 2.05.92 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5l-.45.52c-.15.14-.3.3-.13.6.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.33 2.39 1.48.3.14.47.12.64-.08.17-.19.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.08.12.08.72-.17 1.41z"/></svg><span>Commander</span></a>
+  <a class="v-btn v-wa" id="barWa" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.05 2A9.9 9.9 0 0 0 3.6 17.1L2 22l5.03-1.6A9.9 9.9 0 1 0 12.05 2zm5.8 13.9c-.25.7-1.44 1.33-2 1.42-.51.07-1.16.1-1.87-.12-.44-.14-.99-.32-1.7-.63-2.98-1.29-4.93-4.3-5.08-4.49-.14-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.59-.37.79-.37h.57c.18.01.43-.07.67.51.25.59.84 2.05.92 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5l-.45.52c-.15.14-.3.3-.13.6.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.33 2.39 1.48.3.14.47.12.64-.08.17-.19.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.08.12.08.72-.17 1.41z"/></svg><span>Commander sur WhatsApp</span></a>
+  </div>
 </div>
 
 <dialog id="sheetDlg" aria-labelledby="sTitle"><div class="v-sheet" id="sheet"></div></dialog>
@@ -920,7 +962,7 @@ function list(){
   let l = visible().filter(p => (!st.r || p.r===st.r) && (!st.b || (p.prix!=null && p.prix<=st.b)) && (!q || norm(p.nom+" "+p.k+" "+ray(p.r).nom).includes(q)));
   const pv = (p,d) => p.prix==null ? d : p.prix;
   if (st.sort==="asc") l.sort((a,b)=>pv(a,1e9)-pv(b,1e9)); else if (st.sort==="desc") l.sort((a,b)=>pv(b,-1)-pv(a,-1));
-  else l.sort((a,b)=>RAYONS.indexOf(ray(a.r))-RAYONS.indexOf(ray(b.r)));
+  else l.sort((a,b)=>(b.live?1:0)-(a.live?1:0) || RAYONS.indexOf(ray(a.r))-RAYONS.indexOf(ray(b.r)));
   return l;
 }
 function actHtml(p){
@@ -935,9 +977,9 @@ function cardHtml(p,i){
     <div class="v-frame" style="--c:${r.c}">
       <button class="v-ph" data-open="${p.id}" aria-label="Voir la fiche : ${esc(p.nom)}">${k==="none"
         ? `<span class="v-none" aria-hidden="true"><span>${r.ic}</span>Photo bientôt</span>`
-        : `<img src="${thumb(p)}" alt="${esc(p.nom)}${k==="real"?" (photo réelle en boutique)":" (visuel illustratif)"}" width="400" height="500" loading="${i<4?"eager":"lazy"}" decoding="async">`}</button>
+        : `<img src="${thumb(p)}" alt="${esc(p.nom)}${k==="real"?" (photo réelle en boutique)":" (visuel illustratif)"}" width="400" height="500" loading="${i<4?"eager":"lazy"}" decoding="async"${i<4?` fetchpriority="high"`:""}>`}</button>
       <label class="v-pick"><input type="checkbox" data-pick="${p.id}" ${on?"checked":""}><span class="v-box" aria-hidden="true"></span><span class="v-pick-t">${on?"Choisi":"Choisir"}</span><span class="v-sr"> ${esc(p.nom)}</span></label>
-      ${k==="illu"?'<span class="v-flag">Visuel illustratif</span>':""}${p.dc?'<span class="v-flag v-dc">Dispo à confirmer</span>':""}
+      ${k==="illu"?'<span class="v-flag">Visuel illustratif</span>':""}${p.live&&p.stock!=null&&p.stock>0?'<span class="v-flag v-stk">'+p.stock+' en boutique</span>':""}${p.dc?'<span class="v-flag v-dc">Dispo à confirmer</span>':""}
     </div>
     <div class="v-bd"><h3>${esc(p.nom)}</h3>
       <p class="v-line">${p.prix==null?`<span class="v-price v-ask">Prix sur demande</span>`:`<span class="v-price">${p.prix}<small>&nbsp;DH</small></span>`}<span class="v-dots" aria-hidden="true"></span><span class="v-kind">${k==="real"?"Photo réelle":k==="illu"?"Illustration":"Sans photo"}</span></p>
@@ -954,7 +996,13 @@ function render(){
   if (!l.length) { $("#grid").innerHTML = `<div class="v-empty"><p>Aucun article ne correspond.</p><button class="v-btn v-ghost" id="reset">Tout afficher</button></div>`; return }
   if (grouped) {
     let i = 0;
-    $("#grid").innerHTML = RAYONS.map((r,ri) => { const items = l.filter(p=>p.r===r.id); if (!items.length) return "";
+    const bloc = (id, titre, sous, items, c) => !items.length?"":`<section class="v-rayon" aria-labelledby="rh-${id}"><header class="v-rhead" style="--c:${c||"#D9A441"}"><span class="v-num">✦</span><div><h3 id="rh-${id}">${titre}</h3><p>${sous}</p></div><span class="v-count">${items.length} article${items.length>1?"s":""}</span></header><div class="v-cards">${items.map(p=>cardHtml(p,i++)).join("")}</div></section>`;
+    const coeurs = l.filter(p=>p.coeur&&p.live);
+    const dispo = l.filter(p=>p.live);
+    const vus = new Set(dispo.map(p=>p.id));
+    $("#grid").innerHTML = bloc("coeurs","Nos coups de cœur","Une sélection que nous mettons en avant — ce ne sont pas les articles les plus vendus (aucune vente n’est encore enregistrée).", coeurs, "#D9A441")
+      + bloc("dispo","Disponible en boutique","Articles publiés, aux prix à jour de la boutique.", dispo, "#7FB7A4")
+      + RAYONS.map((r,ri) => { const items = l.filter(p=>p.r===r.id && !vus.has(p.id)); if (!items.length) return "";
       return `<section class="v-rayon" aria-labelledby="rh-${r.id}"><header class="v-rhead" style="--c:${r.c}"><span class="v-num">${String(ri+1).padStart(2,"0")}</span><div><h3 id="rh-${r.id}"><span aria-hidden="true">${r.ic}</span> ${r.nom}</h3><p>${RDESC[r.id]}</p></div><span class="v-count">${items.length} article${items.length>1?"s":""}</span></header>
         <div class="v-cards">${items.slice(0,MAXR).map(p=>cardHtml(p,i++)).join("")}</div>${items.length>MAXR?`<button class="v-btn v-ghost v-more" data-r="${r.id}" type="button">Voir les ${items.length} articles · ${r.nom} →</button>`:""}</section>` }).join("");
   } else $("#grid").innerHTML = `<div class="v-cards">${l.map(cardHtml).join("")}</div>`;
@@ -963,17 +1011,64 @@ function total(){ return Object.entries(cart).reduce((s,[id,n]) => { const p = P
 function lines(){ return Object.entries(cart).map(([id,n]) => ({p:P.find(x=>x.id===id),n})).filter(x => x.p && x.n>0) }
 function message(){
   const ls = lines(); if (!ls.length) return "Bonjour Tifawin Temara, je voudrais des informations sur vos articles.";
-  const nom = ($("#fNom")?.value||localStorage.getItem("tifawin-nom")||"").trim(), qu = ($("#fQuartier")?.value||localStorage.getItem("tifawin-quartier")||"").trim();
-  return "Salam Tifawin Temara 👋\nJe voudrais commander :\n" + ls.map(({p,n}) => p.prix==null ? `• ${n} × ${p.nom} (prix à me confirmer)` : `• ${n} × ${p.nom} (${p.prix} DH) = ${p.prix*n} DH`).join("\n") +
-    `\nTotal : ${total()} DH` + (ls.some(x=>x.p.prix==null)?" (hors articles à prix sur demande)":"") + (nom?`\nPrénom : ${nom}`:"") + (qu?`\nQuartier : ${qu}`:"") + "\nMerci !";
+  const nom = ($("#fNom")?.value||localStorage.getItem("tifawin-nom")||"").trim();
+  const tel = ($("#fTel")?.value||commande.tel||"").trim();
+  const adr = ($("#fAdresse")?.value||commande.adresse||"").trim();
+  const rep = ($("#fRepere")?.value||commande.repere||"").trim();
+  const modes = {retrait_massira:"Retrait à Massira 1, Témara (paiement à la remise)", tournee_temara:"Livraison tournée locale à Témara (paiement à la remise)", autre_ville:"Autre ville (acompte Wafacash ou Cash Plus, le reste à la remise)"};
+  let txt = "Salam Tifawin Temara,\nJe voudrais commander" + (commande.code?" (code "+commande.code+")":"") + " :\n";
+  txt += ls.map(({p,n}) => p.prix==null ? `• ${n} × ${p.nom} (prix à me confirmer)` : `• ${n} × ${p.nom} (${p.prix} DH) = ${p.prix*n} DH`).join("\n");
+  txt += `\nTotal des articles : ${total()} DH` + (ls.some(x=>x.p.prix==null)?" (hors articles à prix sur demande)":"");
+  txt += "\n"+modes[commande.mode];
+  if (commande.mode==="tournee_temara") txt += "\n"+texteFrais(LIV.frais_tournee_dh, "Frais de tournée");
+  if (commande.mode==="autre_ville") {
+    txt += "\n"+texteFrais(LIV.frais_autre_ville_dh, "Frais vers une autre ville");
+    txt += "\n"+acompteLib();
+    if (commande.paiement==="wafacash") txt += "\nJe préfère Wafacash.";
+    if (commande.paiement==="cash_plus") txt += "\nJe préfère Cash Plus.";
+  }
+  if (nom) txt += "\nPrénom : "+nom;
+  if (tel) txt += "\nTéléphone : "+tel;
+  if (adr) txt += "\nAdresse : "+adr;
+  if (rep) txt += "\nPoint de repère : "+rep;
+  txt += "\nVous pouvez me confirmer la disponibilité et le rendez-vous. Merci.";
+  return txt;
 }
 const waUrl = t => "https://wa.me/"+WA+"?text="+encodeURIComponent(t);
+const LIV = { zone_remise:"Massira 1, Témara", zone_tournee:null, frais_tournee_dh:null, frais_autre_ville_dh:null, acompte_autre_ville_dh:null, minimum_panier_dh:50, minimum_autre_ville_dh:300 };
+const commande = {
+  mode: localStorage.getItem("tifawin-liv")||"retrait_massira",
+  code: "",
+  adresse: localStorage.getItem("tifawin-adresse")||"",
+  repere: localStorage.getItem("tifawin-repere")||"",
+  tel: localStorage.getItem("tifawin-tel")||"",
+  paiement: localStorage.getItem("tifawin-paiement")||""
+};
+const minCible = () => commande.mode==="autre_ville" ? Number(LIV.minimum_autre_ville_dh||300) : Number(LIV.minimum_panier_dh||50);
+const texteFrais = (n, lib) => n==null || n==="" ? (lib+" : à confirmer ensemble, aucun montant n’est fixé pour l’instant.") : (lib+" : "+n+" DH.");
+const acompteLib = () => {
+  if (LIV.acompte_autre_ville_dh!=null) return "Acompte à envoyer : "+LIV.acompte_autre_ville_dh+" DH (Wafacash ou Cash Plus).";
+  if (LIV.frais_autre_ville_dh!=null) return "Acompte (par défaut égal aux frais de "+LIV.frais_autre_ville_dh+" DH, à confirmer) par Wafacash ou Cash Plus.";
+  return "Acompte par Wafacash ou Cash Plus : le montant sera confirmé ensemble (par défaut égal aux frais, dès qu’ils seront connus).";
+};
+
 function syncBar(bump){
-  const n = Object.values(cart).reduce((a,b)=>a+b,0), ls = lines(), c = ls.reduce((a,x)=>a+x.n,0);
+  const ls = lines(), c = ls.reduce((a,x)=>a+x.n,0);
   $("#cnt").textContent = c; $("#barTot").innerHTML = `${dh(total())}<small>${c} article${c>1?"s":""} · voir mon panier</small>`;
-  $("#barWa").href = waUrl(message());
-  const bar = $("#bar"); bar.classList.toggle("v-show", c>0); document.body.classList.toggle("v-has-cart", c>0); bar.setAttribute("aria-hidden", c>0?"false":"true");
-  if (bump && !reduce) { const b = $(".v-bar .v-bk"); b.classList.remove("v-bump"); void b.offsetWidth; b.classList.add("v-bump") }
+  const wa = $("#barWa"); if (wa) wa.href = waUrl(message());
+  const dock = $("#dock")||$("#bar");
+  dock.classList.toggle("v-show", c>0); dock.setAttribute("aria-hidden", c>0?"false":"true");
+  const prog = $("#barProg");
+  if (prog){
+    const min = minCible(), tot = total(), ok = tot>=min, reste = Math.max(0, min-tot);
+    const lib = commande.mode==="autre_ville" ? `Minimum 300 DH pour une autre ville` : `Minimum 50 DH`;
+    prog.hidden = c===0;
+    prog.innerHTML = ok
+      ? (commande.mode==="autre_ville" ? `Le minimum de ${min} DH est atteint.` : `Le panier atteint ${min} DH.`)
+        + `<div class="v-track"><div class="v-fill" style="width:100%"></div></div>`
+      : `Encore ${reste} DH pour atteindre ${min} DH (${lib.toLowerCase()}). <div class="v-track"><div class="v-fill" style="width:${Math.min(100, tot/min*100)}%"></div></div>`;
+  }
+  if (bump && !reduce) { const b = $(".v-bar .v-bk"); if(b){ b.classList.remove("v-bump"); void b.offsetWidth; b.classList.add("v-bump") } }
   localStorage.setItem("tifawin-panier", JSON.stringify(cart));
 }
 function syncPick(id){
@@ -1004,12 +1099,29 @@ function openSheet(id){
    <div class="v-sbody"><span class="v-ray">${r.ic} ${r.nom}</span>
     <h2 id="sTitle">${esc(p.nom)}</h2><div class="v-pr">${p.prix==null?`<span class="v-ask">Prix sur demande</span>`:`${p.prix}<small>&nbsp;DH</small>`}</div>
     ${p.d?`<p>${esc(p.d)}</p>`:""}
-    <p class="v-note">${p.img?"Photo prise en boutique à Témara.":p.visuel?"Visuel illustratif : demandez-nous la photo réelle sur WhatsApp.":"Photo bientôt disponible : demandez-la-nous sur WhatsApp."} ${p.dc?"Article actuellement en réassort : nous confirmons la disponibilité sur WhatsApp.":"Disponibilité confirmée sur WhatsApp."}${p.prix==null?" Prix confirmé par message.":""}</p>
+    ${p.live&&p.stock!=null&&p.stock>0?`<p class="v-note"><b>${p.stock} en boutique</b> (stock exact de la gestion).</p>`:""}
+    <p class="v-note">${p.img?"Photo prise en boutique à Témara.":p.visuel?"Visuel illustratif : demandez-nous la photo réelle sur WhatsApp.":"Photo bientôt disponible : demandez-la-nous sur WhatsApp."} ${p.dc?"Article actuellement en réassort : nous confirmons la disponibilité sur WhatsApp.":"La disponibilité se confirme sur WhatsApp."}${p.prix==null?" Prix confirmé par message.":""}</p>
     <label class="v-pick v-pick-sheet"><input type="checkbox" data-pick="${p.id}" ${cart[p.id]?"checked":""}><span class="v-box" aria-hidden="true"></span><span class="v-pick-t">${cart[p.id]?"Choisi":"Choisir"}</span><span class="v-sr"> ${esc(p.nom)}</span></label>
     <div class="v-row"><div id="sQty" style="flex:0 0 160px">${actHtml(p)}</div>
-     <a class="v-btn v-wa" target="_blank" rel="noopener noreferrer" href="${waUrl(p.prix==null?`Salam Tifawin Temara 👋\nJe voudrais connaître le prix et la disponibilité de : ${p.nom}.\nMerci !`:`Salam Tifawin Temara 👋\nJe voudrais commander : ${p.nom} (${p.prix} DH).\nMerci !`)}">${p.prix==null?"Demander le prix":"Commander juste celui-ci"}</a></div>
+     <a class="v-btn v-wa" target="_blank" rel="noopener noreferrer" href="${waUrl(p.prix==null?`Salam Tifawin Temara,\nJe voudrais connaître le prix et la disponibilité de : ${p.nom}.\nMerci.`:`Salam Tifawin Temara,\nJe voudrais commander : ${p.nom} (${p.prix} DH).\nMerci.`)}">${p.prix==null?"Demander le prix":"Commander juste celui-ci"}</a></div>
+    ${suggHtml(p)}
    </div>`;
   $("#sheetDlg").showModal();
+}
+
+function suggHtml(p){
+  const others = P.filter(x => x.id!==p.id && x.prix!=null && !cart[x.id]);
+  const same = others.filter(x => x.r===p.r);
+  const manque = Math.max(0, Number(LIV.minimum_panier_dh||50) - total());
+  const help = others.filter(x => x.prix>0 && (manque===0 || x.prix<=manque+20)).sort((a,b)=>a.prix-b.prix);
+  const seen=new Set(), out=[];
+  for (const x of [...same.filter(x=>x.live), ...help, ...same]){
+    if(seen.has(x.id)) continue; seen.add(x.id); out.push(x); if(out.length>=4) break;
+  }
+  if(!out.length) return "";
+  return `<div class="v-avec"><h3 class="v-note" style="margin:1rem 0 .4rem;font-weight:700">Souvent avec ceci</h3>
+    <p class="v-note" style="margin:0 0 .4rem">Même rayon, ou un petit complément pour s’approcher de 50 DH. Aucun pack n’est encore publié.</p>
+    <div class="v-sugg">${out.map(x=>`<button type="button" data-inc="${x.id}" data-open-after="${x.id}"><img src="${thumb(x)}" alt=""><span><b>${esc(x.nom)}</b><br>${x.prix} DH</span></button>`).join("")}</div></div>`;
 }
 function drawCart(){
   const ls = lines(), c = ls.reduce((a,x)=>a+x.n,0);
@@ -1019,14 +1131,66 @@ function drawCart(){
    <div class="v-siniya" aria-hidden="true">${pos.map((p,i) => { const a = (i/Math.max(pos.length,1))*2*Math.PI - Math.PI/2, rr = pos.length>1?30:0; return `<img src="${thumb(p)}" alt="" style="left:${50+rr*Math.cos(a)}%;top:${50+rr*Math.sin(a)}%;animation-delay:${i*50}ms">` }).join("")}<span class="v-mid">${c?dh(total()):"تيفاوين"}</span></div>
    <ul class="v-lines">${ls.map(({p,n}) => `<li><img src="${thumb(p)}" alt="${esc(p.nom)}"><div><div class="v-nm">${esc(p.nom)}</div><div class="v-sub">${p.prix==null?`Prix sur demande × ${n}`:`${p.prix} DH × ${n} = <b>${p.prix*n} DH</b>`}</div></div>
      <div class="v-step" role="group" aria-label="Quantité ${esc(p.nom)}"><button data-dec="${p.id}" aria-label="Retirer un">−</button><output>${n}</output><button data-inc="${p.id}" aria-label="Ajouter un">+</button></div></li>`).join("")}</ul>
-   ${c?`<div class="v-total"><span>Total</span><span>${dh(total())}</span></div>
-   <div class="v-fields"><label for="fNom">Prénom (facultatif)</label><input id="fNom" autocomplete="given-name" value="${esc(localStorage.getItem("tifawin-nom")||"")}">
-    <label for="fQuartier">Quartier à Témara (facultatif)</label><input id="fQuartier" value="${esc(localStorage.getItem("tifawin-quartier")||"")}"></div>
-   <p class="v-note" style="margin-bottom:.4rem">Message qui sera envoyé :</p><pre class="v-msg" id="msg"></pre>
-   <a class="v-btn v-wa" id="cartWa" style="width:100%" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.05 2A9.9 9.9 0 0 0 3.6 17.1L2 22l5.03-1.6A9.9 9.9 0 1 0 12.05 2z"/></svg>Envoyer ma commande sur WhatsApp</a>
-   <p class="v-note" style="text-align:center;margin-top:.6rem">Rien n’est payé en ligne : on vous répond sur WhatsApp pour confirmer et organiser la remise.</p>
+   ${c?`<div class="v-total"><span>Total des articles</span><span>${dh(total())}</span></div>
+   ${progressHtml()}
+   <fieldset class="v-liv"><legend>Comment recevoir la commande</legend>
+     <label><span><input type="radio" name="liv" value="retrait_massira" ${commande.mode==="retrait_massira"?"checked":""}> Retrait à Massira 1, Témara</span><small>Vous payez au moment du retrait. Pas de frais de tournée.</small></label>
+     <label><span><input type="radio" name="liv" value="tournee_temara" ${commande.mode==="tournee_temara"?"checked":""}> Livraison tournée locale (Témara)</span><small>Payée à la remise. ${texteFrais(LIV.frais_tournee_dh,"Frais")}${LIV.zone_tournee?" Zone : "+esc(LIV.zone_tournee)+".":" La zone exacte sera confirmée ensemble."}</small></label>
+     <label><span><input type="radio" name="liv" value="autre_ville" ${commande.mode==="autre_ville"?"checked":""}> Autre ville</span><small>Minimum ${LIV.minimum_autre_ville_dh||300} DH. Un acompte par Wafacash ou Cash Plus seulement (pas d’autre moyen sur le site). ${acompteLib()}</small></label>
+   </fieldset>
+   <div class="v-fields">
+     <label for="fNom">Prénom (facultatif)</label><input id="fNom" autocomplete="given-name" value="${esc(localStorage.getItem("tifawin-nom")||"")}">
+     <label for="fTel">Téléphone (facultatif)</label><input id="fTel" type="tel" inputmode="tel" value="${esc(commande.tel)}">
+     ${commande.mode!=="retrait_massira"?`<label for="fAdresse">Adresse ou quartier</label><input id="fAdresse" value="${esc(commande.adresse)}">
+     <label for="fRepere">Point de repère (facultatif)</label><input id="fRepere" value="${esc(commande.repere)}">`:""}
+     ${commande.mode==="autre_ville"?`<p class="v-note">Comment préférez-vous envoyer l’acompte ?</p>
+     <label><input type="radio" name="pay" value="wafacash" ${commande.paiement==="wafacash"?"checked":""}> Wafacash</label>
+     <label><input type="radio" name="pay" value="cash_plus" ${commande.paiement==="cash_plus"?"checked":""}> Cash Plus</label>`:""}
+   </div>
+   <p class="v-note" style="margin-bottom:.4rem">Message qui sera envoyé (rien n’est envoyé tout seul) :</p><pre class="v-msg" id="msg"></pre>
+   <a class="v-btn v-wa" id="cartWa" style="width:100%" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.05 2A9.9 9.9 0 0 0 3.6 17.1L2 22l5.03-1.6A9.9 9.9 0 1 0 12.05 2z"/></svg>Commander sur WhatsApp</a>
+   <p class="v-note" style="text-align:center;margin-top:.6rem">On vous répond pour confirmer la disponibilité et le rendez-vous. Aucun paiement n’est demandé sur ce site.</p>
    <button class="v-btn v-ghost" id="vider" style="width:100%;margin-top:.4rem">Tout décocher</button>`:`<button class="v-btn v-dark" data-close style="width:100%">Choisir des articles</button>`}`;
   updMsg();
+}
+function progressHtml(){
+  const min = minCible(), tot = total(), reste = Math.max(0, min-tot);
+  if (commande.mode==="autre_ville" && tot<min) return `<p class="v-note">Il reste ${reste} DH pour atteindre le minimum de ${min} DH (envoi vers une autre ville). Vous pouvez ajouter un article, sans obligation.</p>`;
+  if (tot<min) return `<p class="v-note">Il reste ${reste} DH pour atteindre ${min} DH (minimum déjà connu pour un petit panier / une tournée). Vous pouvez ajouter un article si vous le souhaitez.</p>`;
+  return "";
+}
+async function deposerPuisWhatsApp(ev){
+  if (ev) ev.preventDefault();
+  const a = ev?.currentTarget || $("#cartWa") || $("#barWa");
+  if (commande.mode==="autre_ville"){
+    if (total() < Number(LIV.minimum_autre_ville_dh||300)) { updMsg(); return; }
+    if (commande.paiement!=="wafacash" && commande.paiement!=="cash_plus") { alert("Choisissez Wafacash ou Cash Plus pour l’acompte (les seuls moyens proposés)."); return; }
+  }
+  const uuid = s => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s||"");
+  const ls = lines().map(({p,n})=>({produit_id: uuid(p.idLive||p.id)?(p.idLive||p.id):null, nom:p.nom, quantite:n, prix:p.prix}));
+  try{
+    const r = await fetch(SB+"/rest/v1/rpc/commande_deposer",{
+      method:"POST",
+      headers:{apikey:SB_KEY, Authorization:"Bearer "+SB_KEY, "Content-Type":"application/json"},
+      body: JSON.stringify({
+        p_mode: commande.mode,
+        p_lignes: ls,
+        p_prenom: ($("#fNom")?.value||localStorage.getItem("tifawin-nom")||"").trim()||null,
+        p_telephone: ($("#fTel")?.value||commande.tel||"").trim()||null,
+        p_adresse: ($("#fAdresse")?.value||commande.adresse||"").trim()||null,
+        p_repere: ($("#fRepere")?.value||commande.repere||"").trim()||null,
+        p_paiement: commande.mode==="autre_ville"?commande.paiement:"remise",
+        p_message: message()
+      })
+    });
+    const d = await r.json();
+    if (d && d.code) commande.code = d.code;
+    else if (d && d.message) console.warn(d.message);
+  }catch(e){}
+  updMsg();
+  const url = waUrl(message());
+  if (a && a.tagName==="A") a.href = url;
+  window.open(url, "_blank", "noopener");
 }
 function updMsg(){ const m = $("#msg"); if (!m) return; const t = message(); m.textContent = t; $("#cartWa").href = waUrl(t); $("#barWa").href = waUrl(t) }
 
@@ -1040,6 +1204,7 @@ document.addEventListener("click", e => {
   else if (t.dataset.view) { $("#zImg").src = t.dataset.view; t.parentNode.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b===t)) ; $("#zoom").classList.remove("v-on") }
   else if (t.hasAttribute("data-close")) t.closest("dialog").close();
   else if (t.id==="openCart") { drawCart(); $("#cartDlg").showModal() }
+  else if (t.id==="cartWa" || t.id==="barWa") { if (lines().length) { deposerPuisWhatsApp(e); e.preventDefault(); } }
   else if (t.id==="reset") { st.r=""; st.b=0; st.q=""; $("#q").value=""; render() }
   else if (t.id==="vider" || t.id==="uncheck") { cart = {}; document.querySelectorAll("[data-pick]").forEach(c => c.checked = false); syncBar(); if ($("#cartDlg").open) drawCart(); render() }
 });
@@ -1052,6 +1217,13 @@ document.addEventListener("input", e => {
   if (e.target.id==="q") { st.q = e.target.value; if (st.q.trim()) { st.r = ""; st.b = 0 } render() }
   if (e.target.id==="fNom") { localStorage.setItem("tifawin-nom", e.target.value); updMsg() }
   if (e.target.id==="fQuartier") { localStorage.setItem("tifawin-quartier", e.target.value); updMsg() }
+  if (e.target.id==="fTel") { commande.tel = e.target.value; localStorage.setItem("tifawin-tel", e.target.value); updMsg() }
+  if (e.target.id==="fAdresse") { commande.adresse = e.target.value; localStorage.setItem("tifawin-adresse", e.target.value); updMsg() }
+  if (e.target.id==="fRepere") { commande.repere = e.target.value; localStorage.setItem("tifawin-repere", e.target.value); updMsg() }
+});
+document.addEventListener("change", e => {
+  if (e.target.name==="liv") { commande.mode = e.target.value; localStorage.setItem("tifawin-liv", commande.mode); if($("#cartDlg").open) drawCart(); syncBar(); }
+  if (e.target.name==="pay") { commande.paiement = e.target.value; localStorage.setItem("tifawin-paiement", commande.paiement); updMsg(); }
 });
 $("#sort").addEventListener("change", e => { st.sort = e.target.value; render() });
 $("#filtre-rayon")?.addEventListener("change", e => { st.r = e.target.value; render() });
@@ -1084,22 +1256,28 @@ function fusionnerCatalogue(live){
       if(Number.isFinite(prix)) exist.prix = prix;
       exist.live = true;
       exist.idLive = a.id;
+      exist.stock = a.stock==null?null:Number(a.stock);
+      exist.coeur = !!a.coup_de_coeur;
       if(a.description && !exist.d) exist.d = a.description;
     } else {
       const ph = photoLive(a.photos);
-      P.push({id:a.id, r: CAT2R[a.categorie]||"maison", nom:a.nom, prix: Number.isFinite(prix)?prix:null, d:a.description||"", k:norm(a.nom), live:true, ...ph});
+      P.push({id:a.id, r: CAT2R[a.categorie]||"maison", nom:a.nom, prix: Number.isFinite(prix)?prix:null, d:a.description||"", k:norm(a.nom), live:true, stock: a.stock==null?null:Number(a.stock), coeur:!!a.coup_de_coeur, ...ph});
     }
   }
 }
 async function chargerCatalogue(){
   try{
-    const r = await fetch(SB+"/rest/v1/catalogue_public?select=id,nom,description,prix_vente_dh,categorie,ordre,photos&order=ordre",{
+    const r = await fetch(SB+"/rest/v1/catalogue_public?select=id,nom,description,prix_vente_dh,categorie,ordre,photos,coup_de_coeur,stock&order=ordre",{
       headers:{apikey:SB_KEY, Authorization:"Bearer "+SB_KEY}
     });
     if(!r.ok) return;
     const live = await r.json();
     if(!Array.isArray(live) || !live.length) return;
     fusionnerCatalogue(live);
+    try{
+      const r2 = await fetch(SB+"/rest/v1/rpc/boutique_livraison",{method:"POST",headers:{apikey:SB_KEY, Authorization:"Bearer "+SB_KEY, "Content-Type":"application/json"}});
+      if(r2.ok){ let d = await r2.json(); if(typeof d==="string") try{d=JSON.parse(d)}catch(e){d=null} if(d && typeof d==="object" && !Array.isArray(d)) Object.assign(LIV, d); }
+    }catch(e){}
     const hd=document.getElementById("top"); const setH=()=>document.documentElement.style.setProperty("--hdr",(hd?hd.offsetHeight:66)+"px"); setH(); addEventListener("resize",setH,{passive:true});
 render(); syncBar();
   } catch(e) {}
