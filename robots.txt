@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /_rollback/
+Disallow: /_apercu/
 
 Sitemap: https://tifawintemara.github.io/sitemap.xml
