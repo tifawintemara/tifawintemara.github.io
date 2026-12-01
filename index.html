@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Store","name":"Tifawin Temara","address":{"@type":"PostalAddress","addressLocality":"Témara","addressCountry":"MA"},"url":"https://tifawintemara.github.io/","telephone":"+212604055855","image":"https://tifawintemara.github.io/img/og-tifawin.jpg","logo":"https://tifawintemara.github.io/icon-512.png","priceRange":"15-45 MAD","sameAs":["https://www.instagram.com/tifawintemara/","https://www.facebook.com/806212702576789"],
+{"@context":"https://schema.org","@type":"Store","name":"Tifawin Temara","address":{"@type":"PostalAddress","streetAddress":"Massira 1","addressLocality":"Témara","addressCountry":"MA"},"areaServed":["Massira 1","Témara"],"url":"https://tifawintemara.github.io/","telephone":"+212604055855","image":"https://tifawintemara.github.io/img/og-tifawin.jpg","logo":"https://tifawintemara.github.io/icon-512.png","priceRange":"8-420 MAD","sameAs":["https://www.instagram.com/tifawintemara/","https://www.facebook.com/806212702576789"],
 "makesOffer":[{"@type":"Offer","price":"35","priceCurrency":"MAD","itemOffered":{"@type":"Product","name":"Pack de 4 boîtes de rangement"}},{"@type":"Offer","price":"45","priceCurrency":"MAD","itemOffered":{"@type":"Product","name":"Grande poêle 21 cm, rouge granite"}},{"@type":"Offer","price":"15","priceCurrency":"MAD","itemOffered":{"@type":"Product","name":"Passoires en plastique rouges"}},{"@type":"Offer","price":"20","priceCurrency":"MAD","itemOffered":{"@type":"Product","name":"Grandes fourchettes Lamacom (lot de 6)"}},{"@type":"Offer","price":"18","priceCurrency":"MAD","itemOffered":{"@type":"Product","name":"Pot à épices en verre"}},{"@type":"Offer","price":"18","priceCurrency":"MAD","itemOffered":{"@type":"Product","name":"Râpe inox"}}]}
 </script>
 <style>
@@ -501,7 +501,24 @@ body.v-has-cart .wa-float{display:none!important}
 .v-eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--wine)}
 @media (max-width:600px){.v-rhead{grid-template-columns:auto 1fr}.v-count{display:none}.v-pick{left:10px;top:10px;padding:0 .65rem 0 .45rem}.v-pick-t{font-size:.74rem}.v-flag{right:12px;bottom:12px}.v-kind{display:none}}
 @media (prefers-reduced-motion: reduce){.v-frame,.v-ph img{transition:none}}
-@media (max-width:600px){.v-prices{display:none}.v-tools{padding:.55rem 0}.v-rayons{padding-top:.5rem}.v-search input{padding-top:.65rem;padding-bottom:.65rem}}
+.v-filtres-mob{display:none;gap:.5rem;padding:.55rem 0 .15rem}
+.v-sel{flex:1;min-width:0;display:flex;flex-direction:column;gap:.2rem;font-size:.72rem;font-weight:700;color:var(--muted)}
+.v-sel select{width:100%;min-height:44px;border-radius:999px;border:1.5px solid rgba(20,11,20,.18);background:#fff;padding:.35rem .9rem;font:inherit;color:var(--ink);font-weight:700}
+@media (max-width:700px){
+  .v-filtres-mob{display:flex}
+  .v-rayons,.v-prices{display:none}
+  .v-tools{padding:.55rem 0}
+  .v-search input{padding-top:.65rem;padding-bottom:.65rem}
+}
+/* Réserver la place du bouton WhatsApp pour qu'il ne recouvre pas les cartes */
+#produits .v-grid, #produits .v-cards{padding-bottom:5.5rem}
+@media (max-width:859px){
+  #produits .v-cards{padding-right:3.6rem}
+}
+@media (min-width:860px){
+  #produits .v-cards{padding-right:6.5rem;padding-bottom:2rem}
+  #produits .v-grid{padding-bottom:2.5rem}
+}
 .v-rayon{scroll-margin-top:calc(var(--hdr,0px) + 140px)}
 /* catalogue v2 : prix sur demande, disponibilité à confirmer, « voir tout le rayon » */
 .v-price.v-ask,.v-pr .v-ask{font-size:.82rem;font-weight:800;letter-spacing:.01em;color:var(--wine);background:color-mix(in srgb,var(--wine) 9%,#fff);padding:.2rem .5rem;border-radius:999px;white-space:nowrap}
@@ -521,7 +538,6 @@ body.v-has-cart .wa-float{display:none!important}
     <a class="hide-s" href="#produits">Articles</a>
         <a class="hide-s" href="#boutique">En boutique</a>
     <a class="hide-s" href="#commander">Commander</a>
-    <a class="hide-s nav-gestion" href="/gestion/">Espace gestion</a>
     <a class="ig-icon" href="https://www.instagram.com/tifawintemara/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @tifawintemara (nouvel onglet)" title="@tifawintemara"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2M12 0C8.7 0 8.3 0 7.1.1 5.8.1 4.9.3 4.1.6c-.8.3-1.5.7-2.1 1.4C1.3 2.6.9 3.3.6 4.1.3 4.9.1 5.8.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.1 1.3.3 2.2.6 2.9.3.8.7 1.5 1.4 2.1.7.7 1.3 1.1 2.1 1.4.8.3 1.6.5 2.9.6 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c1.3-.1 2.2-.3 2.9-.6.8-.3 1.5-.7 2.1-1.4.7-.7 1.1-1.3 1.4-2.1.3-.8.5-1.6.6-2.9.1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.3-.3-2.2-.6-2.9-.3-.8-.7-1.5-1.4-2.1C21.4 1.3 20.7.9 19.9.6 19.1.3 18.2.1 16.9.1 15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a>
     <a class="ig-icon" href="https://www.facebook.com/806212702576789" target="_blank" rel="noopener noreferrer" aria-label="Facebook · Tifawin Témara (nouvel onglet)" title="Facebook · Tifawin Témara"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg></a>
     <a class="pill" data-wa data-wa-text="Bonjour Tifawin Temara, je voudrais des informations sur vos articles." href="https://wa.me/212604055855"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></svg><span>WhatsApp</span></a>
@@ -532,14 +548,14 @@ body.v-has-cart .wa-float{display:none!important}
   <section class="hero" aria-labelledby="titre">
     <div class="wrap hero-grid">
       <div>
-        <span class="kicker"><b aria-hidden="true"></b>Boutique de maison · Témara, Maroc</span>
+        <span class="kicker"><b aria-hidden="true"></b>Boutique de maison · Massira 1, Témara</span>
         <h1 id="titre">
           <span class="l"><span>La maison,</span></span>
           <span class="l"><span><em>en couleurs</em></span></span>
           <span class="l"><span class="out">à petits prix.</span></span>
         </h1>
         <p class="lead">Rangement et cuisine pour tous les jours. Vous choisissez, vous écrivez sur WhatsApp, on s’occupe du reste.</p>
-        <ul class="chips" aria-label="Points forts"><li>Dès 15&nbsp;DH</li><li>Commande en 1 message</li><li>Remise à Témara</li></ul>
+        <ul class="chips" aria-label="Points forts"><li>Dès 15&nbsp;DH</li><li>Commande en 1 message</li><li>Remise à Massira 1, Témara</li></ul>
         <div class="ctas">
           <a class="btn btn-wa" data-wa data-wa-text="Bonjour Tifawin Temara, je voudrais commander." href="https://wa.me/212604055855"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></svg>Commander sur WhatsApp</a>
           <a class="btn btn-ghost" href="#produits">Voir les articles ↓</a>
@@ -547,8 +563,8 @@ body.v-has-cart .wa-float{display:none!important}
       </div>
       <div class="stage" data-parallax aria-hidden="true">
         <div class="blob a"></div>
-        <div class="float f1" data-depth="18"><img src="img/boites-campagne-1000.webp" srcset="img/boites-campagne-600.webp 600w, img/boites-campagne-1000.webp 1000w" sizes="(max-width:900px) 60vw, 480px" alt="" width="1000" height="750" decoding="async"></div>
-        <div class="float f2" data-depth="-24"><img src="img/poele-campagne-1200.webp" srcset="img/poele-campagne-600.webp 600w, img/poele-campagne-1200.webp 1200w" sizes="(max-width:900px) 70vw, 560px" fetchpriority="high" alt="" width="1000" height="750" decoding="async"></div>
+        <div class="float f1" data-depth="18"><img src="img/boites-campagne-1000.webp" srcset="img/boites-campagne-600.webp 600w, img/boites-campagne-1000.webp 1000w" sizes="(max-width:900px) 60vw, 480px" alt="Pack de 4 boîtes de rangement Lamacom, couvercles orange" width="1000" height="750" decoding="async"></div>
+        <div class="float f2" data-depth="-24"><img src="img/poele-campagne-1200.webp" srcset="img/poele-campagne-600.webp 600w, img/poele-campagne-1200.webp 1200w" sizes="(max-width:900px) 70vw, 560px" fetchpriority="high" alt="Grande poêle 21 cm rouge granite, photographiée en boutique" width="1000" height="750" decoding="async"></div>
         <div class="sticker s1"><span class="pr">35&nbsp;<small>DH</small></span></div>
         <div class="sticker s2"><span class="pr">45&nbsp;<small>DH</small></span></div>
       </div>
@@ -575,9 +591,17 @@ body.v-has-cart .wa-float{display:none!important}
   <div class="v-search" role="search">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2a8 8 0 0 1 6.3 12.9l5.4 5.4-1.4 1.4-5.4-5.4A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></svg>
     <label class="v-sr" for="q">Rechercher un article</label>
-    <input id="q" type="search" placeholder="Chercher : théière, verres, poêle…" autocomplete="off" enterkeyhint="search">
+    <input id="q" type="search" placeholder="Rechercher un article" autocomplete="off" enterkeyhint="search">
     <label class="v-sr" for="sort">Trier</label>
     <select id="sort"><option value="rayon">Par rayon</option><option value="asc">Prix ↑</option><option value="desc">Prix ↓</option></select>
+  </div>
+  <div class="v-filtres-mob">
+    <label class="v-sel"><span>Rayon</span>
+      <select id="filtre-rayon" aria-label="Choisir un rayon"></select>
+    </label>
+    <label class="v-sel"><span>Prix</span>
+      <select id="filtre-prix" aria-label="Filtrer par prix"></select>
+    </label>
   </div>
   <div class="v-rayons" id="rayons" role="group" aria-label="Rayons"></div>
   <div class="v-prices" id="prices" role="group" aria-label="Budget"></div>
@@ -616,12 +640,12 @@ body.v-has-cart .wa-float{display:none!important}
       <div class="steps">
         <div class="step reveal"><h3>Choisissez</h3><p>Un ou plusieurs articles, selon vos besoins.</p></div>
         <div class="step reveal d1"><h3>Écrivez-nous</h3><p>Appuyez sur « Commander sur WhatsApp » : le message est déjà prêt.</p></div>
-        <div class="step reveal d2"><h3>On confirme</h3><p>On vous répond sur WhatsApp pour organiser la remise à Témara.</p></div>
+        <div class="step reveal d2"><h3>On confirme</h3><p>On vous répond sur WhatsApp pour organiser la remise à Massira 1, Témara.</p></div>
       </div>
 
       <div class="final reveal" style="margin-top:clamp(3rem,8vw,5rem)">
         <h2 class="h2">Une question ? <em>Écrivez-nous.</em></h2>
-        <p class="sub">Disponibilité, couleurs, quantités : on vous répond directement sur WhatsApp.</p>
+        <p class="sub">Remise à Massira 1, Témara. Disponibilité, couleurs, quantités et horaires : on vous répond directement sur WhatsApp.</p>
         <a class="num" data-wa href="https://wa.me/212604055855" style="text-decoration:none">06 04 05 58 55</a>
         <div class="ctas"><a class="btn btn-wa" data-wa data-wa-text="Bonjour Tifawin Temara, j’ai une question sur vos articles." href="https://wa.me/212604055855"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></svg>Ouvrir WhatsApp</a><a class="btn btn-ig" href="https://www.instagram.com/tifawintemara/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2M12 0C8.7 0 8.3 0 7.1.1 5.8.1 4.9.3 4.1.6c-.8.3-1.5.7-2.1 1.4C1.3 2.6.9 3.3.6 4.1.3 4.9.1 5.8.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.1 1.3.3 2.2.6 2.9.3.8.7 1.5 1.4 2.1.7.7 1.3 1.1 2.1 1.4.8.3 1.6.5 2.9.6 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c1.3-.1 2.2-.3 2.9-.6.8-.3 1.5-.7 2.1-1.4.7-.7 1.1-1.3 1.4-2.1.3-.8.5-1.6.6-2.9.1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.3-.3-2.2-.6-2.9-.3-.8-.7-1.5-1.4-2.1C21.4 1.3 20.7.9 19.9.6 19.1.3 18.2.1 16.9.1 15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg>@tifawintemara</a><a class="btn btn-ig" href="https://www.facebook.com/806212702576789" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg>Facebook · Tifawin Témara</a></div>
       </div>
@@ -630,16 +654,16 @@ body.v-has-cart .wa-float{display:none!important}
 </main>
 
 <footer>
-  © <span id="y">2026</span> Tifawin Temara · Articles de maison · Témara, Maroc
-  <small>Visuels produits : illustrations réalisées à partir des photos réelles des articles. Touchez « Photo réelle » pour voir chaque article tel qu’en boutique.</small>
+  © <span id="y">2026</span> Tifawin Temara · Articles de maison · Massira 1, Témara, Maroc
+  <small>Remise à Massira 1, Témara. Commande et renseignements uniquement sur WhatsApp, au 06 04 05 58 55. Pas de paiement en ligne sur ce site. Horaires : à confirmer sur WhatsApp. Visuels : certaines illustrations sont réalisées à partir des photos réelles ; touchez « Photo réelle » pour voir l’article tel qu’en boutique.</small>
+  <small><a href="/mentions.html">Mentions</a></small>
   <a class="ig-foot" href="https://www.instagram.com/tifawintemara/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @tifawintemara (nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2M12 0C8.7 0 8.3 0 7.1.1 5.8.1 4.9.3 4.1.6c-.8.3-1.5.7-2.1 1.4C1.3 2.6.9 3.3.6 4.1.3 4.9.1 5.8.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.1 1.3.3 2.2.6 2.9.3.8.7 1.5 1.4 2.1.7.7 1.3 1.1 2.1 1.4.8.3 1.6.5 2.9.6 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c1.3-.1 2.2-.3 2.9-.6.8-.3 1.5-.7 2.1-1.4.7-.7 1.1-1.3 1.4-2.1.3-.8.5-1.6.6-2.9.1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.1-1.3-.3-2.2-.6-2.9-.3-.8-.7-1.5-1.4-2.1C21.4 1.3 20.7.9 19.9.6 19.1.3 18.2.1 16.9.1 15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg><span>@tifawintemara</span></a>
   <a class="ig-foot" href="https://www.facebook.com/806212702576789" target="_blank" rel="noopener noreferrer" aria-label="Facebook · Tifawin Témara (nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg><span>Facebook · Tifawin Témara</span></a>
-  <a class="gestion-foot" href="/gestion/">Espace gestion</a>
 </footer>
 
 <a class="wa-float" data-wa data-wa-text="Bonjour Tifawin Temara, je voudrais commander." href="https://wa.me/212604055855" aria-label="Commander sur WhatsApp au 06 04 05 58 55"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></svg><span class="t">Commander</span></a>
 
-<dialog class="lightbox" id="lightbox" aria-label="Photo réelle"><form method="dialog"><button class="lb-close" aria-label="Fermer">×</button></form><img src="img/reel/pack-4-boites-240.webp" alt="" width="900" height="1200"><p class="lb-cap"></p></dialog>
+<dialog class="lightbox" id="lightbox" aria-label="Photo réelle"><form method="dialog"><button class="lb-close" aria-label="Fermer">×</button></form><img src="img/reel/pack-4-boites-240.webp" alt="Photo réelle en boutique du pack de 4 boîtes Lamacom, couvercles orange" width="900" height="1200"><p class="lb-cap"></p></dialog>
 
 <script>
 // Modifier uniquement cette constante pour changer le numéro WhatsApp (format international, sans +).
@@ -886,6 +910,9 @@ function chips(){
   $("#rayons").innerHTML = `<button class="v-chip v-all" data-r="" aria-pressed="${!st.r}"><span class="v-ic" aria-hidden="true">✦</span>Tout<span class="v-n">${v.length}</span></button>` +
     RAYONS.map(r => { const n = v.filter(p=>p.r===r.id).length; return n ? `<button class="v-chip" style="--c:${r.c}" data-r="${r.id}" aria-pressed="${st.r===r.id}"><span class="v-ic" aria-hidden="true">${r.ic}</span>${r.nom}<span class="v-n">${n}</span></button>` : "" }).join("");
   $("#prices").innerHTML = BUDGETS.map(b => `<button class="v-chip" style="--c:var(--tang)" data-b="${b.id}" aria-pressed="${st.b===b.id}">${b.t}</button>`).join("");
+  const fr = $("#filtre-rayon"), fp = $("#filtre-prix");
+  if (fr) fr.innerHTML = `<option value="">Tous les rayons (${v.length})</option>` + RAYONS.map(r => { const n = v.filter(p=>p.r===r.id).length; return n ? `<option value="${r.id}" ${st.r===r.id?"selected":""}>${r.nom} (${n})</option>` : "" }).join("");
+  if (fp) fp.innerHTML = BUDGETS.map(b => `<option value="${b.id}" ${String(st.b)===String(b.id)?"selected":""}>${b.t}</option>`).join("");
 }
 function list(){
   const q = norm(st.q.trim());
@@ -989,7 +1016,7 @@ function drawCart(){
   $("#cart").innerHTML = `<button class="v-btn v-ghost" data-close style="float:right;min-height:40px;padding:.4rem .9rem">Fermer</button>
    <h2 id="cTitle">Votre siniya</h2><p class="v-note" style="margin:0">${c?`${c} article${c>1?"s":""} prêts à être commandés.`:"Votre panier est vide."}</p>
    <div class="v-siniya" aria-hidden="true">${pos.map((p,i) => { const a = (i/Math.max(pos.length,1))*2*Math.PI - Math.PI/2, rr = pos.length>1?30:0; return `<img src="${thumb(p)}" alt="" style="left:${50+rr*Math.cos(a)}%;top:${50+rr*Math.sin(a)}%;animation-delay:${i*50}ms">` }).join("")}<span class="v-mid">${c?dh(total()):"تيفاوين"}</span></div>
-   <ul class="v-lines">${ls.map(({p,n}) => `<li><img src="${thumb(p)}" alt=""><div><div class="v-nm">${esc(p.nom)}</div><div class="v-sub">${p.prix==null?`Prix sur demande × ${n}`:`${p.prix} DH × ${n} = <b>${p.prix*n} DH</b>`}</div></div>
+   <ul class="v-lines">${ls.map(({p,n}) => `<li><img src="${thumb(p)}" alt="${esc(p.nom)}"><div><div class="v-nm">${esc(p.nom)}</div><div class="v-sub">${p.prix==null?`Prix sur demande × ${n}`:`${p.prix} DH × ${n} = <b>${p.prix*n} DH</b>`}</div></div>
      <div class="v-step" role="group" aria-label="Quantité ${esc(p.nom)}"><button data-dec="${p.id}" aria-label="Retirer un">−</button><output>${n}</output><button data-inc="${p.id}" aria-label="Ajouter un">+</button></div></li>`).join("")}</ul>
    ${c?`<div class="v-total"><span>Total</span><span>${dh(total())}</span></div>
    <div class="v-fields"><label for="fNom">Prénom (facultatif)</label><input id="fNom" autocomplete="given-name" value="${esc(localStorage.getItem("tifawin-nom")||"")}">
@@ -1026,6 +1053,8 @@ document.addEventListener("input", e => {
   if (e.target.id==="fQuartier") { localStorage.setItem("tifawin-quartier", e.target.value); updMsg() }
 });
 $("#sort").addEventListener("change", e => { st.sort = e.target.value; render() });
+$("#filtre-rayon")?.addEventListener("change", e => { st.r = e.target.value; render() });
+$("#filtre-prix")?.addEventListener("change", e => { st.b = Number(e.target.value)||0; render() });
 document.querySelectorAll("#vitrine dialog").forEach(d => d.addEventListener("click", e => { if (e.target===d) d.close() }));
 const hd=document.getElementById("top"); const setH=()=>document.documentElement.style.setProperty("--hdr",(hd?hd.offsetHeight:66)+"px"); setH(); addEventListener("resize",setH,{passive:true});
 render(); syncBar();
