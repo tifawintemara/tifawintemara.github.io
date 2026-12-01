@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Store","name":"Tifawin Temara","address":{"@type":"PostalAddress","streetAddress":"Massira 1","addressLocality":"Témara","addressCountry":"MA"},"areaServed":["Massira 1","Témara"],"url":"https://tifawintemara.github.io/","telephone":"+212604055855","image":"https://tifawintemara.github.io/img/og-tifawin.jpg","logo":"https://tifawintemara.github.io/icon-512.png","priceRange":"8-420 MAD","sameAs":["https://www.instagram.com/tifawintemara/","https://www.facebook.com/806212702576789"],
+{"@context":"https://schema.org","@type":"Store","name":"Tifawin Temara","address":{"@type":"PostalAddress","streetAddress":"Massira 1","addressLocality":"Témara","addressCountry":"MA"},"areaServed":["Massira 1","Témara"],"url":"https://tifawintemara.github.io/","telephone":"+212604055855","image":"https://tifawintemara.github.io/img/og-tifawin.jpg","logo":"https://tifawintemara.github.io/icon-512.png","priceRange":"8-600 MAD","sameAs":["https://www.instagram.com/tifawintemara/","https://www.facebook.com/806212702576789"],
 "makesOffer":[{"@type":"Offer","price":"35","priceCurrency":"MAD","itemOffered":{"@type":"Product","name":"Pack de 4 boîtes de rangement"}},{"@type":"Offer","price":"45","priceCurrency":"MAD","itemOffered":{"@type":"Product","name":"Grande poêle 21 cm, rouge granite"}},{"@type":"Offer","price":"15","priceCurrency":"MAD","itemOffered":{"@type":"Product","name":"Passoires en plastique rouges"}},{"@type":"Offer","price":"20","priceCurrency":"MAD","itemOffered":{"@type":"Product","name":"Grandes fourchettes Lamacom (lot de 6)"}},{"@type":"Offer","price":"18","priceCurrency":"MAD","itemOffered":{"@type":"Product","name":"Pot à épices en verre"}},{"@type":"Offer","price":"18","priceCurrency":"MAD","itemOffered":{"@type":"Product","name":"Râpe inox"}}]}
 </script>
 <style>
@@ -899,8 +899,9 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const st = {r:"", b:0, q:"", sort:"rayon", };
 let cart = {}; try { cart = JSON.parse(localStorage.getItem("tifawin-panier")||"{}") } catch {}
 const ray = id => RAYONS.find(r => r.id===id);
-const thumb = p => p.img ? p.img+"-400.webp" : (p.thumb || PH);
-const big = p => p.img ? p.img+"-960.webp" : (p.visuel || PH);
+const urlImg = s => /^https?:\/\//.test(s||"");
+const thumb = p => p.photoUrl || (p.img ? (urlImg(p.img) ? p.img : p.img+"-400.webp") : (p.thumb || PH));
+const big = p => p.photoUrlBig || p.photoUrl || (p.img ? (urlImg(p.img) ? p.img : p.img+"-960.webp") : (p.visuel || PH));
 const visible = () => P;
 const dh = n => n+"\u00a0DH";
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1056,8 +1057,57 @@ $("#sort").addEventListener("change", e => { st.sort = e.target.value; render() 
 $("#filtre-rayon")?.addEventListener("change", e => { st.r = e.target.value; render() });
 $("#filtre-prix")?.addEventListener("change", e => { st.b = Number(e.target.value)||0; render() });
 document.querySelectorAll("#vitrine dialog").forEach(d => d.addEventListener("click", e => { if (e.target===d) d.close() }));
+
+const SB = "https://cdwhuixkqwhbzgiomeuj.supabase.co";
+const SB_KEY = "sb_publishable_xmhBFFlT7QtTOz5yh-hv7g_r3Fw6QXZ";
+const PHOTO_PUB = SB+"/storage/v1/object/public/photos-publiques/";
+const CAT2R = {"Rangement":"rangement","Cuisson":"cuisson","Ustensiles":"ustensiles","Vaisselle":"vaisselle","Épices":"epices","Paniers & plateaux":"paniers","Thé & café":"the","Verres & carafes":"verres","Électroménager":"electro","Maison & divers":"maison"};
+const ALIAS = {"grandes fourchettes lamacom":"grandes fourchettes lamacom (lot de 6)","ouvre-boite lamacom":"ouvre-boite"};
+
+function trouverArticle(nom){
+  const n = norm(nom);
+  const alias = ALIAS[n] || n;
+  return P.find(p => norm(p.nom)===n || norm(p.nom)===alias);
+}
+function photoLive(chemins){
+  const c = (chemins||[])[0]||"";
+  if(!c) return {};
+  const stem = c.split("/").pop().replace(/\.(webp|jpe?g|png)$/i,"");
+  if(/^(catalogue-v2|import|audit)\//.test(c)) return {img:"img/vitrine/"+stem};
+  return {photoUrl: PHOTO_PUB+c, photoUrlBig: PHOTO_PUB+c};
+}
+function fusionnerCatalogue(live){
+  for(const a of live){
+    const prix = a.prix_vente_dh==null ? null : Number(a.prix_vente_dh);
+    const exist = trouverArticle(a.nom);
+    if(exist){
+      if(Number.isFinite(prix)) exist.prix = prix;
+      exist.live = true;
+      exist.idLive = a.id;
+      if(a.description && !exist.d) exist.d = a.description;
+    } else {
+      const ph = photoLive(a.photos);
+      P.push({id:a.id, r: CAT2R[a.categorie]||"maison", nom:a.nom, prix: Number.isFinite(prix)?prix:null, d:a.description||"", k:norm(a.nom), live:true, ...ph});
+    }
+  }
+}
+async function chargerCatalogue(){
+  try{
+    const r = await fetch(SB+"/rest/v1/catalogue_public?select=id,nom,description,prix_vente_dh,categorie,ordre,photos&order=ordre",{
+      headers:{apikey:SB_KEY, Authorization:"Bearer "+SB_KEY}
+    });
+    if(!r.ok) return;
+    const live = await r.json();
+    if(!Array.isArray(live) || !live.length) return;
+    fusionnerCatalogue(live);
+    const hd=document.getElementById("top"); const setH=()=>document.documentElement.style.setProperty("--hdr",(hd?hd.offsetHeight:66)+"px"); setH(); addEventListener("resize",setH,{passive:true});
+render(); syncBar();
+  } catch(e) {}
+}
 const hd=document.getElementById("top"); const setH=()=>document.documentElement.style.setProperty("--hdr",(hd?hd.offsetHeight:66)+"px"); setH(); addEventListener("resize",setH,{passive:true});
 render(); syncBar();
+chargerCatalogue();
+
 
 })();
 </script>
