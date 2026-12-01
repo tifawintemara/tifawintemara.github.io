@@ -29,7 +29,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Store","name":"Tifawin Temara","address":{"@type":"PostalAddress","streetAddress":"Massira 1","addressLocality":"Témara","addressCountry":"MA"},"areaServed":["Massira 1","Témara"],"url":"https://tifawintemara.github.io/","telephone":"+212604055855","image":"/img/og-tifawin.jpg","logo":"https://tifawintemara.github.io/icon-512.png","priceRange":"8-600 MAD","sameAs":["https://www.instagram.com/tifawintemara/","https://www.facebook.com/806212702576789"],"makesOffer":[{"@type":"Offer","price":"35","priceCurrency":"MAD","itemOffered":{"@type":"Product","name":"Pack de 4 boîtes de rangement"}},{"@type":"Offer","price":"45","priceCurrency":"MAD","itemOffered":{"@type":"Product","name":"Grande poêle 21 cm, rouge granite"}},{"@type":"Offer","price":"15","priceCurrency":"MAD","itemOffered":{"@type":"Product","name":"Passoires en plastique rouges"}},{"@type":"Offer","price":"20","priceCurrency":"MAD","itemOffered":{"@type":"Product","name":"Grandes fourchettes Lamacom (lot de 6)"}},{"@type":"Offer","price":"18","priceCurrency":"MAD","itemOffered":{"@type":"Product","name":"Pot à épices en verre"}},{"@type":"Offer","price":"18","priceCurrency":"MAD","itemOffered":{"@type":"Product","name":"Râpe inox"}}]}
 </script>
-<!-- v2026-12-01l -->
+<!-- v2026-12-01n -->
 <style>
 :root{
   --tea:#14352C; --tea-mid:#1F5346; --tea-bright:#2A6B58;
@@ -253,6 +253,9 @@ dialog::backdrop{background:rgba(20,17,14,.55)}
 .proc li{margin:.2rem 0}
 .note.alerte{background:#FBF0DD;border-radius:.7rem;padding:.6rem .7rem;color:#7A4A12}
 .mention-paiement{font-size:.92rem;margin:.8rem 0 0;max-width:36rem}
+
+dialog.is-fallback-open{display:block;position:fixed;inset:auto 0 0;z-index:80;max-height:96vh}
+@media(min-width:700px){dialog.is-fallback-open{inset:5vh auto;margin:auto}}
 </style>
 </head>
 <body>
@@ -425,7 +428,7 @@ dialog::backdrop{background:rgba(20,17,14,.55)}
 (() => {
 "use strict";
 
-const VERSION = "v2026-12-01l";
+const VERSION = "v2026-12-01n";
 const WA = "212604055855";
 const SB = "https://cdwhuixkqwhbzgiomeuj.supabase.co";
 const SB_KEY = "sb_publishable_xmhBFFlT7QtTOz5yh-hv7g_r3Fw6QXZ";
@@ -524,6 +527,21 @@ const ENSEMBLES = [
 ];
 
 const $ = (s, el = document) => el.querySelector(s);
+function ouvrirDlg(dlg) {
+  if (!dlg) return;
+  try {
+    if (typeof dlg.showModal === "function") { if (!dlg.open) dlg.showModal(); return; }
+  } catch (e) {}
+  dlg.setAttribute("open", "");
+  dlg.classList.add("is-fallback-open");
+}
+function fermerDlg(dlg) {
+  if (!dlg) return;
+  try { if (typeof dlg.close === "function") dlg.close(); } catch (e) {}
+  dlg.removeAttribute("open");
+  dlg.classList.remove("is-fallback-open");
+}
+
 const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const dh = (n) => `${Math.round(n)} DH`;
 const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
@@ -730,8 +748,7 @@ function sync() {
 
 function ouvrirPanier() {
   renduPanier();
-  const dlg = $("#cartDlg");
-  if (dlg && !dlg.open) dlg.showModal();
+  ouvrirDlg($("#cartDlg"));
 }
 
 async function deposerPuisWhatsApp(ev) {
@@ -745,6 +762,10 @@ async function deposerPuisWhatsApp(ev) {
       return;
     }
   }
+  // Ouvrir la fenêtre tout de suite (geste du client) : après un await, le navigateur mobile bloque souvent window.open.
+  let w = null;
+  try { w = window.open("about:blank", "tifawin-wa"); } catch (e) { w = null; }
+
   const uuid = (s) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s || "");
   const ls = lines().map(({ p, n }) => ({ produit_id: uuid(p.idLive || p.id) ? (p.idLive || p.id) : null, nom: p.nom, quantite: n, prix: p.prix }));
   try {
@@ -769,7 +790,10 @@ async function deposerPuisWhatsApp(ev) {
   const m = $("#msg"); if (m) m.textContent = message();
   if (a && a.tagName === "A") a.href = url;
   const bar = $("#barWa"); if (bar) bar.href = url;
-  window.open(url, "_blank", "noopener");
+  if (w && !w.closed) {
+    try { w.location.replace(url); return; } catch (e) {}
+  }
+  window.location.href = url;
 }
 
 function picture(name, { alt = "", eager = false, sizes = "100vw", w = 960, h = 720 } = {}) {
@@ -953,7 +977,7 @@ function openSheet(id) {
     <p class="note">La disponibilité se confirme sur WhatsApp. Paiement à la remise à Témara · Avance Wafacash / Cash Plus pour les autres villes, avance et solde vérifiés avant tout envoi. Aucun paiement en ligne.</p>
     <button type="button" class="cta" data-add="${esc(p.id)}" style="margin-top:.8rem">Ajouter au panier</button>
     <button type="button" class="btn wa" data-add-open="${esc(p.id)}" style="width:100%;margin-top:.5rem">Ajouter et voir le message</button>`;
-  $("#sheetDlg").showModal();
+  ouvrirDlg($("#sheetDlg"));
 }
 
 function toast(txt) {
@@ -1030,7 +1054,7 @@ function addFrom(id, sourceEl, { open = false } = {}) {
   setTimeout(() => btn?.classList.remove("pulse"), 400);
   toast(`C’est noté · ${p.nom} — ${prixTxt(p)}. Marhba.`);
   if (open) {
-    $("#sheetDlg").close?.();
+    fermerDlg($("#sheetDlg"));
     ouvrirPanier();
   }
 }
@@ -1126,15 +1150,15 @@ document.addEventListener("click", (e) => {
   if (dec) { setQty(dec.dataset.dec, -1); if ($("#cartDlg")?.open) renduPanier(); return; }
   const open = e.target.closest("[data-open]");
   if (open) { openSheet(open.dataset.open); return; }
-  if (e.target.closest("[data-close-sheet]")) { $("#sheetDlg").close(); return; }
+  if (e.target.closest("[data-close-sheet]")) { fermerDlg($("#sheetDlg")); return; }
   if (e.target.closest("#openCart") || e.target.closest("[data-open-cart]")) { ouvrirPanier(); return; }
-  if (e.target.closest("[data-close-cart]")) { $("#cartDlg")?.close(); return; }
+  if (e.target.closest("[data-close-cart]")) { fermerDlg($("#cartDlg")); return; }
   if (e.target.closest("#vider")) { cart = {}; localStorage.setItem(STORAGE_CART, "{}"); sync(); markCart(); renduPanier(); return; }
   const waBtn = e.target.closest("#cartWa, #barWa");
   if (waBtn && lines().length) { deposerPuisWhatsApp(e); }
 });
-$("#sheetDlg").addEventListener("click", (e) => { if (e.target.id === "sheetDlg") e.target.close(); });
-$("#cartDlg").addEventListener("click", (e) => { if (e.target.id === "cartDlg") e.target.close(); });
+$("#sheetDlg").addEventListener("click", (e) => { if (e.target.id === "sheetDlg") fermerDlg(e.target); });
+$("#cartDlg").addEventListener("click", (e) => { if (e.target.id === "cartDlg") fermerDlg(e.target); });
 
 $("#toutVoir").addEventListener("click", (e) => {
   e.preventDefault();
