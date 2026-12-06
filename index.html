@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tifawin Temara · La maison Tifawin à Massira 1, Témara</title>
-<meta name="description" content="Boutique d’articles de maison à Massira 1, Témara : pack de 4 boîtes de rangement à 35 DH, poêle, passoires, théière et ustensiles. Paiement à la remise à Témara. Avance de 50 % via Wafacash / Cash Plus pour les autres villes, solde avant l’envoi.">
+<meta name="description" content="Boutique d’articles de maison à Massira 1, Témara. Paiement à la remise à Témara. Avance de 50 % via Wafacash / Cash Plus pour les autres villes, solde avant l’envoi.">
 <meta name="theme-color" content="#14352C">
 <link rel="canonical" href="https://tifawintemara.github.io/">
 <meta property="og:type" content="website">
@@ -27,9 +27,9 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" as="image" href="/img/ambiance/the-table-960.svg" type="image/svg+xml" imagesrcset="/img/ambiance/the-table-480.svg 480w, /img/ambiance/the-table-960.svg 960w, /img/ambiance/the-table-1440.svg 1280w" imagesizes="(min-width:900px) 50vw, 100vw">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Store","name":"Tifawin Temara","address":{"@type":"PostalAddress","streetAddress":"Massira 1","addressLocality":"Témara","addressCountry":"MA"},"areaServed":["Massira 1","Témara"],"url":"https://tifawintemara.github.io/","telephone":"+212604055855","image":"/img/og-tifawin.jpg","logo":"https://tifawintemara.github.io/icon-512.png","priceRange":"8-600 MAD","sameAs":["https://www.instagram.com/tifawintemara/","https://www.facebook.com/806212702576789"],"makesOffer":[{"@type":"Offer","price":"35","priceCurrency":"MAD","itemOffered":{"@type":"Product","name":"Pack de 4 boîtes de rangement"}},{"@type":"Offer","price":"45","priceCurrency":"MAD","itemOffered":{"@type":"Product","name":"Grande poêle 21 cm, rouge granite"}},{"@type":"Offer","price":"15","priceCurrency":"MAD","itemOffered":{"@type":"Product","name":"Passoires en plastique rouges"}},{"@type":"Offer","price":"20","priceCurrency":"MAD","itemOffered":{"@type":"Product","name":"Grandes fourchettes Lamacom (lot de 6)"}},{"@type":"Offer","price":"18","priceCurrency":"MAD","itemOffered":{"@type":"Product","name":"Pot à épices en verre"}},{"@type":"Offer","price":"18","priceCurrency":"MAD","itemOffered":{"@type":"Product","name":"Râpe inox"}}]}
+{"@context":"https://schema.org","@type":"Store","name":"Tifawin Temara","address":{"@type":"PostalAddress","streetAddress":"Massira 1","addressLocality":"Témara","addressCountry":"MA"},"areaServed":["Massira 1","Témara"],"url":"https://tifawintemara.github.io/","telephone":"+212604055855","image":"/img/og-tifawin.jpg","logo":"https://tifawintemara.github.io/icon-512.png","sameAs":["https://www.instagram.com/tifawintemara/","https://www.facebook.com/806212702576789"]}
 </script>
-<!-- v2026-12-03a -->
+<!-- v2026-12-06a -->
 <style>
 :root{
   --tea:#14352C; --tea-mid:#1F5346; --tea-bright:#2A6B58;
@@ -267,6 +267,22 @@ dialog.is-fallback-open{display:block;position:fixed;inset:auto 0 0;z-index:80;m
   background:#f3d7d2;color:#a33b2b;font-weight:700;letter-spacing:.04em;
   aspect-ratio:1;width:100%;height:100%;border-radius:1rem;font-size:.95rem;
 }
+
+.catalogue-vide{
+  margin:1.2rem auto 0;
+  padding:clamp(1.4rem,3vw,2.2rem) clamp(1.1rem,3vw,1.8rem);
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:1.15rem;
+  text-align:center;
+  color:var(--muted);
+  font-size:clamp(1rem,.95rem + .3vw,1.2rem);
+  line-height:1.45;
+  box-shadow:0 8px 24px rgba(20,53,44,.06);
+  max-width:36rem;
+  width:100%;
+}
+.board .catalogue-vide{margin-top:.2rem}
 </style>
 </head>
 <body>
@@ -359,21 +375,21 @@ dialog.is-fallback-open{display:block;position:fixed;inset:auto 0 0;z-index:80;m
       <div class="board" id="board-rangement"></div>
     </section>
 
-    <section class="une" id="une">
+    <section class="une" id="une" hidden>
       <p class="kicker">À la une</p>
       <h2>Quelques belles pièces, déjà en boutique.</h2>
       <div class="cards" id="uneCards"></div>
     </section>
 
-    <section class="ensembles" id="ensembles">
+    <section class="ensembles" id="ensembles" hidden>
       <figure class="ens-amb">
         <img data-amb="offrir" alt="Coffret enveloppé dans un linge, image d’ambiance" width="960" height="720" loading="lazy">
-        <figcaption>Image d’ambiance — les deux ensembles ci-dessous sont de vrais articles publiés, photographiés en boutique.</figcaption>
+        <figcaption>Image d’ambiance, pas un article en vente.</figcaption>
       </figure>
       <div class="ens-txt">
         <p class="kicker">Déjà composés</p>
         <h2>Deux ensembles, prêts à emporter.</h2>
-        <p class="lead">Ce ne sont pas des offres inventées : ce sont deux articles déjà publiés, vendus tels quels.</p>
+        <p class="lead">Des ensembles déjà composés, vendus tels quels, lorsqu’ils sont en ligne.</p>
         <div class="cards" id="ensCards"></div>
       </div>
     </section>
@@ -404,7 +420,7 @@ dialog.is-fallback-open{display:block;position:fixed;inset:auto 0 0;z-index:80;m
         <h2 id="catTitle">Le catalogue</h2>
         <p class="lead" id="catLead">Les mêmes objets, en liste, si vous préférez chercher par le nom.</p>
       </header>
-      <div id="lists"></div>
+      <div id="lists"><p class="catalogue-vide">Nouveaux articles bientôt disponibles.</p></div>
     </section>
   </main>
 
@@ -434,12 +450,11 @@ dialog.is-fallback-open{display:block;position:fixed;inset:auto 0 0;z-index:80;m
   <dialog id="sheetDlg" class="sheet"><div id="sheetBox"></div></dialog>
   <dialog id="cartDlg" class="cart"><div id="cartBox"></div></dialog>
 
-  <script type="application/json" id="catalogue-statique">[{"id":"boites","r":"rangement","nom":"Pack de 4 boîtes de rangement","prix":35,"img":"pack-4-boites","visuel":"/img/boites-campagne-1000.webp","d":"Quatre boîtes Lamacom en plastique alimentaire, en quatre tailles qui s’emboîtent. Pour conserver les restes, ranger les placards et garder la cuisine en ordre.","k":"boite rangement conservation lamacom plastique"},{"id":"poele21","r":"cuisson","nom":"Grande poêle 21 cm, rouge granite","prix":45,"img":"poele-21cm","visuel":"/img/poele-campagne-1200.webp","d":"Poêle Lamacom de 21 cm au revêtement effet granite rouge, avec manche noir. La taille idéale pour les œufs, les crêpes et la cuisine de tous les jours.","k":"poele granite rouge lamacom"},{"id":"poelemoy","r":"cuisson","nom":"Poêle moyenne rouge granite","prix":40,"img":"poele-moyenne-rouge","d":"Poêle Lamacom moyenne, revêtement effet granite rouge.","k":"poele granite rouge lamacom"},{"id":"poelepet","r":"cuisson","nom":"Petite poêle noire","prix":35,"img":"petite-poele-noire","d":"Petite poêle Lamacom noire.","k":"poele noire lamacom"},{"id":"passoires","r":"ustensiles","nom":"Passoires en plastique rouges","prix":15,"img":"passoires-rouges","visuel":"/img/passoires-campagne-1000.webp","d":"Passoire ronde Lamacom en plastique rouge, à tamis fin et long manche avec trou pour l’accrocher. Pour égoutter, filtrer et rincer fruits et légumes.","k":"passoire egoutter rouge plastique"},{"id":"fourchettes","r":"ustensiles","nom":"Grandes fourchettes Lamacom (lot de 6)","prix":20,"img":"fourchettes","visuel":"/img/fourchettes-campagne-1000.webp","d":"Grandes fourchettes Lamacom en métal brillant, pour la table de tous les jours et les repas en famille.","k":"fourchette couverts table"},{"id":"rape","r":"ustensiles","nom":"Râpe inox","prix":18,"img":"rape-inox","visuel":"/img/rape-campagne-1000.webp","d":"Râpe plate en acier inoxydable, avec plusieurs zones de râpage. Pour le fromage, les carottes, les courgettes et les zestes.","k":"rape inox fromage carotte"},{"id":"gcuil","r":"ustensiles","nom":"Grandes cuillères","prix":20,"img":"grandes-cuilleres","d":"","k":"cuillere couverts table"},{"id":"pcuil","r":"ustensiles","nom":"Petites cuillères","prix":16,"img":"petites-cuilleres","d":"","k":"cuillere cafe the couverts"},{"id":"bolsbl","r":"vaisselle","nom":"Bols blancs","prix":10,"img":"bols-blancs","d":"","k":"bol blanc vaisselle"},{"id":"bolsbu","r":"vaisselle","nom":"Bols bleus","prix":10,"img":"bols-bleus","d":"Bols en porcelaine à motif bleu.","k":"bol bleu porcelaine vaisselle"},{"id":"epices","r":"epices","nom":"Pot à épices en verre","prix":18,"visuel":"/img/pot-epices-campagne-1000.webp","d":"Pot en verre avec couvercle beige, bande effet bois à motif grec et petite cuillère. Pour garder les épices au sec et à portée de main. Vendu à l’unité.","k":"pot epices verre bocal","thumbVisuel":"/img/pot-epices-campagne-600.webp"},{"id":"panier","r":"paniers","nom":"Panier en corde de coton MINISO","prix":15,"img":"panier-miniso","d":"Panier MINISO en corde de coton tressée, avec anses.","k":"panier corde coton miniso rangement"},{"id":"plt1","r":"paniers","nom":"Plateau plastique T1","img":"plateaux-bois","prix":25,"d":"Plateau en plastique, taille 1.","k":"plateau plastique service"},{"id":"plt2","r":"paniers","nom":"Plateau plastique T2","img":"plateaux-bois","prix":30,"d":"Plateau en plastique, taille 2.","k":"plateau plastique service"},{"id":"plt3","r":"paniers","nom":"Plateau plastique T3","img":"plateaux-bois","prix":35,"d":"Plateau en plastique, taille 3.","k":"plateau plastique service"},{"id":"plt4","r":"paniers","nom":"Plateau plastique T4","img":"plateaux-bois","prix":45,"d":"Plateau en plastique, taille 4.","k":"plateau plastique service"},{"id":"w3757","r":"cuisson","nom":"Poêle inox Lamacom 26 cm","prix":220,"img":"poele-inox-26","d":"","k":"mekla cuisson 26cm lamacom inox","dc":1},{"id":"w3708","r":"cuisson","nom":"Poêle inox à deux anses Lamacom","prix":240,"img":"poele-deux-anses-inox","d":"","k":"poele deux anses inox lamacom"},{"id":"w3706","r":"cuisson","nom":"Kit de 3 moules à cake effet granite","prix":40,"img":"moules-cake-granite","d":"","k":"moule cake granite patisserie"},{"id":"w3667","r":"cuisson","nom":"Poêle à frites, petite","prix":110,"img":"poele-frites-petite","d":"","k":"poiles a frites petit friteuse"},{"id":"w3665","r":"cuisson","nom":"Poêle à frites","prix":130,"img":"poele-frites","d":"","k":"poiles a frites friteuse lamacom"},{"id":"w3681","r":"cuisson","nom":"Set de 5 casseroles, rouge","prix":420,"img":"casseroles-5-rouge","d":"","k":"casrona 5 pieces hmed rouge casserole","dc":1},{"id":"w3661","r":"cuisson","nom":"Set de 5 casseroles, gris à pois","prix":250,"img":"casseroles-5-grise-pois","d":"","k":"caserona 5 pieces grise pointie casserole","dc":1},{"id":"w3659","r":"cuisson","nom":"Set de 5 casseroles « fléchées »","prix":300,"img":"casseroles-5-flechees","d":"","k":"caserona flechés casserole"},{"id":"w3657","r":"cuisson","nom":"Set de 3 casseroles, orange","prix":120,"img":"casseroles-3-orange","d":"","k":"caserona orange trois pieces casserole"},{"id":"w3596","r":"cuisson","nom":"Casserole avec couvercle","prix":90,"img":"casserole-couvercle","d":"","k":"casrona bghataya casserole couvercle"},{"id":"w3422","r":"cuisson","nom":"Cocotte-minute 3 L, bleue","prix":400,"img":"cocotte-pression-3l","d":"","k":"cocotte pression autocuiseur taj","dc":1},{"id":"w3420","r":"cuisson","nom":"Cocotte-minute et couscoussier 3 L","prix":null,"img":"cocotte-couscoussier","d":"","k":"cocotte couscoussier auto taj multifonction"},{"id":"w3710","r":"the","nom":"Théière inox Lamacom, 12 verres","prix":120,"img":"theiere-lamacom-12","d":"","k":"theiere lamacom inox 12 verres"},{"id":"w3562","r":"the","nom":"Théière inox Lamacom, 10 verres","prix":90,"img":"theiere-lamacom-10","d":"","k":"theiere lamacom inox 10 verres"},{"id":"w3564","r":"the","nom":"Théière inox Lamacom, 8 verres","prix":80,"img":"theiere-lamacom-8","d":"","k":"theiere lamacom inox 8 verres"},{"id":"w3567","r":"the","nom":"Théière inox Lamacom, 6 verres","prix":75,"img":"theiere-lamacom-6","d":"","k":"theiere lamacom inox 6 verres"},{"id":"w3569","r":"the","nom":"Théière inox Lamacom, 2 verres","prix":55,"img":"theiere-lamacom-2","d":"","k":"theiere lamacom inox 2 verres"},{"id":"w3573","r":"the","nom":"Théière inox Sanar 48 oz","prix":90,"img":"theiere-sanar","d":"","k":"theiere sanar inox"},{"id":"w3571","r":"the","nom":"Théière Kobross 36 oz","prix":85,"img":"theiere-kobross","d":"","k":"theiere kobross"},{"id":"w3560","r":"the","nom":"Théière Taj Chachia 0,4 L","prix":70,"img":"theiere-taj-chachia","d":"","k":"theiere taj chachia tea pot"},{"id":"w3556","r":"the","nom":"Bouilloire sifflante inox Inoxia 3 L","prix":125,"img":"bouilloire-sifflante","d":"","k":"bouilloire sifflante inox inoxia"},{"id":"w3590","r":"the","nom":"Cafetière Fagor, couleur","prix":230,"img":"cafetiere-fagor-couleur","d":"","k":"cafetiere fagor"},{"id":"w3588","r":"the","nom":"Cafetière Fagor, grise","prix":200,"img":"cafetiere-fagor-grise","d":"","k":"cafetiere fagor gris"},{"id":"w3587","r":"the","nom":"Cafetière italienne, très grande","prix":90,"img":"cafetiere-italienne-xl","d":"","k":"cafetiere italie moka espresso"},{"id":"w3586","r":"the","nom":"Cafetière italienne, grande","prix":75,"img":"cafetiere-italienne-grande","d":"","k":"cafetiere italie moka espresso"},{"id":"w3585","r":"the","nom":"Cafetière italienne, moyenne","prix":68,"img":"cafetiere-italienne-moyenne","d":"","k":"cafetiere italie moka espresso"},{"id":"w3583","r":"the","nom":"Cafetière italienne, petite","prix":60,"img":"cafetiere-italienne-petite","d":"","k":"cafetiere italie moka espresso"},{"id":"w3581","r":"the","nom":"Thermos Tatch 1 L","prix":60,"img":"thermos-tatch","d":"","k":"thermos tatch"},{"id":"w3579","r":"the","nom":"Thermos blanc à pois","prix":75,"img":"thermos-blanc-pois","d":"","k":"thermos blanc pointies pois"},{"id":"w3577","r":"the","nom":"Thermos blanc à fruits","prix":70,"img":"thermos-blanc-fruits","d":"","k":"thermos blanc fruits"},{"id":"w3575","r":"the","nom":"Thermos blanc côtelé Kitchen","prix":75,"img":"thermos-blanc-kitchen","d":"","k":"thermos blanc kitchen vacuum flask"},{"id":"w3437","r":"the","nom":"Verres à thé décorés, 12 grands","prix":110,"img":"verres-the-12-grands","d":"","k":"kissan zaje 12 verres grand the"},{"id":"w3440","r":"the","nom":"Verres à thé décorés, 12 petits","prix":90,"img":"verres-the-12-petits","d":"","k":"kissan zaje 12 verres sghira the"},{"id":"w3444","r":"the","nom":"Verres à thé simples","prix":null,"img":"verres-the-simples","d":"","k":"verres de the simple"},{"id":"w3634","r":"the","nom":"Verres à thé Elite","prix":45,"img":"verres-the-elite","d":"","k":"elite kass atay verres the"},{"id":"w3636","r":"the","nom":"6 tasses à café avec soucoupes en verre","prix":40,"img":"tasses-cafe-verre-6","d":"","k":"tasse cafe sous tasse verre"},{"id":"w3749","r":"verres","nom":"Verres Luce, boîte de 6","prix":50,"img":"verres-luce-6","d":"","k":"verres a eau luce"},{"id":"w3654","r":"verres","nom":"Verres à eau dorés Mdahbin","prix":55,"img":"verres-mdahbin","d":"","k":"verres a eau mdahbin dore"},{"id":"w3630","r":"verres","nom":"Verres dorés Mdaheb, en boîte","prix":50,"img":"verres-mdaheb-boite","d":"","k":"kass mdaheb boite verres dore"},{"id":"w3652","r":"verres","nom":"Verres Revera 300 ml","prix":55,"img":"verres-revera","d":"","k":"kess revera verres"},{"id":"w3650","r":"verres","nom":"Verres Blinkmax, boîte de 6","prix":80,"img":"verres-blinkmax-6","d":"","k":"kess blinkmax verres boite 6"},{"id":"w3648","r":"verres","nom":"Verres City Glass, boîte de 6","prix":50,"img":"verres-city-glass-6","d":"","k":"city glass verres boite 6"},{"id":"w3461","r":"verres","nom":"Grands verres, boîte de 6","prix":45,"img":"grands-verres-6","d":"","k":"kess kbir boite 6 grand verres"},{"id":"w3381","r":"verres","nom":"Verres à pied Dreamlight, grands","prix":65,"img":"verres-dreamlight","d":"","k":"verres dreamlight pied"},{"id":"w29","r":"verres","nom":"Verres à pied Fabulous","prix":null,"img":"verres-fabulous","d":"","k":"verres fabulous pied"},{"id":"w3621","r":"verres","nom":"Carafe en verre Surahi","prix":40,"img":"carafe-surahi","d":"","k":"gharraf surahi carafe verre"},{"id":"w3628","r":"verres","nom":"Carafe Tango","prix":40,"img":"carafe-tango","d":"","k":"gharraf noir carafe tango"},{"id":"w3632","r":"verres","nom":"Bouteille en verre (Glass Bottle)","prix":40,"img":"bouteille-verre","d":"","k":"gharraf zaje avec pay bouteille verre"},{"id":"w3594","r":"verres","nom":"Carafe à eau en verre","prix":60,"img":"carafes-eau-verre","d":"","k":"vase eau carafe verre"},{"id":"w61","r":"verres","nom":"Gourde Sport","prix":30,"img":"gourde-sport","d":"","k":"gourde bouteille eau sport"},{"id":"w24","r":"vaisselle","nom":"Assiette (blanche ou noire)","prix":13,"img":"assiette-luminarc","d":"","k":"assiette luminarc blanche noire"},{"id":"w94","r":"vaisselle","nom":"Bols en bois ronds, set de 4","prix":75,"img":"bols-bois-ronds","d":"","k":"bols bois bambou rond"},{"id":"w89","r":"vaisselle","nom":"Bols en bois carrés, set de 4","prix":75,"img":"bols-bois-carres","d":"","k":"bols bois bambou carre"},{"id":"w3413","r":"vaisselle","nom":"Set de 2 plats ronds en verre Borcam","prix":75,"img":"plats-borcam-ronds","d":"","k":"bol rond borcam plat verre four"},{"id":"w3411","r":"vaisselle","nom":"Set de 2 plats ovales en verre Borcam","prix":75,"img":"plats-borcam-ovales","d":"","k":"bols ovale borcam plat verre four"},{"id":"w3409","r":"vaisselle","nom":"Set de 2 plats carrés en verre Borcam","prix":75,"img":"plats-borcam-carres","d":"","k":"bols carre borcam plat verre four"},{"id":"w3720","r":"vaisselle","nom":"Ferraka en verre, 6 compartiments","prix":150,"img":"ferraka-verre-6","d":"","k":"zaje ferraka six fruits secs"},{"id":"w3673","r":"vaisselle","nom":"Ferraka 6 coupelles sur plateau bois","prix":null,"img":"ferraka-6-plateau-bois","d":"","k":"ferraka zaje 6 fruits secs"},{"id":"w3373","r":"vaisselle","nom":"Ferraka 4 coupelles","prix":100,"img":"ferraka-4","d":"","k":"ferraka zaje 4 fruits secs","dc":1},{"id":"w3671","r":"vaisselle","nom":"Bonbonnière en verre Yesink","prix":40,"img":"bonbonniere-yesink","d":"","k":"soukarya yesink bonbonniere sucre"},{"id":"w3598","r":"vaisselle","nom":"Grande bonbonnière à miel","prix":45,"img":"bonbonniere-miel","d":"","k":"grande soukarya miel"},{"id":"w3405","r":"vaisselle","nom":"Bonbonnière en verre taillé, modèle A","prix":15,"img":"bonbonniere-a","d":"","k":"soukarya a bonbonniere"},{"id":"w3407","r":"vaisselle","nom":"Bonbonnière en verre taillé, modèle B","prix":15,"img":"bonbonniere-b","d":"","k":"soukrya b bonbonniere"},{"id":"w3696","r":"ustensiles","nom":"Cuillères à café Nka","prix":20,"img":"cuilleres-cafe-nka","d":"","k":"cuillere a cafe nka"},{"id":"w3694","r":"ustensiles","nom":"Cuillères à café au lait","prix":20,"img":"cuilleres-cafe-lait","d":"","k":"cuillere a cafe au lait"},{"id":"w3692","r":"ustensiles","nom":"Petites cuillères à café","prix":16,"img":"petites-cuilleres-cafe","d":"","k":"petite cuillere a cafe"},{"id":"w3606","r":"ustensiles","nom":"Pack couverts Lamacom A","prix":75,"img":"pack-lamacom-a","d":"","k":"pack lamacom couverts"},{"id":"w3604","r":"ustensiles","nom":"Râpe manuelle multi-faces","prix":18,"img":"rape-set","d":"","k":"7akaka yadawya rape"},{"id":"w3558","r":"ustensiles","nom":"Râpe inox Lamacom, bande rouge","prix":15,"img":"rape-lamacom-rouge","d":"","k":"7akaka lamacom inox rape"},{"id":"w3689","r":"ustensiles","nom":"Presse-ail","prix":18,"img":"presse-ail","d":"","k":"presse ail"},{"id":"w3602","r":"ustensiles","nom":"Fouet Lamacom","prix":18,"img":"fouet-lamacom","d":"","k":"fouet lamacom"},{"id":"w3600","r":"ustensiles","nom":"Coupe-légumes Lamacom + couteau offert","prix":40,"img":"coupe-legumes-lamacom","d":"","k":"lamacom katta3 coupe legumes couteau"},{"id":"w3704","r":"ustensiles","nom":"Essoreuse lave et sèche légumes Lamacom","prix":35,"img":"essoreuse-legumes","d":"","k":"lave seche legumes salade lamacom"},{"id":"w3502","r":"ustensiles","nom":"Petite passoire inox","prix":null,"img":"petite-passoire-inox","d":"","k":"misfat sghira inox passoire tamis"},{"id":"w3642","r":"ustensiles","nom":"Pince en métal","prix":20,"img":"pince-metal","d":"","k":"pince metal cuisine"},{"id":"w3500","r":"ustensiles","nom":"Ouvre-boîte","prix":null,"img":"ouvre-boite","d":"","k":"ouvre boite"},{"id":"w3464","r":"ustensiles","nom":"Éplucheur Lamacom","prix":null,"img":"eplucheur-lamacom","d":"","k":"epulcheur eplucheur lamacom"},{"id":"w3498","r":"ustensiles","nom":"Petit couteau de cuisine","prix":null,"img":"couteau-cuisine-petit","d":"","k":"couteau de cuisine 12 petit"},{"id":"w3494","r":"ustensiles","nom":"Couteaux, boîte de 4","prix":null,"img":"couteaux-4","d":"","k":"couteau 7adda boite 4"},{"id":"w3712","r":"rangement","nom":"8 bocaux de conservation en verre","prix":170,"img":"bocaux-conservation-8","d":"","k":"bocaux conservation verre"},{"id":"w3669","r":"rangement","nom":"9 bocaux de conservation en verre","prix":190,"img":"bocaux-conservation-9","d":"","k":"bocaux conservation verre","dc":1},{"id":"w3418","r":"rangement","nom":"Set de 12 bocaux en verre","prix":100,"img":"bocaux-verre-12","d":"","k":"glass jar set 12 bocaux"},{"id":"w3511","r":"rangement","nom":"Bocal en verre à clip 350 ml","prix":35,"img":"bocal-clip-350","d":"","k":"9er3a zaje 350ml bocal"},{"id":"w3509","r":"rangement","nom":"Bocal en verre à clip 750 ml","prix":null,"img":"bocal-clip-750","d":"","k":"9er3a zaje 750ml bocal"},{"id":"w3507","r":"rangement","nom":"Bocal en verre à clip 1 L","prix":40,"img":"bocal-clip-1l","d":"","k":"9er3a zaje 1 litre bocal"},{"id":"w3718","r":"rangement","nom":"Trois caissons de rangement en tissu","prix":150,"img":"caissons-tissu-3","d":"","k":"trois caissons rangement tissu"},{"id":"w3483","r":"rangement","nom":"Panier de rangement pour réfrigérateur","prix":18,"img":"panier-frigo","d":"","k":"chebka telaja frigo panier"},{"id":"w3554","r":"rangement","nom":"Égouttoir à vaisselle en aluminium","prix":300,"img":"egouttoir-vaisselle","d":"","k":"rangement vaisselle egouttoir dish rack"},{"id":"w3663","r":"rangement","nom":"Étagère à chaussures 8 niveaux","prix":90,"img":"etagere-chaussures","d":"","k":"rack chaussures etagere"},{"id":"w3375","r":"epices","nom":"Petit bocal à épices en verre","prix":8,"img":"petit-bocal-epices","d":"","k":"ker3a 3atrya sghira zaje bocal epices"},{"id":"w3610","r":"epices","nom":"9 bocaux à épices en verre","prix":160,"img":"bocaux-epices-9","d":"","k":"glass maroc epices 9 boites"},{"id":"w3608","r":"epices","nom":"Boîtes à épices sur support","prix":120,"img":"boites-epices-set","d":"","k":"boites a epices"},{"id":"w3615","r":"epices","nom":"Rack à épices avec bocaux","prix":170,"img":"rack-epices-bocaux","d":"","k":"rak avec bouteilles epices cookman"},{"id":"w3614","r":"epices","nom":"Huiliers décoratifs Zyata Maroc","prix":90,"img":"zyata-maroc","d":"","k":"zyata maroc huile bouteille"},{"id":"w3699","r":"epices","nom":"Huiliers en verre, grand modèle décoré","prix":90,"img":"zyata-kbira-matrouza","d":"","k":"zyata kbira matrouza huile"},{"id":"w3698","r":"epices","nom":"Huiliers en verre, grand modèle","prix":90,"img":"zyata-kbira","d":"","k":"zyata kbira huile oil bottle"},{"id":"w3697","r":"epices","nom":"Huiliers en verre, petit modèle","prix":70,"img":"zyata-sghira","d":"","k":"zyata sghira huile oil bottle"},{"id":"w101","r":"paniers","nom":"Panier doublé de tissu","prix":25,"img":"panier-tissu","d":"","k":"paniers panier tissu"},{"id":"w3402","r":"paniers","nom":"Corbeille à pain en corde blanche","prix":15,"img":"corbeille-pain","d":"","k":"sella bida khoubz pain corbeille"},{"id":"w3415","r":"paniers","nom":"Plateau de service rond inox Lamacom","prix":null,"img":"plateau-inox-rond","d":"","k":"plateau a servir inox circulaire lamacom"},{"id":"w3679","r":"paniers","nom":"Sinya en métal sur pieds, grande","prix":180,"img":"sinya-pieds-grande","d":"","k":"sinya m3den pieds grande plateau"},{"id":"w3677","r":"paniers","nom":"Sinya en métal sur pieds, moyenne","prix":130,"img":"sinya-pieds-moyenne","d":"","k":"sinya m3den pieds moyen plateau","dc":1},{"id":"w3714","r":"electro","nom":"Gaufrier-panini 2 en 1 Lamacom","prix":330,"img":"gaufrier-panini","d":"","k":"panini gaufrier","dc":1},{"id":"w3617","r":"electro","nom":"Grill panini Heilbron","prix":190,"img":"grill-panini","d":"","k":"grille panini machine"},{"id":"w3592","r":"electro","nom":"Grill électrique Itimat 2000 W","prix":200,"img":"grill-electrique-2000w","d":"","k":"shouwaaya electric grill"},{"id":"w3716","r":"electro","nom":"Bouilloire électrique en verre","prix":190,"img":"bouilloire-verre","d":"","k":"bouilloire verres electrique","dc":1},{"id":"w49","r":"electro","nom":"Mixeur plongeant KraftLine","prix":115,"img":"mixeur-kraftline","d":"","k":"hand blender kraftline mixeur"},{"id":"w3683","r":"electro","nom":"Hachoir Kraft Pro 2 L","prix":160,"img":"hachoir-pro-2l","d":"","k":"hachoir pro 2l"},{"id":"w3640","r":"electro","nom":"Hachoir Kraft Pro 3 L","prix":180,"img":"hachoir-kraft-pro-3l","d":"","k":"kraft pro hachoir 3 litre"},{"id":"w3538","r":"electro","nom":"Hachoir 2 L","prix":165,"img":"hachoir-2l","d":"","k":"hachoir 2l"},{"id":"w3540","r":"electro","nom":"Hachoir 3 L, 3 pièces","prix":180,"img":"hachoir-3l","d":"","k":"hachoir 3l 3 pieces"},{"id":"w3725","r":"maison","nom":"Gants de ménage en latex","prix":20,"img":"gants-latex","d":"","k":"gants elastique industriel latex"},{"id":"w3722","r":"maison","nom":"Ramassoire","prix":18,"d":"","k":"ramassoire pelle"},{"id":"w3458","r":"maison","nom":"Mouchoirs Funny 600","prix":10,"img":"mouchoirs-funny","d":"","k":"klinex mouchoirs"},{"id":"w63","r":"maison","nom":"Serviette microfibre Far City","prix":10,"img":"serviette-microfibre","d":"","k":"towel serviette"},{"id":"w3379","r":"maison","nom":"Brûle-encens (mbikhra)","prix":15,"img":"brule-encens","d":"","k":"mbikhra encens"},{"id":"w3684","r":"maison","nom":"Serghina","prix":90,"img":"serghina","d":"","k":"serghina"},{"id":"w3619","r":"maison","nom":"Oud Amirat Arab","prix":20,"img":"oud-amirat-arab","d":"","k":"3oud amirat arab parfum oud"},{"id":"w3524","r":"maison","nom":"Dattes Al Fajr (tmer)","prix":60,"img":"dattes-al-fajr","d":"","k":"tmer vert dattes"},{"id":"w3453","r":"paniers","nom":"Sinya en métal, petite","prix":75,"img":"sinya-metal-petite","d":"","k":"sinya m3den plateau"},{"id":"w3454","r":"paniers","nom":"Sinya en métal, moyenne","prix":95,"img":"sinya-metal-moyenne","d":"","k":"sinya m3den plateau"},{"id":"w3455","r":"paniers","nom":"Sinya en métal, grande","prix":140,"img":"sinya-metal-grande","d":"","k":"sinya m3den plateau"}]</script>
   <script>
 (() => {
 "use strict";
 
-const VERSION = "v2026-12-03a";
+const VERSION = "v2026-12-06a";
 const WA = "212604055855";
 const SB = "https://cdwhuixkqwhbzgiomeuj.supabase.co";
 const SB_KEY = "sb_publishable_xmhBFFlT7QtTOz5yh-hv7g_r3Fw6QXZ";
@@ -460,7 +475,7 @@ const RAYONS = [
 ];
 const LIV = { zone_remise:"Massira 1, Témara", zone_tournee:null, frais_tournee_dh:null, frais_autre_ville_dh:null, acompte_autre_ville_dh:null, pct_avance_autre_ville:50, minimum_panier_dh:50, minimum_autre_ville_dh:300 };
 
-const P = JSON.parse(document.getElementById("catalogue-statique").textContent);
+let P = [];
 
 const MAXW = { "the-table": 1280, "the-detail": 1152, cuisine: 1152, rangement: 1152, offrir: 1152 };
 const AMB = (name) => {
@@ -478,64 +493,26 @@ const ROOM = {
     nom: "Thé à la marocaine",
     sous: "Le plateau, les verres, la théière",
     amb: "the-detail",
-    names: [
-      "Théière Taj Chachia 0,4 L",
-      "Verres à thé simples",
-      "Verres dorés Mdaheb, en boîte",
-      "Plateau de service rond inox Lamacom",
-      "Sinya en métal, grande",
-      "Théière inox Lamacom, 10 verres",
-    ],
     rs: ["the", "verres", "paniers"],
-    extraNoms: ["Bonbonnière en verre taillé, modèle A", "Bonbonnière en verre taillé, modèle B"],
   },
   cuisine: {
     id: "cuisine",
     nom: "La cuisine",
     sous: "Pour cuisiner, tout simplement",
     amb: "cuisine",
-    names: [
-      "Petite poêle noire",
-      "Set de 3 casseroles, orange",
-      "Cocotte-minute 3 L, bleue",
-      "Passoires en plastique rouges",
-      "Coupe-légumes Lamacom + couteau offert",
-      "Assiette (blanche ou noire)",
-    ],
     rs: ["cuisson", "ustensiles", "vaisselle"],
-    skipNoms: ["Bonbonnière en verre taillé, modèle A", "Bonbonnière en verre taillé, modèle B"],
   },
   rangement: {
     id: "rangement",
     nom: "Le rangement",
     sous: "Les placards, enfin en ordre",
     amb: "rangement",
-    names: [
-      "Pack de 4 boîtes de rangement",
-      "Bocal en verre à clip 1 L",
-      "Bocal en verre à clip 750 ml",
-      "Bocal en verre à clip 350 ml",
-      "Panier de rangement pour réfrigérateur",
-      "Huiliers décoratifs Zyata Maroc",
-    ],
     rs: ["rangement", "epices"],
   },
 };
 
-const UNE = [
-  "Théière Taj Chachia 0,4 L",
-  "Passoires en plastique rouges",
-  "Petite poêle noire",
-  "Sinya en métal, grande",
-  "Verres à thé simples",
-  "Cocotte-minute 3 L, bleue",
-  "Huiliers décoratifs Zyata Maroc",
-  "Plateau de service rond inox Lamacom",
-];
-const ENSEMBLES = [
-  "Pack de 4 boîtes de rangement",
-  "Set de 3 casseroles, orange",
-];
+const UNE = [];
+const ENSEMBLES = [];
 
 const $ = (s, el = document) => el.querySelector(s);
 function ouvrirDlg(dlg) {
@@ -553,7 +530,7 @@ function fermerDlg(dlg) {
   dlg.classList.remove("is-fallback-open");
 }
 
-const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&", "<": "<", ">": ">", '"': """ }[c]));
 const dh = (n) => `${Math.round(n)} DH`;
 const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 const byId = (id) => P.find((p) => p.id === id);
@@ -840,19 +817,27 @@ function fillAmb() {
   });
 }
 
-function listFor(roomId, { publishedOnly = false } = {}) {
+function listFor(roomId) {
   const r = ROOM[roomId];
-  return P.filter((p) => {
-    if (publishedOnly && hasLive() && !p.live) return false;
-    if (r.skipNoms?.includes(p.nom)) return false;
-    if (r.extraNoms?.includes(p.nom)) return true;
-    return r.rs.includes(p.r);
-  }).slice().sort((a, b) => (!!thumb(b)) - (!!thumb(a)) || (!!b.live) - (!!a.live) || a.nom.localeCompare(b.nom, "fr"));
+  if (!r) return [];
+  return P.filter((p) => r.rs.includes(p.r))
+    .slice()
+    .sort((a, b) => (!!thumb(b)) - (!!thumb(a)) || a.nom.localeCompare(b.nom, "fr"));
 }
 
 function unpublished() {
-  if (!hasLive()) return [];
-  return P.filter((p) => !p.live);
+  return [];
+}
+
+function messageVide() {
+  return `<p class="catalogue-vide">Nouveaux articles bientôt disponibles.</p>`;
+}
+
+function syncFeatured() {
+  const une = $("#une");
+  const ens = $("#ensembles");
+  if (une) une.hidden = !($("#uneCards")?.innerHTML || "").trim();
+  if (ens) ens.hidden = !($("#ensCards")?.innerHTML || "").trim();
 }
 
 function renderTiles() {
@@ -868,7 +853,8 @@ function renderBoard(id) {
   const room = ROOM[id];
   const board = $(`#board-${id}`);
   if (!board) return;
-  const items = room.names.map(byNom).filter(Boolean);
+  const items = listFor(id);
+  if (!items.length) { board.innerHTML = messageVide(); return; }
   board.innerHTML = items.map((p, i) => `
     <button type="button" class="obj${cart[p.id] ? " in-cart" : ""}" data-add="${esc(p.id)}">
       ${thumb(p)
@@ -904,44 +890,42 @@ function rowHtml(p) {
 }
 
 function renderUne() {
-  $("#uneCards").innerHTML = UNE.map(byNom).filter(Boolean).map(cardHtml).join("");
-  $("#ensCards").innerHTML = ENSEMBLES.map(byNom).filter(Boolean).map(cardHtml).join("");
+  const uneItems = P.filter((p) => p.coeur);
+  const ensItems = ENSEMBLES.map(byNom).filter(Boolean);
+  const uneEl = $("#uneCards");
+  const ensEl = $("#ensCards");
+  if (uneEl) uneEl.innerHTML = uneItems.map(cardHtml).join("");
+  if (ensEl) ensEl.innerHTML = ensItems.map(cardHtml).join("");
+  syncFeatured();
 }
 
 function renderLists() {
-  const publishedOnly = hasLive();
+  const lists = $("#lists");
+  if (!lists) return;
+  if (!P.length) {
+    lists.innerHTML = messageVide();
+    updateCatTitle();
+    return;
+  }
+  const used = new Set();
   let html = Object.values(ROOM).map((r) => {
-    const items = listFor(r.id, { publishedOnly });
+    const items = listFor(r.id);
+    items.forEach((p) => used.add(p.id));
     if (!items.length) return "";
     return `<div class="group" id="liste-${r.id}">
       <h3>${esc(r.nom)} <span class="note">· ${items.length} article${items.length > 1 ? "s" : ""}</span></h3>
       <div class="rows">${items.map(rowHtml).join("")}</div>
     </div>`;
   }).join("");
-
-  if (!publishedOnly) {
-    const used = new Set(Object.values(ROOM).flatMap((r) => listFor(r.id).map((p) => p.id)));
-    const extra = RAYONS.filter((r) => r.id === "electro" || r.id === "maison");
-    html += extra.map((r) => {
-      const items = P.filter((p) => p.r === r.id && !used.has(p.id)).sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
-      if (!items.length) return "";
-      return `<div class="group" id="liste-${r.id}">
-        <h3>${esc(r.nom)} <span class="note">· ${items.length} article${items.length > 1 ? "s" : ""}</span></h3>
-        <div class="rows">${items.map(rowHtml).join("")}</div>
-      </div>`;
-    }).join("");
-  } else {
-    const autres = unpublished();
-    if (autres.length) {
-      const byR = RAYONS.map((r) => ({ r, items: autres.filter((p) => p.r === r.id).sort((a, b) => a.nom.localeCompare(b.nom, "fr")) })).filter((x) => x.items.length);
-      html += `<div class="group autres" id="liste-autres">
-        <h3>Autres articles en boutique <span class="note">· ${autres.length} article${autres.length > 1 ? "s" : ""}</span></h3>
-        <p class="lead">Ces articles restent visibles ici, sous les articles publiés. Le prix ou la disponibilité peut se confirmer sur WhatsApp.</p>
-        ${byR.map(({ r, items }) => `<h4>${esc(r.nom)} <span class="note">· ${items.length}</span></h4><div class="rows">${items.map(rowHtml).join("")}</div>`).join("")}
-      </div>`;
-    }
+  const rest = P.filter((p) => !used.has(p.id)).sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
+  if (rest.length) {
+    const byR = RAYONS.map((r) => ({ r, items: rest.filter((p) => p.r === r.id) })).filter((x) => x.items.length);
+    html += byR.map(({ r, items }) => `<div class="group" id="liste-${r.id}">
+      <h3>${esc(r.nom)} <span class="note">· ${items.length} article${items.length > 1 ? "s" : ""}</span></h3>
+      <div class="rows">${items.map(rowHtml).join("")}</div>
+    </div>`).join("");
   }
-  $("#lists").innerHTML = html;
+  lists.innerHTML = html || messageVide();
   updateCatTitle();
   const q = $("#q");
   if (q && q.value.trim()) applySearch(q.value);
@@ -950,17 +934,12 @@ function renderLists() {
 function updateCatTitle() {
   const h = $("#catTitle");
   const lead = $("#catLead");
-  const nLive = liveN();
-  const nAutres = unpublished().length;
-  if (h) {
-    h.textContent = nLive
-      ? `Les ${nLive} articles publiés`
-      : `Le catalogue · ${P.length} articles`;
-  }
+  const n = P.length;
+  if (h) h.textContent = n ? `Les ${n} articles publiés` : "Le catalogue";
   if (lead && !($("#q")?.value || "").trim()) {
-    lead.textContent = nLive
-      ? (nAutres ? `Les objets publiés, en liste. ${nAutres} autres articles restent visibles plus bas.` : "Les mêmes objets, en liste, si vous préférez chercher par le nom.")
-      : "Les mêmes objets, en liste, si vous préférez chercher par le nom. Le catalogue en ligne n’a pas pu être chargé : voici la dernière liste connue.";
+    lead.textContent = n
+      ? "Les mêmes objets, en liste, si vous préférez chercher par le nom."
+      : "Nouveaux articles bientôt disponibles.";
   }
 }
 
@@ -1052,6 +1031,7 @@ function showRoom(id, { scroll = true } = {}) {
 function backHome(to = "#pieces") {
   document.querySelectorAll(".scene").forEach((s) => { s.hidden = true; });
   homeSections().forEach((el) => { el.hidden = false; });
+  syncFeatured();
   const el = $(to);
   el?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
@@ -1100,34 +1080,53 @@ function appliquerPhotoLive(cible, photos) {
   delete cible.manquant;
   Object.assign(cible, ph);
 }
-function fusionnerCatalogue(live) {
-  for (const a of live) {
-    const prix = a.prix_vente_dh == null ? null : Number(a.prix_vente_dh);
-    const exist = trouverArticle(a.nom);
-    if (exist) {
-      if (Number.isFinite(prix)) exist.prix = prix;
-      exist.live = true;
-      exist.idLive = a.id;
-      exist.stock = a.stock == null ? null : Number(a.stock);
-      exist.coeur = !!a.coup_de_coeur;
-      if (a.description && !exist.d) exist.d = a.description;
-      appliquerPhotoLive(exist, a.photos);
-    } else {
-      const ph = photoLive(a.photos);
-      P.push({
-        id: a.id,
-        r: CAT2R[a.categorie] || "maison",
-        nom: a.nom,
-        prix: Number.isFinite(prix) ? prix : null,
-        d: a.description || "",
-        k: norm(a.nom),
-        live: true,
-        stock: a.stock == null ? null : Number(a.stock),
-        coeur: !!a.coup_de_coeur,
-        ...ph,
-      });
+function articleDepuisLive(a) {
+  const prix = a.prix_vente_dh == null ? null : Number(a.prix_vente_dh);
+  const ph = photoLive(a.photos);
+  return {
+    id: a.id,
+    r: CAT2R[a.categorie] || "maison",
+    nom: a.nom,
+    prix: Number.isFinite(prix) ? prix : null,
+    d: a.description || "",
+    k: norm(a.nom),
+    live: true,
+    stock: a.stock == null ? null : Number(a.stock),
+    coeur: !!a.coup_de_coeur,
+    ...ph,
+  };
+}
+
+function remplacerCatalogue(live) {
+  P = Array.isArray(live) ? live.map(articleDepuisLive) : [];
+}
+
+function rendreCatalogue() {
+  renderUne();
+  renderLists();
+  document.querySelectorAll(".scene:not([hidden])").forEach((s) => renderBoard(s.dataset.scene));
+  sync();
+  markCart();
+  syncFeatured();
+}
+
+function viderCatalogue() {
+  P = [];
+  rendreCatalogue();
+}
+
+async function chargerLivraison() {
+  try {
+    const r2 = await fetch(SB + "/rest/v1/rpc/boutique_livraison", {
+      method: "POST",
+      headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, "Content-Type": "application/json" },
+    });
+    if (r2.ok) {
+      let d = await r2.json();
+      if (typeof d === "string") try { d = JSON.parse(d); } catch (e) { d = null; }
+      if (d && typeof d === "object" && !Array.isArray(d)) Object.assign(LIV, d);
     }
-  }
+  } catch (e) {}
 }
 
 async function chargerCatalogue() {
@@ -1135,27 +1134,15 @@ async function chargerCatalogue() {
     const r = await fetch(SB + "/rest/v1/catalogue_public?select=id,nom,description,prix_vente_dh,categorie,ordre,photos,coup_de_coeur,stock&order=ordre", {
       headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY },
     });
-    if (!r.ok) return;
+    if (!r.ok) { viderCatalogue(); return; }
     const live = await r.json();
-    if (!Array.isArray(live) || !live.length) return;
-    fusionnerCatalogue(live);
-    try {
-      const r2 = await fetch(SB + "/rest/v1/rpc/boutique_livraison", {
-        method: "POST",
-        headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, "Content-Type": "application/json" },
-      });
-      if (r2.ok) {
-        let d = await r2.json();
-        if (typeof d === "string") try { d = JSON.parse(d); } catch (e) { d = null; }
-        if (d && typeof d === "object" && !Array.isArray(d)) Object.assign(LIV, d);
-      }
-    } catch (e) {}
-    renderUne();
-    renderLists();
-    document.querySelectorAll(".scene:not([hidden])").forEach((s) => renderBoard(s.dataset.scene));
-    sync();
-    markCart();
-  } catch (e) {}
+    if (!Array.isArray(live)) { viderCatalogue(); return; }
+    remplacerCatalogue(live);
+    await chargerLivraison();
+    rendreCatalogue();
+  } catch (e) {
+    viderCatalogue();
+  }
 }
 
 fillAmb();
@@ -1164,6 +1151,7 @@ renderUne();
 renderLists();
 sync();
 markCart();
+syncFeatured();
 chargerCatalogue();
 
 document.addEventListener("click", (e) => {
