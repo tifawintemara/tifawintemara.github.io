@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<script>
+(function () {
+  var p = location.pathname;
+  var bas = p.toLowerCase();
+  if (bas === '/gestion' || bas.indexOf('/gestion/') === 0) {
+    var reste = p.replace(/^\/gestion\/?/i, '');
+    location.replace('/tifawin-gestion/' + reste + location.search + location.hash);
+  }
+})();
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page introuvable · Tifawin Temara</title>
