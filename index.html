@@ -263,6 +263,10 @@ dialog.is-fallback-open{display:block;position:fixed;inset:auto 0 0;z-index:80;m
 @media(min-width:700px){dialog.is-fallback-open{inset:5vh auto;margin:auto}}
 
 
+.sur-commande{display:inline-block;margin:.3rem 0 0;padding:.1rem .55rem;border:1px solid rgba(200,137,10,.55);border-radius:99px;background:#FBF0DD;color:#7A5208;font-size:.78rem;font-weight:700;line-height:1.35}
+.line .sur-commande{margin-top:.2rem}
+.line .ph.manquant{width:52px;height:52px;min-height:0;aspect-ratio:auto;border-radius:.6rem;font-size:.55rem;line-height:1.15;letter-spacing:0;padding:.1rem;overflow:hidden;overflow-wrap:anywhere}
+
 .ph.manquant{
   display:flex;align-items:center;justify-content:center;
   background:#f3d7d2;color:#a33b2b;font-weight:700;letter-spacing:.04em;
@@ -606,6 +610,12 @@ function photoKind(p) {
 function prixTxt(p) {
   return p.prix == null ? "Prix sur demande" : (p.prix + " DH");
 }
+// Stock ≤ 0 : l’article reste commandable, signalé « Sur commande » (fiche, panier, message WhatsApp). Stock inconnu (null) : rien.
+const SUR_COMMANDE = "Sur commande";
+function surCommande(p) {
+  return !!p && p.stock != null && Number.isFinite(Number(p.stock)) && Number(p.stock) <= 0;
+}
+const badgeSurCommande = (p) => surCommande(p) ? `<span class="sur-commande">${SUR_COMMANDE}</span>` : "";
 
 const STORAGE_CART = "tifawin-panier";
 let cart = {};
@@ -663,7 +673,7 @@ function message() {
     autre_ville: "Autre ville (avance de " + pctAvance() + " % via Wafacash ou Cash Plus, solde avant l’envoi, sans réduction)",
   };
   let txt = "Salam Tifawin Temara,\nJe voudrais commander" + (commande.code ? " (code " + commande.code + ")" : "") + " :\n";
-  txt += ls.map(({ p, n }) => p.prix == null ? `• ${n} × ${p.nom} (prix à me confirmer)` : `• ${n} × ${p.nom} (${p.prix} DH) = ${p.prix * n} DH`).join("\n");
+  txt += ls.map(({ p, n }) => (p.prix == null ? `• ${n} × ${p.nom} (prix à me confirmer)` : `• ${n} × ${p.nom} (${p.prix} DH) = ${p.prix * n} DH`) + (surCommande(p) ? ` — ${SUR_COMMANDE}` : "")).join("\n");
   txt += `\nTotal des articles : ${total()} DH` + (ls.some((x) => x.p.prix == null) ? " (hors articles à prix sur demande)" : "");
   txt += "\n" + modes[commande.mode];
   if (commande.mode === "tournee_temara") {
@@ -719,7 +729,7 @@ function renduPanier() {
     <h2>Le message qui partira</h2>
     <ul class="lines">${ls.map(({ p, n }) => `<li class="line">
       ${thumb(p) ? `<img src="${esc(thumb(p))}" alt="" width="52" height="52">` : placeholderManquant()}
-      <div><b>${esc(p.nom)}</b><div class="note">${p.prix == null ? "Prix sur demande" : `${p.prix} DH × ${n} = <b>${p.prix * n} DH</b>`}</div></div>
+      <div><b>${esc(p.nom)}</b><div class="note">${p.prix == null ? "Prix sur demande" : `${p.prix} DH × ${n} = <b>${p.prix * n} DH</b>`}</div>${badgeSurCommande(p)}</div>
       <div class="step"><button type="button" data-dec="${esc(p.id)}" aria-label="Retirer">−</button><output>${n}</output><button type="button" data-inc="${esc(p.id)}" aria-label="Ajouter">+</button></div>
     </li>`).join("")}</ul>
     <div class="total"><span>Total des articles</span><b>${dh(tot)}</b></div>
@@ -1013,6 +1023,7 @@ function openSheet(id) {
     <p class="kicker">${esc(rayNom(p.r))} · ${esc(cap)}</p>
     <h2>${esc(p.nom)}</h2>
     <p class="prix"><strong>${esc(prixTxt(p))}</strong></p>
+    ${surCommande(p) ? `<p>${badgeSurCommande(p)}</p>` : ""}
     ${p.d ? `<p class="lead">${esc(p.d)}</p>` : ""}
     <p class="note">La disponibilité se confirme sur WhatsApp. Paiement à la remise à Témara · Avance de 50 % via Wafacash / Cash Plus pour les autres villes, solde avant l’envoi. Aucun paiement en ligne.</p>
     <button type="button" class="cta" data-add="${esc(p.id)}" style="margin-top:.8rem">Ajouter au panier</button>
