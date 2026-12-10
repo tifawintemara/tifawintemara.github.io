@@ -569,7 +569,9 @@ function fermerDlg(dlg) {
 }
 
 const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "\u0026amp;", "<": "\u0026lt;", ">": "\u0026gt;", '"': "\u0026quot;" }[c]));
-const dh = (n) => `${Math.round(n)} DH`;
+// Montants au centime : même valeur affichée dans le panier, la barre et le message WhatsApp (prix numeric(10,2)).
+const centimes = (n) => Math.round((Number(n) || 0) * 100) / 100;
+const dh = (n) => `${centimes(n)} DH`;
 const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 const byId = (id) => P.find((p) => p.id === id);
 const byNom = (nom) => P.find((p) => p.nom === nom);
@@ -625,7 +627,7 @@ function lines() {
 }
 function total() {
   // Prix tels qu’affichés : aucune réduction (y compris en mode avance Wafacash / Cash Plus).
-  return lines().reduce((s, { p, n }) => s + (Number(p.prix) || 0) * n, 0);
+  return centimes(lines().reduce((s, { p, n }) => s + (Number(p.prix) || 0) * n, 0));
 }
 function count() {
   return lines().reduce((s, x) => s + x.n, 0);
@@ -663,7 +665,7 @@ function message() {
     autre_ville: "Autre ville (avance de " + pctAvance() + " % via Wafacash ou Cash Plus, solde avant l’envoi, sans réduction)",
   };
   let txt = "Salam Tifawin Temara,\nJe voudrais commander" + (commande.code ? " (code " + commande.code + ")" : "") + " :\n";
-  txt += ls.map(({ p, n }) => p.prix == null ? `• ${n} × ${p.nom} (prix à me confirmer)` : `• ${n} × ${p.nom} (${p.prix} DH) = ${p.prix * n} DH`).join("\n");
+  txt += ls.map(({ p, n }) => p.prix == null ? `• ${n} × ${p.nom} (prix à me confirmer)` : `• ${n} × ${p.nom} (${p.prix} DH) = ${centimes(p.prix * n)} DH`).join("\n");
   txt += `\nTotal des articles : ${total()} DH` + (ls.some((x) => x.p.prix == null) ? " (hors articles à prix sur demande)" : "");
   txt += "\n" + modes[commande.mode];
   if (commande.mode === "tournee_temara") {
@@ -707,7 +709,7 @@ function autreSmall() {
 function renduPanier() {
   const box = $("#cartBox");
   if (!box) return;
-  const ls = lines(), c = count(), tot = total(), min = minCible(), reste = Math.max(0, min - tot);
+  const ls = lines(), c = count(), tot = total(), min = minCible(), reste = centimes(Math.max(0, min - tot));
   const aide = tot < min
     ? (commande.mode === "autre_ville"
       ? `Il reste ${reste} DH pour atteindre le minimum de ${min} DH (envoi vers une autre ville).`
@@ -719,7 +721,7 @@ function renduPanier() {
     <h2>Le message qui partira</h2>
     <ul class="lines">${ls.map(({ p, n }) => `<li class="line">
       ${thumb(p) ? `<img src="${esc(thumb(p))}" alt="" width="52" height="52">` : placeholderManquant()}
-      <div><b>${esc(p.nom)}</b><div class="note">${p.prix == null ? "Prix sur demande" : `${p.prix} DH × ${n} = <b>${p.prix * n} DH</b>`}</div></div>
+      <div><b>${esc(p.nom)}</b><div class="note">${p.prix == null ? "Prix sur demande" : `${p.prix} DH × ${n} = <b>${centimes(p.prix * n)} DH</b>`}</div></div>
       <div class="step"><button type="button" data-dec="${esc(p.id)}" aria-label="Retirer">−</button><output>${n}</output><button type="button" data-inc="${esc(p.id)}" aria-label="Ajouter">+</button></div>
     </li>`).join("")}</ul>
     <div class="total"><span>Total des articles</span><b>${dh(tot)}</b></div>
@@ -764,7 +766,7 @@ function renduPanier() {
 }
 
 function sync() {
-  const c = count(), tot = total(), min = minCible(), reste = Math.max(0, min - tot);
+  const c = count(), tot = total(), min = minCible(), reste = centimes(Math.max(0, min - tot));
   const dock = $("#dock");
   if (dock) {
     dock.classList.toggle("is-on", c > 0);
