@@ -27,7 +27,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" as="image" href="/img/ambiance/the-table-960.svg" type="image/svg+xml" imagesrcset="/img/ambiance/the-table-480.svg 480w, /img/ambiance/the-table-960.svg 960w, /img/ambiance/the-table-1440.svg 1280w" imagesizes="(min-width:900px) 50vw, 100vw">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Store","name":"Tifawin Temara","address":{"@type":"PostalAddress","streetAddress":"Massira 1","addressLocality":"Témara","addressCountry":"MA"},"areaServed":["Massira 1","Témara"],"url":"https://tifawintemara.github.io/","telephone":"+212604055855","image":"/img/og-tifawin.jpg","logo":"https://tifawintemara.github.io/icon-512.png","sameAs":["https://www.instagram.com/tifawintemara/","https://www.facebook.com/806212702576789"]}
+{"@context":"https://schema.org","@type":"Store","name":"Tifawin Temara","address":{"@type":"PostalAddress","streetAddress":"876, rue Tantan, Massira 1","addressLocality":"Témara","addressCountry":"MA"},"areaServed":["Massira 1","Témara"],"url":"https://tifawintemara.github.io/","telephone":"+212604055855","geo":{"@type":"GeoCoordinates","latitude":33.931708,"longitude":-6.896021},"hasMap":"https://maps.app.goo.gl/xL4tgYLpPGDwKBeL8","image":"/img/og-tifawin.jpg","logo":"https://tifawintemara.github.io/icon-512.png","sameAs":["https://www.instagram.com/tifawintemara/","https://www.facebook.com/806212702576789"]}
 </script>
 <!-- v2026-12-06a -->
 <style>
@@ -283,6 +283,25 @@ dialog.is-fallback-open{display:block;position:fixed;inset:auto 0 0;z-index:80;m
   width:100%;
 }
 .board .catalogue-vide{margin-top:.2rem}
+
+/* Nous trouver : emplacement exact du magasin */
+.trouver{padding:clamp(1.8rem,3.5vw,2.6rem) var(--edge);width:100%;scroll-margin-top:5.2rem}
+.trouver-carte{display:grid;gap:1rem;background:#fff;border:1px solid var(--line);border-radius:1.25rem;overflow:hidden;box-shadow:0 10px 30px rgba(20,53,44,.07)}
+.trouver-map{position:relative;width:100%;aspect-ratio:4/5;min-height:17rem;background:var(--ivory-2)}
+.trouver-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.trouver-info{padding:0 1.1rem 1.2rem;min-width:0}
+.trouver-nom{font-family:var(--display);font-size:1.3rem;margin:0 0 .3rem}
+.trouver-adr{font-style:normal;margin:0 0 .9rem;color:var(--muted);overflow-wrap:anywhere}
+.trouver-actions{display:flex;flex-wrap:wrap;gap:.6rem}
+.trouver-actions a{flex:1 1 10rem;min-height:2.9rem;gap:.45rem;text-align:center}
+.trouver .btn.wa{font-size:.95rem;padding:.7rem 1.1rem}
+@media(min-width:560px){.trouver-map{aspect-ratio:16/10;min-height:0}.trouver-actions a{flex:0 1 auto}}
+@media(min-width:960px){
+  .trouver-carte{grid-template-columns:minmax(0,1.55fr) minmax(18rem,1fr);align-items:stretch}
+  .trouver-map{aspect-ratio:16/9;order:0}
+  .trouver-info{display:flex;flex-direction:column;justify-content:center;padding:2rem clamp(1.4rem,2.5vw,2.4rem)}
+  .trouver-actions{flex-direction:column;align-items:stretch;max-width:20rem}
+}
 </style>
 </head>
 <body>
@@ -421,6 +440,24 @@ dialog.is-fallback-open{display:block;position:fixed;inset:auto 0 0;z-index:80;m
         <p class="lead" id="catLead">Les mêmes objets, en liste, si vous préférez chercher par le nom.</p>
       </header>
       <div id="lists"><p class="catalogue-vide">Nouveaux articles bientôt disponibles.</p></div>
+    </section>
+
+    <section class="trouver" id="nous-trouver" aria-labelledby="trouver-titre">
+      <p class="kicker">Nous trouver</p>
+      <h2 id="trouver-titre">Le magasin, à Massira 1, Témara.</h2>
+      <div class="trouver-carte">
+        <div class="trouver-map">
+          <iframe src="https://maps.google.com/maps?q=33.931708,-6.896021&amp;z=18&amp;output=embed" title="Emplacement de Tifawin Temara" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+        <div class="trouver-info">
+          <p class="trouver-nom">Tifawin Temara</p>
+          <address class="trouver-adr">876, rue Tantan, Massira 1, Témara, Maroc</address>
+          <div class="trouver-actions">
+            <a class="cta" href="https://www.google.com/maps/dir/?api=1&amp;destination=33.931708,-6.896021" target="_blank" rel="noopener">Itinéraire</a>
+            <a class="btn wa" href="https://wa.me/212604055855" target="_blank" rel="noopener">WhatsApp · 06 04 05 58 55</a>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
