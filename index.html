@@ -448,7 +448,7 @@ dialog.is-fallback-open{display:block;position:fixed;inset:auto 0 0;z-index:80;m
       <h2 id="trouver-titre">Le magasin, à Massira 1, Témara.</h2>
       <div class="trouver-carte">
         <div class="trouver-map">
-          <iframe src="https://maps.google.com/maps?q=33.931708,-6.896021&amp;z=18&amp;output=embed" title="Emplacement de Tifawin Temara" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <iframe data-src="https://maps.google.com/maps?q=33.931708,-6.896021&amp;z=18&amp;output=embed" title="Emplacement de Tifawin Temara" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
         <div class="trouver-info">
           <p class="trouver-nom">Tifawin Temara</p>
@@ -1190,6 +1190,16 @@ renderLists();
 sync();
 markCart();
 syncFeatured();
+(function carteDifferee() {
+  const f = document.querySelector("iframe[data-src]");
+  if (!f) return;
+  const charger = () => { f.src = f.dataset.src; f.removeAttribute("data-src"); };
+  if (!("IntersectionObserver" in window)) { charger(); return; }
+  const o = new IntersectionObserver((es) => {
+    if (es.some((e) => e.isIntersecting)) { o.disconnect(); charger(); }
+  }, { rootMargin: "300px 0px" });
+  o.observe(f);
+})();
 chargerCatalogue();
 
 document.addEventListener("click", (e) => {
