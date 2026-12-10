@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /_rollback/
-
-Sitemap: https://tifawintemara.github.io/sitemap.xml
