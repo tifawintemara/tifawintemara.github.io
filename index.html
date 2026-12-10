@@ -1249,9 +1249,15 @@ $("#q").addEventListener("input", (e) => {
 });
 $("#q").addEventListener("focus", () => backHome("#catalogue"));
 
+// Un seul endroit met à jour le message et les deux liens WhatsApp (panier et barre du bas).
+function majLiensWa() {
+  const txt = message();
+  const m = $("#msg"); if (m) m.textContent = txt;
+  for (const id of ["#cartWa", "#barWa"]) { const a = $(id); if (a) a.href = waUrl(txt); }
+}
 document.addEventListener("change", (e) => {
   if (e.target.name === "liv") { commande.mode = e.target.value; localStorage.setItem("tifawin-liv", commande.mode); renduPanier(); sync(); }
-  if (e.target.name === "pay") { commande.paiement = e.target.value; localStorage.setItem("tifawin-paiement", commande.paiement); const m = $("#msg"); if (m) m.textContent = message(); const a = $("#cartWa"); if (a) a.href = waUrl(message()); }
+  if (e.target.name === "pay") { commande.paiement = e.target.value; localStorage.setItem("tifawin-paiement", commande.paiement); majLiensWa(); }
 });
 document.addEventListener("input", (e) => {
   const map = { fNom: "nom", fTel: "tel", fAdresse: "adresse", fRepere: "repere" };
@@ -1260,9 +1266,7 @@ document.addEventListener("input", (e) => {
   commande[k] = e.target.value;
   const store = { nom: "tifawin-nom", tel: "tifawin-tel", adresse: "tifawin-adresse", repere: "tifawin-repere" };
   localStorage.setItem(store[k], e.target.value);
-  const m = $("#msg"); if (m) m.textContent = message();
-  const a = $("#cartWa"); if (a) a.href = waUrl(message());
-  const bar = $("#barWa"); if (bar) bar.href = waUrl(message());
+  majLiensWa();
 });
 
 })();
