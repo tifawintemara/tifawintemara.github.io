@@ -13,21 +13,21 @@
 <meta property="og:title" content="Tifawin Temara · La maison Tifawin">
 <meta property="og:description" content="Articles de maison à Massira 1, Témara. Commandez sur WhatsApp, vous payez à la remise.">
 <meta property="og:url" content="https://tifawintemara.github.io/">
-<meta property="og:image" content="/img/og-tifawin.jpg">
+<meta property="og:image" content="https://tifawintemara.github.io/img/og-tifawin.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Tifawin Temara, articles de maison et de cuisine dès 15 DH à Témara">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Tifawin Temara · La maison Tifawin">
 <meta name="twitter:description" content="Articles de maison à Massira 1, Témara. Commandez sur WhatsApp, vous payez à la remise.">
-<meta name="twitter:image" content="/img/og-tifawin.jpg">
+<meta name="twitter:image" content="https://tifawintemara.github.io/img/og-tifawin.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" as="image" href="/img/ambiance/the-table-960.svg" type="image/svg+xml" imagesrcset="/img/ambiance/the-table-480.svg 480w, /img/ambiance/the-table-960.svg 960w, /img/ambiance/the-table-1440.svg 1280w" imagesizes="100vw">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Store","name":"Tifawin Temara","address":{"@type":"PostalAddress","streetAddress":"876, rue Tantan, Massira 1","addressLocality":"Témara","addressCountry":"MA"},"areaServed":["Massira 1","Témara"],"url":"https://tifawintemara.github.io/","telephone":"+212604055855","geo":{"@type":"GeoCoordinates","latitude":33.931708,"longitude":-6.896021},"hasMap":"https://maps.app.goo.gl/xL4tgYLpPGDwKBeL8","image":"/img/og-tifawin.jpg","logo":"https://tifawintemara.github.io/icon-512.png","sameAs":["https://www.instagram.com/tifawintemara/","https://www.facebook.com/806212702576789"]}
+{"@context":"https://schema.org","@type":"Store","name":"Tifawin Temara","address":{"@type":"PostalAddress","streetAddress":"876, rue Tantan, Massira 1","addressLocality":"Témara","addressCountry":"MA"},"areaServed":["Massira 1","Témara"],"url":"https://tifawintemara.github.io/","telephone":"+212604055855","geo":{"@type":"GeoCoordinates","latitude":33.931708,"longitude":-6.896021},"hasMap":"https://maps.app.goo.gl/xL4tgYLpPGDwKBeL8","image":"https://tifawintemara.github.io/img/og-tifawin.jpg","logo":"https://tifawintemara.github.io/icon-512.png","sameAs":["https://www.instagram.com/tifawintemara/","https://www.facebook.com/806212702576789"]}
 </script>
 <!-- v2026-12-06a -->
 <style>
@@ -730,7 +730,7 @@ function renduPanier() {
     <p class="kicker">Votre commande</p>
     <h2>Le message qui partira</h2>
     <ul class="lines">${ls.map(({ p, n }) => `<li class="line">
-      ${thumb(p) ? `<img src="${esc(thumb(p))}" alt="" width="52" height="52">` : placeholderManquant()}
+      ${thumb(p) ? `<img src="${esc(thumb(p))}" alt="${esc(p.nom)}" width="52" height="52">` : placeholderManquant()}
       <div><b>${esc(p.nom)}</b><div class="note">${p.prix == null ? "Prix sur demande" : `${p.prix} DH × ${n} = <b>${centimes(p.prix * n)} DH</b>`}</div>${badgeSurCommande(p)}</div>
       <div class="step"><button type="button" data-dec="${esc(p.id)}" aria-label="Retirer">−</button><output>${n}</output><button type="button" data-inc="${esc(p.id)}" aria-label="Ajouter">+</button></div>
     </li>`).join("")}</ul>
@@ -917,7 +917,7 @@ function renderBoard(id) {
 function cardHtml(p) {
   return `<article class="card${cart[p.id] ? " in-cart" : ""}">
     <button type="button" class="pic" data-open="${esc(p.id)}" aria-label="${esc(p.nom)}">
-      ${thumb(p) ? `<img src="${esc(thumb(p))}" alt="" width="400" height="400" loading="lazy" decoding="async">` : placeholderManquant()}
+      ${thumb(p) ? `<img src="${esc(thumb(p))}" alt="${esc(p.nom)}" width="400" height="400" loading="lazy" decoding="async">` : placeholderManquant()}
     </button>
     <h3>${esc(p.nom)}</h3>
     <p class="prix">${esc(prixTxt(p))}</p>
@@ -929,7 +929,7 @@ function rowHtml(p) {
   const keys = esc((p.nom + " " + (p.k || "")).toLowerCase());
   return `<article class="row${cart[p.id] ? " in-cart" : ""}" data-nom="${keys}">
     <button type="button" class="pic" data-open="${esc(p.id)}" aria-label="${esc(p.nom)}">
-      ${thumb(p) ? `<img src="${esc(thumb(p))}" alt="" width="400" height="400" loading="lazy" decoding="async">` : placeholderManquant()}
+      ${thumb(p) ? `<img src="${esc(thumb(p))}" alt="${esc(p.nom)}" width="400" height="400" loading="lazy" decoding="async">` : placeholderManquant()}
     </button>
     <div>
       <h4>${esc(p.nom)}</h4>
@@ -1021,7 +1021,7 @@ function openSheet(id) {
   const src = photo(p);
   $("#sheetBox").innerHTML = `
     <button type="button" class="ghost" data-close-sheet>Fermer</button>
-    ${src ? `<img src="${esc(src)}" alt="" width="960" height="960">` : placeholderManquant('style="aspect-ratio:1;border-radius:1rem"')}
+    ${src ? `<img src="${esc(src)}" alt="${esc(p.nom)}" width="960" height="960">` : placeholderManquant('style="aspect-ratio:1;border-radius:1rem"')}
     <p class="kicker">${esc(rayNom(p.r))} · ${esc(cap)}</p>
     <h2>${esc(p.nom)}</h2>
     <p class="prix"><strong>${esc(prixTxt(p))}</strong></p>
