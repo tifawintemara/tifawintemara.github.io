@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Copier le site dans _site
-        run: rsync -a --exclude .git --exclude .github --exclude _b64 --exclude _site ./ _site/
+        run: rsync -a --exclude .git --exclude .github --exclude _b64 --exclude outils --exclude _site ./ _site/
       - name: Mettre à jour <lastmod> de sitemap.xml avec la date UTC du jour
         run: |
           set -e
