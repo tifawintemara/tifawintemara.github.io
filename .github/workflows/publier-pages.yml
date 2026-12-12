@@ -1,0 +1,49 @@
+# Publication de la vitrine sur GitHub Pages.
+# À chaque publication, <lastmod> de sitemap.xml reçoit la date UTC du jour dans le site publié
+# (aucun commit de retour sur main). Sur une PR, le site est seulement préparé et vérifié, sans publication.
+# Pour être actif, la source GitHub Pages du dépôt doit être réglée sur « GitHub Actions ».
+name: Publication · GitHub Pages
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: publication-pages-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  preparer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copier le site dans _site
+        run: rsync -a --exclude .git --exclude .github --exclude _b64 --exclude _site ./ _site/
+      - name: Mettre à jour <lastmod> de sitemap.xml avec la date UTC du jour
+        run: |
+          set -e
+          jour=$(date -u +%F)
+          sed -i -E "s#<lastmod>[^<]*</lastmod>#<lastmod>${jour}</lastmod>#g" _site/sitemap.xml
+          total=$(grep -c '<lastmod>' _site/sitemap.xml)
+          ok=$(grep -c "<lastmod>${jour}</lastmod>" _site/sitemap.xml || true)
+          [ "$total" -gt 0 ] && [ "$total" -eq "$ok" ] || { echo "ÉCHEC : <lastmod> non mis à jour ($ok/$total)"; exit 1; }
+          python3 -c "import xml.etree.ElementTree as E; E.parse('_site/sitemap.xml')"
+          echo "OK : $ok <lastmod> mis au ${jour}"
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  publier:
+    if: github.event_name != 'pull_request'
+    needs: preparer
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publication.outputs.page_url }}
+    steps:
+      - id: publication
+        uses: actions/deploy-pages@v4
