@@ -663,6 +663,24 @@ function proposerAvance(tot) {
 function acompteLib() {
   return proposerAvance(total()).lib + " Wafacash ou Cash Plus uniquement. Prix tels qu’affichés, sans réduction. Le solde est payé avant l’envoi.";
 }
+// Instructions de paiement de l’avance (autre ville), reprises telles quelles dans le message WhatsApp.
+function instructionsPaiement() {
+  const tot = total();
+  const av = proposerAvance(tot);
+  const solde = centimes(Math.max(0, tot - av.n));
+  const moyen = commande.paiement === "wafacash" ? "Wafacash" : commande.paiement === "cash_plus" ? "Cash Plus" : "Wafacash ou Cash Plus";
+  const ref = commande.code || "le code de commande";
+  const fraisEnvoi = LIV.frais_autre_ville_dh == null || LIV.frais_autre_ville_dh === "" ? " + frais d’envoi à confirmer" : " + " + LIV.frais_autre_ville_dh + " DH de frais d’envoi";
+  return [
+    "Paiement de l’avance :",
+    "1. Code de commande : " + (commande.code || "(créé à l’envoi)"),
+    "2. Moyen : " + moyen + " (aucun autre moyen, ni carte ni RIB)",
+    "3. Avance à verser : " + av.n + " DH (" + av.pct + " % de " + tot + " DH), frais de transfert à ma charge",
+    "4. Solde : " + solde + " DH" + fraisEnvoi + ", payé avant l’envoi",
+    "5. Après votre appel (nom du bénéficiaire), je verse l’avance avec la référence " + ref + ", puis j’envoie ici la photo du reçu (code de transfert + montant).",
+    "Aucun envoi tant que l’avance et le solde n’ont pas été vérifiés. Pas de réduction.",
+  ].join("\n");
+}
 function message() {
   const ls = lines();
   if (!ls.length) return "Bonjour Tifawin Temara, je voudrais des informations sur vos articles.";
@@ -687,9 +705,7 @@ function message() {
   if (commande.mode === "autre_ville") {
     txt += "\n" + texteFrais(LIV.frais_autre_ville_dh, "Frais vers une autre ville");
     txt += "\n" + acompteLib();
-    if (commande.paiement === "wafacash") txt += "\nJe paierai l’avance chez Wafacash, avec le code de commande comme référence.";
-    if (commande.paiement === "cash_plus") txt += "\nJe paierai l’avance chez Cash Plus, avec le code de commande comme référence.";
-    txt += "\nAprès votre appel (nom du bénéficiaire), j’envoie la photo du reçu (code + montant) sur WhatsApp. Le solde est payé avant l’envoi. Aucun envoi tant que l’avance et le solde n’ont pas été vérifiés. Pas de réduction.";
+    txt += "\n" + instructionsPaiement();
   }
   if (nom) txt += "\nPrénom : " + nom;
   if (tel) txt += "\nTéléphone : " + tel;
@@ -742,7 +758,6 @@ function renduPanier() {
       <div class="bubble" id="msg"></div>
       <p class="hint">Voici le message exact. Rien n’est envoyé tout seul.</p>
     </div>
-    <a class="btn wa" id="cartWa" href="#" rel="noopener noreferrer">Envoyer cette conversation sur WhatsApp</a>
     <fieldset class="liv"><legend>Comment recevoir la commande</legend>
       <label><input type="radio" name="liv" value="retrait_massira" ${commande.mode === "retrait_massira" ? "checked" : ""}> <span>Retrait à Massira 1, Témara</span><small>Vous payez au moment du retrait. Pas de frais de tournée.</small></label>
       <label><input type="radio" name="liv" value="tournee_temara" ${commande.mode === "tournee_temara" ? "checked" : ""}> <span>Livraison tournée locale (Témara)</span><small>${esc(tourneeSmall())}</small></label>
@@ -750,7 +765,7 @@ function renduPanier() {
     </fieldset>
     <div class="fields">
       <label>Prénom (facultatif)<input id="fNom" value="${esc(commande.nom)}" autocomplete="given-name"></label>
-      <label>Téléphone (facultatif)<input id="fTel" type="tel" inputmode="tel" value="${esc(commande.tel)}"></label>
+      <label>${commande.mode === "autre_ville" ? "Téléphone (obligatoire)" : "Téléphone (facultatif)"}<input id="fTel" type="tel" inputmode="tel" autocomplete="tel" value="${esc(commande.tel)}"${commande.mode === "autre_ville" ? " required" : ""}></label>
       ${commande.mode !== "retrait_massira" ? `<label>Adresse ou quartier<input id="fAdresse" value="${esc(commande.adresse)}"></label>
       <label>Point de repère (facultatif)<input id="fRepere" value="${esc(commande.repere)}"></label>` : ""}
     </div>
@@ -760,15 +775,17 @@ function renduPanier() {
         : `<label><input type="radio" name="pay" value="wafacash" ${commande.paiement === "wafacash" ? "checked" : ""}> <span>Avance via Wafacash</span><small>${esc(acompteLib())}</small></label>
       <label><input type="radio" name="pay" value="cash_plus" ${commande.paiement === "cash_plus" ? "checked" : ""}> <span>Avance via Cash Plus</span><small>${esc(acompteLib())}</small></label>
       <ol class="proc">
-        <li>La commande part sur WhatsApp, avec son code TF-…</li>
+        <li>La commande part sur WhatsApp, avec son code ${commande.code ? "<b>" + esc(commande.code) + "</b>" : "de commande (TF- suivi de 6 caractères, créé à l’envoi)"}.</li>
         <li>La boutique vous appelle et vous donne le nom du bénéficiaire.</li>
-        <li>Vous versez l’avance de ${pctAvance()} % (${esc(proposerAvance(tot).lib)}) chez Wafacash ou Cash Plus, en indiquant le code TF-… comme référence.</li>
+        <li>Vous versez l’avance de ${pctAvance()} % (${esc(proposerAvance(tot).lib)}) chez Wafacash ou Cash Plus, en indiquant ${commande.code ? "le code <b>" + esc(commande.code) + "</b>" : "ce code de commande"} comme référence.</li>
         <li>Vous envoyez la photo du reçu valide (code de transfert + montant) sur WhatsApp — pas sur ce site.</li>
         <li>Tifawin vérifie en appelant l’agence, en retirant l’argent, ou en s’y rendant, avant tout envoi.</li>
         <li>Le solde est payé avant l’envoi. Aucun envoi tant que l’avance et le solde n’ont pas été vérifiés. Pas de réduction : les prix restent ceux affichés.</li>
       </ol>
       <p class="note">Aucun paiement n’est demandé sur ce site. Nous ne demandons jamais de carte bancaire ni de RIB. Aucune réduction sur ce mode de paiement.</p>`)}
     </fieldset>
+    <p class="note alerte" id="depotErreur" hidden></p>
+    <a class="btn wa" id="cartWa" href="#" rel="noopener noreferrer">Envoyer cette conversation sur WhatsApp</a>
     <p class="note center">${commande.mode === "autre_ville" ? "Aucun paiement en ligne. Avance de " + pctAvance() + " % via Wafacash / Cash Plus, solde avant l’envoi. Prix tels qu’affichés, sans réduction." : "Aucun paiement n’est demandé sur ce site. Vous payez à la remise."}</p>
     <button type="button" class="ghost" id="vider">Tout retirer</button>`
     : `<p class="note">Votre panier est vide. Marhba, choisissez un objet dans une pièce.</p><button type="button" class="cta" data-close-cart>Revenir à la maison</button>`;
@@ -802,24 +819,46 @@ function ouvrirPanier() {
   ouvrirDlg($("#cartDlg"));
 }
 
+let envoiEnCours = false;
+let depotSig = "";
+function signatureCommande() {
+  return JSON.stringify([cart, commande.mode, commande.mode === "autre_ville" ? commande.paiement : "remise"]);
+}
+function erreurDepot(txt) {
+  const p = $("#depotErreur");
+  if (p) { p.textContent = txt || ""; p.hidden = !txt; }
+}
 async function deposerPuisWhatsApp(ev) {
   if (ev) ev.preventDefault();
   if (!lines().length) return;
-  const a = ev?.currentTarget || ev?.target?.closest?.("a") || $("#cartWa") || $("#barWa");
+  if (envoiEnCours) return; // anti double clic : un seul dépôt à la fois
+  const a = ev?.target?.closest?.("a") || $("#cartWa");
   if (commande.mode === "autre_ville") {
     if (total() < Number(LIV.minimum_autre_ville_dh || 300)) { renduPanier(); return; }
     if (commande.paiement !== "wafacash" && commande.paiement !== "cash_plus") {
       alert("Choisissez Wafacash ou Cash Plus pour l’avance (les seuls moyens proposés).");
       return;
     }
+    const tel = ($("#fTel")?.value || commande.tel || "").replace(/\D/g, "");
+    if (tel.length < 9) {
+      alert("Indiquez votre numéro de téléphone : il est obligatoire pour un envoi vers une autre ville.");
+      $("#fTel")?.focus();
+      return;
+    }
   }
+  envoiEnCours = true;
+  erreurDepot("");
+  if (a) { a.setAttribute("aria-disabled", "true"); a.setAttribute("aria-busy", "true"); }
   // Ouvrir la fenêtre tout de suite (geste du client) : après un await, le navigateur mobile bloque souvent window.open.
   let w = null;
   try { w = window.open("about:blank", "tifawin-wa"); } catch (e) { w = null; }
 
   const uuid = (s) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s || "");
   const ls = lines().map(({ p, n }) => ({ produit_id: uuid(p.idLive || p.id) ? (p.idLive || p.id) : null, nom: p.nom, quantite: n, prix: p.prix }));
-  try {
+  const sig = signatureCommande();
+  // Même panier, même mode, même paiement : le code déjà créé est réutilisé (pas de seconde commande).
+  if (!(commande.code && depotSig === sig)) try {
+    commande.code = "";
     const r = await fetch(SB + "/rest/v1/rpc/commande_deposer", {
       method: "POST",
       headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, "Content-Type": "application/json" },
@@ -834,13 +873,16 @@ async function deposerPuisWhatsApp(ev) {
         p_message: message(),
       }),
     });
-    const d = await r.json();
-    if (d && d.code) commande.code = d.code;
-  } catch (e) {}
+    const d = await r.json().catch(() => null);
+    if (r.ok && d && d.code) { commande.code = d.code; depotSig = sig; }
+    else erreurDepot("La commande n’a pas pu être enregistrée" + (d && d.message ? " (" + d.message + ")" : "") + ". Le message part quand même sur WhatsApp, sans code : la boutique vous en donnera un.");
+  } catch (e) {
+    erreurDepot("La commande n’a pas pu être enregistrée (connexion). Le message part quand même sur WhatsApp, sans code : la boutique vous en donnera un.");
+  }
+  envoiEnCours = false;
+  if (a) { a.removeAttribute("aria-disabled"); a.removeAttribute("aria-busy"); }
   const url = waUrl(message());
-  const m = $("#msg"); if (m) m.textContent = message();
-  if (a && a.tagName === "A") a.href = url;
-  const bar = $("#barWa"); if (bar) bar.href = url;
+  majLiensWa();
   if (w && !w.closed) {
     try { w.location.replace(url); return; } catch (e) {}
   }
@@ -1234,7 +1276,8 @@ document.addEventListener("click", (e) => {
   if (e.target.closest("#openCart") || e.target.closest("[data-open-cart]")) { ouvrirPanier(); return; }
   if (e.target.closest("[data-close-cart]")) { fermerDlg($("#cartDlg")); return; }
   if (e.target.closest("#vider")) { cart = {}; localStorage.setItem(STORAGE_CART, "{}"); sync(); markCart(); renduPanier(); return; }
-  const waBtn = e.target.closest("#cartWa, #barWa");
+  if (e.target.closest("#barWa")) { e.preventDefault(); if (lines().length) ouvrirPanier(); return; }
+  const waBtn = e.target.closest("#cartWa");
   if (waBtn && lines().length) { deposerPuisWhatsApp(e); }
 });
 $("#sheetDlg").addEventListener("click", (e) => { if (e.target.id === "sheetDlg") fermerDlg(e.target); });
