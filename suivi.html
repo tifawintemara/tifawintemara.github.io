@@ -16,7 +16,7 @@
   html.dir=lang==="dar"?"rtl":"ltr";
   html.dataset.lang=lang;
 })();
-<\/script>
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Suivre ma commande · Tifawin Temara</title>
 <meta name="description" content="Suivez votre commande Tifawin Temara avec son numéro et son code de suivi.">
@@ -141,7 +141,7 @@ const UI = {
 const lang = () => document.documentElement.dataset.lang === "dar" ? "dar" : "fr";
 const t = (k) => (UI[lang()] && UI[lang()][k]) || UI.fr[k] || k;
 const $ = (s) => document.querySelector(s);
-const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (ch) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (ch) => ({"&":"&","<":"<",">":">","\"":""","'":"&#39;"}[ch]));
 let dernier = null;
 
 function applyStatic(){
@@ -219,6 +219,6 @@ document.addEventListener("DOMContentLoaded", () => {
   if (p.get("n")) $("#c").focus();
 });
 })();
-<\/script>
+</script>
 </body>
 </html>
