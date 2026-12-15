@@ -2,6 +2,21 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<script>
+(function(){
+  var KEY="tifawin-lang";
+  var p=null;
+  try{ p=new URLSearchParams(location.search).get("lang"); }catch(e){}
+  var stored=null;
+  try{ stored=localStorage.getItem(KEY); }catch(e){}
+  var lang=(p==="dar"||p==="fr")?p:(stored==="dar"?"dar":"fr");
+  if(p==="dar"||p==="fr"){ try{ localStorage.setItem(KEY,p); }catch(e){} }
+  var html=document.documentElement;
+  html.lang=lang==="dar"?"ary":"fr";
+  html.dir=lang==="dar"?"rtl":"ltr";
+  html.dataset.lang=lang;
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tifawin Temara · La maison Tifawin à Massira 1, Témara</title>
 <meta name="description" content="Boutique d’articles de maison à Massira 1, Témara. Paiement à la remise à Témara. Avance de 50 % via Wafacash / Cash Plus pour les autres villes, solde avant l’envoi.">
@@ -30,7 +45,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tifawintemara.github.io/#organization","name":"Tifawin Temara","url":"https://tifawintemara.github.io/","logo":"https://tifawintemara.github.io/icon-512.png","sameAs":["https://www.instagram.com/tifawintemara/","https://www.facebook.com/806212702576789","https://www.tiktok.com/@tifawintemara"],"contactPoint":{"@type":"ContactPoint","telephone":"+212641178038","contactType":"customer service","areaServed":"MA","availableLanguage":["fr","ar"]}},{"@type":"HomeGoodsStore","@id":"https://tifawintemara.github.io/#store","name":"Tifawin Temara","alternateName":["La maison Tifawin","تيفاوين تمارة"],"description":"Boutique d’articles de maison à Massira 1, Témara. Paiement à la remise à Témara. Avance de 50 % via Wafacash / Cash Plus pour les autres villes, solde avant l’envoi.","url":"https://tifawintemara.github.io/","image":"https://tifawintemara.github.io/img/og-tifawin.jpg","logo":"https://tifawintemara.github.io/icon-512.png","telephone":"+212641178038","address":{"@type":"PostalAddress","streetAddress":"876, rue Tantan, Massira 1","addressLocality":"Témara","addressCountry":"MA"},"geo":{"@type":"GeoCoordinates","latitude":33.931708,"longitude":-6.896021},"hasMap":"https://maps.app.goo.gl/xL4tgYLpPGDwKBeL8","sameAs":["https://www.instagram.com/tifawintemara/","https://www.facebook.com/806212702576789","https://www.tiktok.com/@tifawintemara"],"currenciesAccepted":"MAD","paymentAccepted":"Paiement à la remise à Témara, Wafacash, Cash Plus","areaServed":[{"@type":"Place","name":"Massira 1, Témara"},{"@type":"City","name":"Témara"},{"@type":"Country","name":"Maroc","identifier":"MA"}],"parentOrganization":{"@id":"https://tifawintemara.github.io/#organization"},"hasOfferCatalog":{"@id":"https://tifawintemara.github.io/#catalog"}},{"@type":"OfferCatalog","@id":"https://tifawintemara.github.io/#catalog","name":"Les pièces de Tifawin Temara","url":"https://tifawintemara.github.io/#pieces","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"OfferCatalog","name":"Thé à la marocaine","description":"Le plateau, les verres, la théière","url":"https://tifawintemara.github.io/#scene-the"}},{"@type":"ListItem","position":2,"item":{"@type":"OfferCatalog","name":"La cuisine","description":"Casseroles, poêle, ustensiles","url":"https://tifawintemara.github.io/#scene-cuisine"}},{"@type":"ListItem","position":3,"item":{"@type":"OfferCatalog","name":"Le rangement","description":"Boîtes, bocaux, panier de frigo","url":"https://tifawintemara.github.io/#scene-rangement"}}]},{"@type":"WebSite","@id":"https://tifawintemara.github.io/#website","url":"https://tifawintemara.github.io/","name":"Tifawin Temara","inLanguage":"fr-MA","publisher":{"@id":"https://tifawintemara.github.io/#organization"}},{"@type":"WebPage","@id":"https://tifawintemara.github.io/#webpage","url":"https://tifawintemara.github.io/","name":"Tifawin Temara · La maison Tifawin à Massira 1, Témara","isPartOf":{"@id":"https://tifawintemara.github.io/#website"},"about":{"@id":"https://tifawintemara.github.io/#store"},"primaryImageOfPage":"https://tifawintemara.github.io/img/og-tifawin.jpg","inLanguage":"fr-MA"}]}
 </script>
-<!-- v2026-12-06a -->
+<!-- v2026-12-06a — aperçu local darija t508u, non publié -->
 <style>
 :root{
   --tea:#14352C; --tea-mid:#1F5346; --tea-bright:#2A6B58;
@@ -308,144 +323,190 @@ dialog.is-fallback-open{display:block;position:fixed;inset:auto 0 0;z-index:80;m
   .trouver-info{display:flex;flex-direction:column;justify-content:center;padding:2rem clamp(1.4rem,2.5vw,2.4rem)}
   .trouver-actions{flex-direction:column;align-items:stretch;max-width:20rem}
 }
+html[dir="rtl"]{--font:"Noto Sans Arabic",ui-sans-serif,system-ui,"Segoe UI",Tahoma,sans-serif;--display:"Noto Sans Arabic",Georgia,"Times New Roman",serif;}
+html[dir="rtl"] body{font-family:var(--font)}
+html[dir="rtl"] .brand small,html[dir="rtl"] .kicker,html[dir="rtl"] .badge{letter-spacing:0;text-transform:none}
+html[dir="rtl"] .prix,html[dir="rtl"] .tot,html[dir="rtl"] output{font-variant-numeric:normal}
+html[dir="rtl"] .hero-fig figcaption{left:auto;right:.7rem}
+html[dir="rtl"] .seek{margin-left:0;margin-inline-start:auto}
+@media(max-width:820px){html[dir="rtl"] .cart-btn{margin-left:0;margin-inline-start:auto}}
+.lang-switch{display:flex;flex:none;align-items:center;gap:0;border:1px solid rgba(232,184,74,.45);border-radius:999px;overflow:hidden;font-size:.68rem;letter-spacing:.04em}
+.lang-switch button{appearance:none;border:0;background:transparent;color:var(--ivory);padding:.38rem .65rem;cursor:pointer;font:inherit;letter-spacing:.04em;text-transform:uppercase;line-height:1.2}
+.lang-switch button[aria-pressed="true"]{background:var(--gold);color:var(--tea);font-weight:700}
+.lang-switch button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+html[dir="rtl"] .lang-switch,html[dir="rtl"] .lang-switch button{letter-spacing:0;text-transform:none}
+.brand .brand-ar{display:none}
+html[dir="rtl"] .brand .brand-latin{display:none}
+html[dir="rtl"] .brand .brand-ar{display:block;letter-spacing:0;text-transform:none}
+html,body{max-width:100%;overflow-x:clip}
+.brand,.nav,.seek,.lang-switch{min-width:0}
+@media(max-width:820px){
+  .lang-switch{order:2;margin-inline-start:.35rem}
+  .cart-btn{order:3;margin-inline-start:auto;padding:.4rem .7rem}
+  .nav{order:4}
+  .seek{order:5;margin-inline-start:0;width:100%}
+}
+@media(max-width:420px){
+  .lang-switch button{padding:.32rem .45rem;font-size:.6rem}
+}
+.skip{left:auto;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%)}
+.skip:focus{left:1rem;top:1rem;z-index:80;width:auto;height:auto;clip:auto;clip-path:none;overflow:visible;background:#fff;padding:.5rem}
+html[dir="rtl"] .skip:focus{left:auto;right:1rem}
+.lang-short{display:none}
+@media(max-width:420px){
+  .lang-switch .lang-long{display:none}
+  .lang-switch .lang-short{display:inline}
+  .brand small{letter-spacing:.04em}
+  .brand strong{font-size:clamp(1.05rem,4.2vw,1.25rem)}
+}
+
 </style>
 </head>
 <body>
-  <a class="skip" href="#pieces">Aller aux pièces</a>
+  <a class="skip" href="#pieces" data-i18n="skip">Aller aux pièces</a>
 
   <header class="top">
     <a class="brand" href="#haut">
       <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M14 20c0-7 5-12 10-12s10 5 10 12v12a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6z"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M34 22h5a4.5 4.5 0 0 1 0 9h-3"/></svg>
-      <span><strong>Tifawin</strong><small>Massira 1, Témara</small></span>
+      <span>
+        <strong class="brand-latin" lang="fr">Tifawin</strong>
+        <strong class="brand-ar" lang="ary">تيفوين</strong>
+        <small class="brand-latin" lang="fr">Massira 1, Témara</small>
+        <small class="brand-ar" lang="ary">ماسيرة 1، تمارة</small>
+      </span>
     </a>
-    <nav class="nav" aria-label="Les pièces">
-      <a href="#scene-the"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M6 9h9v6a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M15 11h2.2a2.2 2.2 0 0 1 0 4.4H15"/><path fill="none" stroke="currentColor" stroke-width="1.4" d="M9 5c.8 1 .8 2 0 3M12 5c.8 1 .8 2 0 3"/></svg><span>Thé</span></a>
-      <a href="#scene-cuisine"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="14" rx="7" ry="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M5 14V11c0-2 3-4 7-4s7 2 7 4v3M9 6v2M12 5v3M15 6v2"/></svg><span>Cuisine</span></a>
-      <a href="#scene-rangement"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4 11h16M12 6v13"/></svg><span>Rangement</span></a>
-      <a href="#catalogue" id="toutVoir"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M16 16l4 4"/></svg><span>Tout voir</span></a>
+    <div class="lang-switch" role="group" aria-label="Langue" data-i18n-aria="lang_aria">
+      <button type="button" data-set-lang="fr" lang="fr" aria-pressed="true"><span class="lang-long">Français</span><span class="lang-short">FR</span></button>
+      <button type="button" data-set-lang="dar" lang="ary" aria-pressed="false">الدارجة</button>
+    </div>
+    <nav class="nav" aria-label="Les pièces" data-i18n-aria="nav_aria">
+      <a href="#scene-the"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M6 9h9v6a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M15 11h2.2a2.2 2.2 0 0 1 0 4.4H15"/><path fill="none" stroke="currentColor" stroke-width="1.4" d="M9 5c.8 1 .8 2 0 3M12 5c.8 1 .8 2 0 3"/></svg><span data-i18n="nav_the">Thé</span></a>
+      <a href="#scene-cuisine"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="14" rx="7" ry="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M5 14V11c0-2 3-4 7-4s7 2 7 4v3M9 6v2M12 5v3M15 6v2"/></svg><span data-i18n="nav_cuisine">Cuisine</span></a>
+      <a href="#scene-rangement"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4 11h16M12 6v13"/></svg><span data-i18n="nav_rangement">Rangement</span></a>
+      <a href="#catalogue" id="toutVoir"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M16 16l4 4"/></svg><span data-i18n="nav_tout">Tout voir</span></a>
     </nav>
     <form class="seek" role="search" action="#catalogue">
-      <label class="sr" for="q">Rechercher un article</label>
-      <input id="q" type="search" placeholder="Rechercher…" autocomplete="off">
+      <label class="sr" for="q" data-i18n="search_label">Rechercher un article</label>
+      <input id="q" type="search" placeholder="Rechercher…" autocomplete="off" data-i18n-placeholder="search_placeholder">
     </form>
-    <button type="button" class="cart-btn" id="openCart">Panier <span class="cnt" id="cntTop">0</span></button>
+    <button type="button" class="cart-btn" id="openCart"><span data-i18n="panier">Panier</span> <span class="cnt" id="cntTop">0</span></button>
   </header>
 
   <main id="haut">
     <section class="hero">
       <figure class="hero-fig">
-        <img src="/img/ambiance/the-table-480.svg" srcset="/img/ambiance/the-table-480.svg 480w, /img/ambiance/the-table-960.svg 960w, /img/ambiance/the-table-1440.svg 1280w" sizes="100vw" width="1280" height="720" alt="Table de thé à la menthe, image d’ambiance" fetchpriority="high">
-        <figcaption>Image d’ambiance — les articles en vente sont photographiés en boutique.</figcaption>
+        <img src="/img/ambiance/the-table-480.svg" srcset="/img/ambiance/the-table-480.svg 480w, /img/ambiance/the-table-960.svg 960w, /img/ambiance/the-table-1440.svg 1280w" sizes="100vw" width="1280" height="720" alt="Table de thé à la menthe, image d’ambiance" data-i18n-alt="hero_alt" fetchpriority="high">
+        <figcaption data-i18n="hero_caption">Image d’ambiance — les articles en vente sont photographiés en boutique.</figcaption>
       </figure>
       <div class="hero-txt">
-        <p class="kicker">Marhba · Boutique à Témara</p>
-        <h1>La maison <em>Tifawin</em>.</h1>
-        <p class="lead">On prépare votre panier à Massira 1. Vous choisissez ici, on se confirme sur WhatsApp. <strong class="mention-paiement">Paiement à la remise à Témara · Avance de 50 % via Wafacash / Cash Plus pour les autres villes, solde avant l’envoi.</strong></p>
-        <a class="cta" href="#pieces">Voir les pièces</a>
+        <p class="kicker" data-i18n="hero_kicker">Marhba · Boutique à Témara</p>
+        <h1 data-i18n-html="hero_title_html">La maison <em>Tifawin</em>.</h1>
+        <p class="lead" data-i18n-html="hero_lead_html">On prépare votre panier à Massira 1. Vous choisissez ici, on se confirme sur WhatsApp. <strong class="mention-paiement">Paiement à la remise à Témara · Avance de 50 % via Wafacash / Cash Plus pour les autres villes, solde avant l’envoi.</strong></p>
+        <a class="cta" href="#pieces" data-i18n="cta_pieces">Voir les pièces</a>
         <ul class="trust">
-          <li>Paiement à la remise à Témara</li>
-          <li>Retrait à Massira 1, Témara</li>
-          <li>Confirmation par WhatsApp avant tout envoi</li>
-          <li>Vraies photos de la boutique</li>
-          <li>Aucun paiement en ligne</li>
+          <li data-i18n="trust_1">Paiement à la remise à Témara</li>
+          <li data-i18n="trust_2">Retrait à Massira 1, Témara</li>
+          <li data-i18n="trust_3">Confirmation par WhatsApp avant tout envoi</li>
+          <li data-i18n="trust_4">Vraies photos de la boutique</li>
+          <li data-i18n="trust_5">Aucun paiement en ligne</li>
         </ul>
       </div>
     </section>
 
     <section class="pieces" id="pieces">
-      <p class="kicker">Les pièces</p>
-      <h2>Entrez, touchez un objet, c’est dans le panier.</h2>
+      <p class="kicker" data-i18n="pieces_kicker">Les pièces</p>
+      <h2 data-i18n="pieces_title">Entrez, touchez un objet, c’est dans le panier.</h2>
       <div class="tiles" id="homeTiles"></div>
     </section>
 
     <section class="scene" id="scene-the" data-scene="the" hidden>
       <header class="scene-hd">
-        <button type="button" class="ghost" data-back>Retour</button>
-        <p class="kicker">Le rituel</p>
-        <h2>Thé à la marocaine</h2>
-        <p class="lead">Touchez une pièce photographiée en boutique pour l’ajouter au panier.</p>
+        <button type="button" class="ghost" data-back data-i18n="retour">Retour</button>
+        <p class="kicker" data-i18n="the_kicker">Le rituel</p>
+        <h2 data-i18n="the_title">Thé à la marocaine</h2>
+        <p class="lead" data-i18n="the_lead">Touchez une pièce photographiée en boutique pour l’ajouter au panier.</p>
       </header>
       <figure class="scene-amb">
-        <img data-amb="the-detail" alt="Thé versé dans un verre, image d’ambiance" width="960" height="720" loading="lazy">
-        <figcaption>Image d’ambiance, pas un article en vente.</figcaption>
+        <img data-amb="the-detail" alt="Thé versé dans un verre, image d’ambiance" data-i18n-alt="the_alt" width="960" height="720" loading="lazy">
+        <figcaption data-i18n="amb_caption">Image d’ambiance, pas un article en vente.</figcaption>
       </figure>
       <div class="board" id="board-the"></div>
     </section>
 
     <section class="scene" id="scene-cuisine" data-scene="cuisine" hidden>
       <header class="scene-hd">
-        <button type="button" class="ghost" data-back>Retour</button>
-        <p class="kicker">Au feu</p>
-        <h2>La cuisine</h2>
-        <p class="lead">Casseroles, poêle, ustensiles — un toucher, et c’est noté.</p>
+        <button type="button" class="ghost" data-back data-i18n="retour">Retour</button>
+        <p class="kicker" data-i18n="cuisine_kicker">Au feu</p>
+        <h2 data-i18n="cuisine_title">La cuisine</h2>
+        <p class="lead" data-i18n="cuisine_lead">Casseroles, poêle, ustensiles — un toucher, et c’est noté.</p>
       </header>
       <figure class="scene-amb">
-        <img data-amb="cuisine" alt="Cuisine claire et chaleureuse, image d’ambiance" width="960" height="720" loading="lazy">
-        <figcaption>Image d’ambiance, pas un article en vente.</figcaption>
+        <img data-amb="cuisine" alt="Cuisine claire et chaleureuse, image d’ambiance" data-i18n-alt="cuisine_alt" width="960" height="720" loading="lazy">
+        <figcaption data-i18n="amb_caption">Image d’ambiance, pas un article en vente.</figcaption>
       </figure>
       <div class="board" id="board-cuisine"></div>
     </section>
 
     <section class="scene" id="scene-rangement" data-scene="rangement" hidden>
       <header class="scene-hd">
-        <button type="button" class="ghost" data-back>Retour</button>
-        <p class="kicker">Les placards</p>
-        <h2>Le rangement</h2>
-        <p class="lead">Boîtes, bocaux, panier de frigo — touchez pour ajouter.</p>
+        <button type="button" class="ghost" data-back data-i18n="retour">Retour</button>
+        <p class="kicker" data-i18n="rangement_kicker">Les placards</p>
+        <h2 data-i18n="rangement_title">Le rangement</h2>
+        <p class="lead" data-i18n="rangement_lead">Boîtes, bocaux, panier de frigo — touchez pour ajouter.</p>
       </header>
       <figure class="scene-amb">
-        <img data-amb="rangement" alt="Placard bien rangé, image d’ambiance" width="960" height="720" loading="lazy">
-        <figcaption>Image d’ambiance, pas un article en vente.</figcaption>
+        <img data-amb="rangement" alt="Placard bien rangé, image d’ambiance" data-i18n-alt="rangement_alt" width="960" height="720" loading="lazy">
+        <figcaption data-i18n="amb_caption">Image d’ambiance, pas un article en vente.</figcaption>
       </figure>
       <div class="board" id="board-rangement"></div>
     </section>
 
     <section class="une" id="une" hidden>
-      <p class="kicker">À la une</p>
-      <h2>Quelques belles pièces, déjà en boutique.</h2>
+      <p class="kicker" data-i18n="une_kicker">À la une</p>
+      <h2 data-i18n="une_title">Quelques belles pièces, déjà en boutique.</h2>
       <div class="cards" id="uneCards"></div>
     </section>
 
     <section class="ensembles" id="ensembles" hidden>
       <figure class="ens-amb">
-        <img data-amb="offrir" alt="Coffret enveloppé dans un linge, image d’ambiance" width="960" height="720" loading="lazy">
-        <figcaption>Image d’ambiance, pas un article en vente.</figcaption>
+        <img data-amb="offrir" alt="Coffret enveloppé dans un linge, image d’ambiance" data-i18n-alt="ens_alt" width="960" height="720" loading="lazy">
+        <figcaption data-i18n="amb_caption">Image d’ambiance, pas un article en vente.</figcaption>
       </figure>
       <div class="ens-txt">
-        <p class="kicker">Déjà composés</p>
-        <h2>Deux ensembles, prêts à emporter.</h2>
-        <p class="lead">Des ensembles déjà composés, vendus tels quels, lorsqu’ils sont en ligne.</p>
+        <p class="kicker" data-i18n="ens_kicker">Déjà composés</p>
+        <h2 data-i18n="ens_title">Deux ensembles, prêts à emporter.</h2>
+        <p class="lead" data-i18n="ens_lead">Des ensembles déjà composés, vendus tels quels, lorsqu’ils sont en ligne.</p>
         <div class="cards" id="ensCards"></div>
       </div>
     </section>
 
     <section class="how" id="comment">
-      <p class="kicker">Comment commander</p>
-      <h2>Trois gestes, et c’est parti.</h2>
+      <p class="kicker" data-i18n="how_kicker">Comment commander</p>
+      <h2 data-i18n="how_title">Trois gestes, et c’est parti.</h2>
       <ol class="steps">
-        <li><b>1. Choisissez</b><span>Dans une pièce, ou dans tout le catalogue.</span></li>
-        <li><b>2. Envoyez sur WhatsApp</b><span>Vous voyez le message exact avant de l’envoyer. Rien ne part tout seul.</span></li>
-        <li><b>3. Payez à la remise, ou envoyez une avance</b><span>À Témara, vous payez quand vous recevez. Vers une autre ville, dès 300 DH : avance de 50 % via Wafacash ou Cash Plus (exemple : 50 % de 640 DH = 320 DH), solde avant l’envoi. Pas de réduction.</span></li>
+        <li><b data-i18n="how_1_title">1. Choisissez</b><span data-i18n="how_1_body">Dans une pièce, ou dans tout le catalogue.</span></li>
+        <li><b data-i18n="how_2_title">2. Envoyez sur WhatsApp</b><span data-i18n="how_2_body">Vous voyez le message exact avant de l’envoyer. Rien ne part tout seul.</span></li>
+        <li><b data-i18n="how_3_title">3. Payez à la remise, ou envoyez une avance</b><span data-i18n="how_3_body">À Témara, vous payez quand vous recevez. Vers une autre ville, dès 300 DH : avance de 50 % via Wafacash ou Cash Plus (exemple : 50 % de 640 DH = 320 DH), solde avant l’envoi. Pas de réduction.</span></li>
       </ol>
     </section>
 
     <section class="livraison" id="livraison">
-      <p class="kicker">La remise</p>
-      <h2>À Témara, vous payez à la remise.</h2>
+      <p class="kicker" data-i18n="liv_kicker">La remise</p>
+      <h2 data-i18n="liv_title">À Témara, vous payez à la remise.</h2>
       <ul class="modes">
-        <li><b>Retrait à Massira 1, Témara</b><span>Vous payez au moment du retrait. Pas de frais de tournée.</span></li>
-        <li><b>Tournée locale à Témara</b><span>Payée à la remise. Les frais et la zone exacte se confirment ensemble — aucun montant n’est fixé pour l’instant.</span></li>
-        <li><b>Autre ville</b><span>Minimum 300 DH. Avance de 50 % via Wafacash ou Cash Plus seulement (exemple : 50 % de 640 DH = 320 DH, arrondi au dirham). Le solde est payé avant l’envoi. Aucun envoi tant que l’avance et le solde ne sont pas vérifiés. Pas de réduction. Aucune carte ni RIB.</span></li>
+        <li><b data-i18n="liv_retrait_title">Retrait à Massira 1, Témara</b><span data-i18n="liv_retrait_body">Vous payez au moment du retrait. Pas de frais de tournée.</span></li>
+        <li><b data-i18n="liv_tournee_title">Tournée locale à Témara</b><span data-i18n="liv_tournee_body">Payée à la remise. Les frais et la zone exacte se confirment ensemble — aucun montant n’est fixé pour l’instant.</span></li>
+        <li><b data-i18n="liv_autre_title">Autre ville</b><span data-i18n="liv_autre_body">Minimum 300 DH. Avance de 50 % via Wafacash ou Cash Plus seulement (exemple : 50 % de 640 DH = 320 DH, arrondi au dirham). Le solde est payé avant l’envoi. Aucun envoi tant que l’avance et le solde ne sont pas vérifiés. Pas de réduction. Aucune carte ni RIB.</span></li>
       </ul>
     </section>
 
     <section class="catalogue" id="catalogue">
       <header class="scene-hd">
-        <p class="kicker">Le catalogue</p>
-        <h2 id="catTitle">Le catalogue</h2>
-        <p class="lead" id="catLead">Les mêmes objets, en liste, si vous préférez chercher par le nom.</p>
+        <p class="kicker" data-i18n="cat_kicker">Le catalogue</p>
+        <h2 id="catTitle" data-i18n="cat_title">Le catalogue</h2>
+        <p class="lead" id="catLead" data-i18n="cat_lead">Les mêmes objets, en liste, si vous préférez chercher par le nom.</p>
       </header>
-      <div id="lists"><p class="catalogue-vide">Nouveaux articles bientôt disponibles.</p></div>
+      <div id="lists"><p class="catalogue-vide" data-i18n="catalogue_vide">Nouveaux articles bientôt disponibles.</p></div>
     </section>
 
     <section class="trouver" id="nous-trouver" aria-labelledby="trouver-titre">
@@ -468,7 +529,7 @@ dialog.is-fallback-open{display:block;position:fixed;inset:auto 0 0;z-index:80;m
   </main>
 
   <footer class="foot">
-    <p><strong>Tifawin Temara</strong> · Massira 1, Témara · <a href="https://wa.me/212641178038">06 41 17 80 38</a></p>
+    <p><span data-i18n-html="foot_ident"><strong>Tifawin Temara</strong> · Massira 1, Témara · </span><a href="https://wa.me/212641178038" dir="ltr">06 41 17 80 38</a></p>
     <p class="social">
       <a href="https://www.instagram.com/tifawintemara/" target="_blank" rel="noopener noreferrer">Instagram @tifawintemara</a>
       ·
@@ -476,10 +537,10 @@ dialog.is-fallback-open{display:block;position:fixed;inset:auto 0 0;z-index:80;m
       ·
       <a href="https://www.tiktok.com/@tifawintemara" target="_blank" rel="noopener noreferrer">TikTok @tifawintemara</a>
       ·
-      <a href="/mentions.html">Mentions</a>
+      <a href="/mentions.html" data-i18n="mentions">Mentions</a>
     </p>
-    <p>À Témara, vous payez à la remise. Vers une autre ville, avance de 50 % via Wafacash / Cash Plus, solde avant l’envoi. Aucun paiement en ligne. Pas de réduction.</p>
-    <p class="muted">Les grandes photos de pièce sont des images d’ambiance, pas des articles en vente. Les photos des articles ont été prises en boutique à Témara.</p>
+    <p><span data-i18n="foot_pay">À Témara, vous payez à la remise. Vers une autre ville, avance de 50 % via Wafacash / Cash Plus, solde avant l’envoi. Aucun paiement en ligne. Pas de réduction.</span></p>
+    <p class="muted"><span data-i18n="foot_photos">Les grandes photos de pièce sont des images d’ambiance, pas des articles en vente. Les photos des articles ont été prises en boutique à Témara.</span></p>
   </footer>
 
   <div class="toast" id="toast" hidden role="status"></div>
@@ -487,8 +548,8 @@ dialog.is-fallback-open{display:block;position:fixed;inset:auto 0 0;z-index:80;m
   <div class="dock" id="dock" hidden aria-hidden="true">
     <div class="prog" id="barProg"></div>
     <div class="bar">
-      <button type="button" id="openCartDock" data-open-cart aria-label="Voir mon panier"><span class="cnt" id="cnt">0</span><span class="tot" id="barTot">0 DH</span></button>
-      <a class="btn wa" id="barWa" href="#" rel="noopener noreferrer">Envoyer sur WhatsApp</a>
+      <button type="button" id="openCartDock" data-open-cart aria-label="Voir mon panier" data-i18n-aria="voir_panier"><span class="cnt" id="cnt">0</span><span class="tot" id="barTot">0 DH</span></button>
+      <a class="btn wa" id="barWa" href="#" rel="noopener noreferrer" data-i18n="envoyer_wa">Envoyer sur WhatsApp</a>
     </div>
   </div>
 
@@ -496,8 +557,79 @@ dialog.is-fallback-open{display:block;position:fixed;inset:auto 0 0;z-index:80;m
   <dialog id="cartDlg" class="cart"><div id="cartBox"></div></dialog>
 
   <script>
+window.TIF_UI = {"fr": {"skip": "Aller aux pièces", "nav_aria": "Les pièces", "nav_the": "Thé", "nav_cuisine": "Cuisine", "nav_rangement": "Rangement", "nav_tout": "Tout voir", "search_label": "Rechercher un article", "search_placeholder": "Rechercher…", "panier": "Panier", "lang_aria": "Langue", "lang_fr": "Français", "lang_dar": "الدارجة", "hero_alt": "Table de thé à la menthe, image d’ambiance", "hero_caption": "Image d’ambiance — les articles en vente sont photographiés en boutique.", "hero_kicker": "Marhba · Boutique à Témara", "hero_title_html": "La maison <em>Tifawin</em>.", "hero_lead_html": "On prépare votre panier à Massira 1. Vous choisissez ici, on se confirme sur WhatsApp. <strong class=\"mention-paiement\">Paiement à la remise à Témara · Avance de 50 % via Wafacash / Cash Plus pour les autres villes, solde avant l’envoi.</strong>", "cta_pieces": "Voir les pièces", "trust_1": "Paiement à la remise à Témara", "trust_2": "Retrait à Massira 1, Témara", "trust_3": "Confirmation par WhatsApp avant tout envoi", "trust_4": "Vraies photos de la boutique", "trust_5": "Aucun paiement en ligne", "pieces_kicker": "Les pièces", "pieces_title": "Entrez, touchez un objet, c’est dans le panier.", "retour": "Retour", "the_kicker": "Le rituel", "the_title": "Thé à la marocaine", "the_lead": "Touchez une pièce photographiée en boutique pour l’ajouter au panier.", "the_alt": "Thé versé dans un verre, image d’ambiance", "amb_caption": "Image d’ambiance, pas un article en vente.", "cuisine_kicker": "Au feu", "cuisine_title": "La cuisine", "cuisine_lead": "Casseroles, poêle, ustensiles — un toucher, et c’est noté.", "cuisine_alt": "Cuisine claire et chaleureuse, image d’ambiance", "rangement_kicker": "Les placards", "rangement_title": "Le rangement", "rangement_lead": "Boîtes, bocaux, panier de frigo — touchez pour ajouter.", "rangement_alt": "Placard bien rangé, image d’ambiance", "tile_the": "Thé à la marocaine", "tile_the_sous": "Le plateau, les verres, la théière", "tile_cuisine": "La cuisine", "tile_cuisine_sous": "Pour cuisiner, tout simplement", "tile_rangement": "Le rangement", "tile_rangement_sous": "Les placards, enfin en ordre", "une_kicker": "À la une", "une_title": "Quelques belles pièces, déjà en boutique.", "ens_alt": "Coffret enveloppé dans un linge, image d’ambiance", "ens_caption": "Image d’ambiance — les deux ensembles ci-dessous sont de vrais articles publiés, photographiés en boutique.", "ens_kicker": "Déjà composés", "ens_title": "Deux ensembles, prêts à emporter.", "ens_lead": "Des ensembles déjà composés, vendus tels quels, lorsqu’ils sont en ligne.", "how_kicker": "Comment commander", "how_title": "Trois gestes, et c’est parti.", "how_1_title": "1. Choisissez", "how_1_body": "Dans une pièce, ou dans tout le catalogue.", "how_2_title": "2. Envoyez sur WhatsApp", "how_2_body": "Vous voyez le message exact avant de l’envoyer. Rien ne part tout seul.", "how_3_title": "3. Payez à la remise, ou envoyez une avance", "how_3_body": "À Témara, vous payez quand vous recevez. Vers une autre ville, dès 300 DH : avance de 50 % via Wafacash ou Cash Plus (exemple : 50 % de 640 DH = 320 DH), solde avant l’envoi. Pas de réduction.", "liv_kicker": "La remise", "liv_title": "À Témara, vous payez à la remise.", "liv_retrait_title": "Retrait à Massira 1, Témara", "liv_retrait_body": "Vous payez au moment du retrait. Pas de frais de tournée.", "liv_tournee_title": "Tournée locale à Témara", "liv_tournee_body": "Payée à la remise. Les frais et la zone exacte se confirment ensemble — aucun montant n’est fixé pour l’instant.", "liv_autre_title": "Autre ville", "liv_autre_body": "Minimum 300 DH. Avance de 50 % via Wafacash ou Cash Plus seulement (exemple : 50 % de 640 DH = 320 DH, arrondi au dirham). Le solde est payé avant l’envoi. Aucun envoi tant que l’avance et le solde ne sont pas vérifiés. Pas de réduction. Aucune carte ni RIB.", "cat_kicker": "Le catalogue", "cat_title": "Le catalogue", "cat_lead": "Les mêmes objets, en liste, si vous préférez chercher par le nom.", "foot_pay": "À Témara, vous payez à la remise. Vers une autre ville, avance de 50 % via Wafacash / Cash Plus, solde avant l’envoi. Aucun paiement en ligne. Pas de réduction.", "foot_photos": "Les grandes photos de pièce sont des images d’ambiance, pas des articles en vente. Les photos des articles ont été prises en boutique à Témara.", "mentions": "Mentions", "facebook": "Facebook · Tifawin Témara", "instagram": "Instagram @tifawintemara", "voir_panier": "Voir mon panier", "envoyer_wa": "Envoyer sur WhatsApp", "title": "Tifawin Temara · La maison Tifawin à Massira 1, Témara", "meta_desc": "Boutique d’articles de maison à Massira 1, Témara : pack de 4 boîtes de rangement à 35 DH, poêle, passoires, théière et ustensiles. Paiement à la remise à Témara. Avance de 50 % via Wafacash / Cash Plus pour les autres villes, solde avant l’envoi.", "og_title": "Tifawin Temara · La maison Tifawin", "og_desc": "Articles de maison à Massira 1, Témara. Commandez sur WhatsApp, vous payez à la remise.", "og_alt": "Tifawin Temara, articles de maison et de cuisine dès 15 DH à Témara", "dh_unit": "DH", "prix_demande": "Prix sur demande", "photo_wa": "Photo à demander sur WhatsApp", "ajouter": "Ajouter", "ajoute_plus": "Ajouté · +1", "fermer": "Fermer", "retirer_aria": "Retirer", "ajouter_aria": "Ajouter", "ajouter_panier": "Ajouter au panier", "ajouter_voir": "Ajouter et voir le message", "tout_retirer": "Tout retirer", "panier_vide": "Votre panier est vide. Marhba, choisissez un objet dans une pièce.", "revenir": "Revenir à la maison", "article_un": "{n} article", "article_pl": "{n} articles", "articles_count_suffix": "article", "articles_count_suffix_pl": "articles", "ray_the": "Thé & café", "ray_verres": "Verres & carafes", "ray_paniers": "Paniers & plateaux", "ray_cuisson": "Cuisson", "ray_ustensiles": "Ustensiles", "ray_vaisselle": "Vaisselle", "ray_rangement": "Rangement", "ray_epices": "Épices & huiles", "ray_electro": "Électroménager", "ray_maison": "Maison & divers", "frais_a_confirmer": "{lib} : à confirmer ensemble, aucun montant n’est fixé pour l’instant.", "frais_montant": "{lib} : {n} DH.", "avance_lib": "Avance de {pct} % : {pct} % de {base} DH = {n} DH.", "acompte_suite": " Wafacash ou Cash Plus uniquement. Prix tels qu’affichés, sans réduction. Le solde est payé avant l’envoi.", "lib_frais": "Frais", "lib_frais_tournee": "Frais de tournée", "lib_frais_autre": "Frais vers une autre ville", "wa_info": "Bonjour Tifawin Temara, je voudrais des informations sur vos articles.", "wa_hello": "Salam Tifawin Temara,\nJe voudrais commander", "wa_code": " (code {code})", "wa_ligne": "• {n} × {nom} ({prix} DH) = {sous} DH", "wa_ligne_demande": "• {n} × {nom} (prix à me confirmer)", "wa_total": "Total des articles : {total} DH", "wa_hors_demande": " (hors articles à prix sur demande)", "wa_mode_retrait": "Retrait à Massira 1, Témara (paiement à la remise)", "wa_mode_tournee": "Livraison tournée locale à Témara (paiement à la remise)", "wa_mode_autre": "Autre ville (avance de {pct} % via Wafacash ou Cash Plus, solde avant l’envoi, sans réduction)", "wa_zone": "Zone de tournée : {zone}", "wa_zone_ensemble": "La zone exacte sera confirmée ensemble.", "wa_pay_wafa": "Je paierai l’avance chez Wafacash, avec le code de commande comme référence.", "wa_pay_cash": "Je paierai l’avance chez Cash Plus, avec le code de commande comme référence.", "wa_autre_fin": "Après votre appel (nom du bénéficiaire), j’envoie la photo du reçu (code + montant) sur WhatsApp. Le solde est payé avant l’envoi. Aucun envoi tant que l’avance et le solde n’ont pas été vérifiés. Pas de réduction.", "wa_prenom": "Prénom : {v}", "wa_tel": "Téléphone : {v}", "wa_adresse": "Adresse : {v}", "wa_repere": "Point de repère : {v}", "wa_fin": "Vous pouvez me confirmer la disponibilité et le rendez-vous. Aucun RIB ni numéro de carte n’est demandé. Merci.", "cart_kicker": "Votre commande", "cart_title": "Le message qui partira", "ligne_prix": "{prix} DH × {n} = {sous} DH", "total_articles": "Total des articles", "reste_min_autre": "Il reste {reste} DH pour atteindre le minimum de {min} DH (envoi vers une autre ville).", "reste_min": "Il reste {reste} DH pour atteindre {min} DH.", "chat_aria": "Aperçu de la conversation WhatsApp", "chat_meta": "WhatsApp · Tifawin Temara", "chat_hint": "Voici le message exact. Rien n’est envoyé tout seul.", "envoyer_conv": "Envoyer cette conversation sur WhatsApp", "liv_legend": "Comment recevoir la commande", "liv_opt_retrait": "Retrait à Massira 1, Témara", "liv_opt_retrait_small": "Vous payez au moment du retrait. Pas de frais de tournée.", "liv_opt_tournee": "Livraison tournée locale (Témara)", "tournee_payee": "Payée à la remise. ", "tournee_zone": " Zone : {zone}.", "tournee_zone_ens": " La zone exacte sera confirmée ensemble.", "liv_opt_autre": "Autre ville", "autre_small": "Minimum {min} DH. Une avance par Wafacash ou Cash Plus seulement. {acompte}", "label_prenom": "Prénom (facultatif)", "label_tel": "Téléphone (facultatif)", "label_adresse": "Adresse ou quartier", "label_repere": "Point de repère (facultatif)", "pay_legend": "Modalité de paiement", "pay_remise": "Paiement à la remise", "pay_remise_small": "À Massira 1 ou lors de la tournée locale, vous payez quand vous recevez la commande. Rien n’est encaissé sur ce site.", "alerte_min": "L’avance Wafacash / Cash Plus est proposée à partir de {min} DH. Ajoutez encore {reste} DH au panier, ou choisissez un retrait / une tournée à Témara (paiement à la remise).", "pay_wafa": "Avance via Wafacash", "pay_cash": "Avance via Cash Plus", "proc_1": "La commande part sur WhatsApp, avec son code TF-…", "proc_2": "La boutique vous appelle et vous donne le nom du bénéficiaire.", "proc_3": "Vous versez l’avance de {pct} % ({lib}) chez Wafacash ou Cash Plus, en indiquant le code TF-… comme référence.", "proc_4": "Vous envoyez la photo du reçu valide (code de transfert + montant) sur WhatsApp — pas sur ce site.", "proc_5": "Tifawin vérifie en appelant l’agence, en retirant l’argent, ou en s’y rendant, avant tout envoi.", "proc_6": "Le solde est payé avant l’envoi. Aucun envoi tant que l’avance et le solde n’ont pas été vérifiés. Pas de réduction : les prix restent ceux affichés.", "note_no_pay": "Aucun paiement n’est demandé sur ce site. Nous ne demandons jamais de carte bancaire ni de RIB. Aucune réduction sur ce mode de paiement.", "note_autre": "Aucun paiement en ligne. Avance de {pct} % via Wafacash / Cash Plus, solde avant l’envoi. Prix tels qu’affichés, sans réduction.", "note_local": "Aucun paiement n’est demandé sur ce site. Vous payez à la remise.", "alert_pay": "Choisissez Wafacash ou Cash Plus pour l’avance (les seuls moyens proposés).", "prog_ok": "Le panier atteint {min} DH.", "prog_reste": "Encore {reste} DH pour atteindre {min} DH.", "cat_publies": "Les {n} articles publiés", "cat_all": "Le catalogue · {n} articles", "cat_lead_plus": "Les objets publiés, en liste. {n} autres articles restent visibles plus bas.", "cat_lead_only": "Les mêmes objets, en liste, si vous préférez chercher par le nom.", "cat_lead_offline": "Les mêmes objets, en liste, si vous préférez chercher par le nom. Le catalogue en ligne n’a pas pu être chargé : voici la dernière liste connue.", "search_n": "{n} article pour « {q} ».", "search_n_pl": "{n} articles pour « {q} ».", "search_none": "Aucun article pour cette recherche. Essayez un autre mot.", "autres_titre": "Autres articles en boutique", "autres_lead": "Ces articles restent visibles ici, sous les articles publiés. Le prix ou la disponibilité peut se confirmer sur WhatsApp.", "photo_boutique": "Photo prise en boutique à Témara", "photo_illu": "Visuel illustratif", "fiche_note": "La disponibilité se confirme sur WhatsApp. Paiement à la remise à Témara · Avance de 50 % via Wafacash / Cash Plus pour les autres villes, solde avant l’envoi. Aucun paiement en ligne.", "toast_note": "C’est noté · {nom} — {prix}. Marhba.", "redirect_title": "Redirection · Tifawin Temara", "redirect_p_html": "Cette page d’aperçu n’est plus utilisée. <a href=\"/\">Retour à la boutique</a>.", "catalogue_vide": "Nouveaux articles bientôt disponibles.", "en_traitement": "En traitement", "foot_ident": "<strong>Tifawin Temara</strong> · Massira 1, Témara · ", "wa_info_vide": "Bonjour Tifawin Temara, je voudrais des informations sur vos articles.", "wa_hello_cmd": "Salam Tifawin Temara,\nJe voudrais commander", "wa_hello_code": " (code {code})", "wa_ligne_prix": "• {n} × {nom} ({prix} DH) = {sous} DH", "wa_ligne_dem": "• {n} × {nom} (prix à me confirmer)", "wa_total_line": "Total des articles : {total} DH", "wa_pay_wafa_msg": "Je paierai l’avance chez Wafacash, avec le code de commande comme référence.", "wa_pay_cash_msg": "Je paierai l’avance chez Cash Plus, avec le code de commande comme référence.", "label_prenom_opt": "Prénom (facultatif)", "label_tel_opt": "Téléphone (facultatif)", "label_adresse_quartier": "Adresse ou quartier", "label_repere_opt": "Point de repère (facultatif)", "note_no_pay_rib": "Aucun paiement n’est demandé sur ce site. Nous ne demandons jamais de carte bancaire ni de RIB. Aucune réduction sur ce mode de paiement.", "articles_un_suffix": " article", "articles_pl_suffix": " articles"}, "dar": {"skip": "سير للبيوت", "nav_aria": "البيوت", "nav_the": "اتاي", "nav_cuisine": "الكوزينة", "nav_rangement": "الترتيب", "nav_tout": "شوف الكل", "search_label": "قلّب على سلعة", "search_placeholder": "قلّب…", "panier": "السلة", "lang_aria": "اللغة", "lang_fr": "Français", "lang_dar": "الدارجة", "hero_alt": "طبلة اتاي بالنعناع، صورة للأجواء", "hero_caption": "صورة للأجواء — السلع اللي كتباع تصوّرات فالمحل.", "hero_kicker": "مرحبا · المحل فتمارة", "hero_title_html": "دار <em>تيفوين</em>.", "hero_lead_html": "كانوجدو ليكم السلة فماسيرة 1. كتختارو من هنا، وكانأكدو معاكم فواتساب. <strong class=\"mention-paiement\">فتمارة كاتخلّص ملي توصل ليك السلعة · للمدن الخرا تسبق 50 % بوافاكاش أو كاش بلوس، والباقي قبل ما يتصيفط.</strong>", "cta_pieces": "شوف البيوت", "trust_1": "فتمارة كاتخلّص ملي توصل ليك السلعة", "trust_2": "تقدر تجي تاخدهم من ماسيرة 1، تمارة", "trust_3": "كانأكدو فواتساب قبل ما يتصيفط أي حاجة", "trust_4": "تصاور حقيقيين من المحل", "trust_5": "ما كاينش الخلصة فالسيت", "pieces_kicker": "البيوت", "pieces_title": "دخل، لمس الحاجة، وهي فالسلة.", "retour": "رجوع", "the_kicker": "العادة", "the_title": "اتاي على الطريقة المغربية", "the_lead": "لمس سلعة تصوّرات فالمحل باش تزيدها فالسلة.", "the_alt": "اتاي كيتصب فالكاس، صورة للأجواء", "amb_caption": "صورة للأجواء، ماشي سلعة للبيع.", "cuisine_kicker": "على العافية", "cuisine_title": "الكوزينة", "cuisine_lead": "الكاسرونات، الطواية، الأدوات — لمسة وحدة، وهي تسجّلات.", "cuisine_alt": "كوزينة واضحة ودافية، صورة للأجواء", "rangement_kicker": "الخزاين", "rangement_title": "الترتيب", "rangement_lead": "العلب، المرطبانات، سلة الثلاجة — لمس باش تزيد.", "rangement_alt": "خزانة مرتّبة مزيان، صورة للأجواء", "tile_the": "اتاي على الطريقة المغربية", "tile_the_sous": "السينية، الكيسان، والبراد", "tile_cuisine": "الكوزينة", "tile_cuisine_sous": "باش تطيب، غي هاكا", "tile_rangement": "الترتيب", "tile_rangement_sous": "الخزاين، نيشان مرتّبين", "une_kicker": "فالأول", "une_title": "شي قطع زوينين، راه كاينين فالمحل.", "ens_alt": "علبة ملفوفة فمنديل، صورة للأجواء", "ens_caption": "صورة للأجواء — الجوج مجموعات لتحت سلع حقيقية منشورة، تصوّرات فالمحل.", "ens_kicker": "واجدين مجموعين", "ens_title": "جوج مجموعات، واجدين تاخدهم.", "ens_lead": "مجموعات واجدين مجموعين، كتباعو كيف ما هما، ملي يكونو أونلاين.", "how_kicker": "كيفاش تطلب", "how_title": "تلاتة دالحركات، وساير الحال.", "how_1_title": "1. اختار", "how_1_body": "فبيت من البيوت، أو فالكتالوج كامل.", "how_2_title": "2. صيفط فالواتساب", "how_2_body": "كاتشوف الرسالة نيشان قبل ما تصيفطها. حتى حاجة ما كاتخرج وحدها.", "how_3_title": "3. خلّص ملي توصل ليك، أو صيفط تسبق", "how_3_body": "فتمارة، كاتخلّص ملي توصل ليك السلعة. لمدينة خرا، من 300 درهم: تسبق 50 % بوافاكاش أو كاش بلوس (مثال: 50 % ديال 640 درهم = 320 درهم)، والباقي قبل ما يتصيفط. ما كايناش تخفيض.", "liv_kicker": "التوصيل", "liv_title": "فتمارة، كاتخلّص ملي توصل ليك السلعة.", "liv_retrait_title": "تجي تاخدهم من ماسيرة 1، تمارة", "liv_retrait_body": "كاتخلّص ساعة ما تاخدهم. ما كاينش مصاريف الدورة.", "liv_tournee_title": "الدورة فالمدينة فتمارة", "liv_tournee_body": "كاتخلّص ملي توصل ليك. المصاريف والمنطقة نيشان كانأكدوهم بجوج — حتى مبلغ ما محطوط دابا.", "liv_autre_title": "مدينة خرا", "liv_autre_body": "الأقل 300 درهم. تسبق 50 % بوافاكاش أو كاش بلوس غير هما (مثال: 50 % ديال 640 درهم = 320 درهم، مدوّر للدرهم). الباقي كيتخلّص قبل ما يتصيفط. حتى حاجة ما كاتتصيفط حتى يتأكدو التسبق والباقي. ما كايناش تخفيض. لا كارت لا ريّب.", "cat_kicker": "الكتالوج", "cat_title": "الكتالوج", "cat_lead": "نفس السلع، فاللائحة، إلا بغيتي تقلّب بالسمية.", "foot_pay": "فتمارة، كاتخلّص ملي توصل ليك السلعة. لمدينة خرا، تسبق 50 % بوافاكاش / كاش بلوس، والباقي قبل ما يتصيفط. ما كاينش الخلصة فالسيت. ما كايناش تخفيض.", "foot_photos": "التصاور الكبار ديال البيوت صور للأجواء، ماشي سلع للبيع. تصاور السلع تصوّرو فالمحل فتمارة.", "mentions": "بيانات", "facebook": "فايسبوك · تيفوين تمارة", "instagram": "إنستغرام @tifawintemara", "voir_panier": "شوف السلة", "envoyer_wa": "صيفط فالواتساب", "title": "تيفوين تمارة · دار تيفوين فماسيرة 1، تمارة", "meta_desc": "محل ديال سلع الدار فماسيرة 1، تمارة: باك ديال 4 علب الترتيب ب 35 درهم، طواية، صفّايات، براد وأدوات. فتمارة كاتخلّص ملي توصل ليك السلعة. للمدن الخرا تسبق 50 % بوافاكاش / كاش بلوس، والباقي قبل ما يتصيفط.", "og_title": "تيفوين تمارة · دار تيفوين", "og_desc": "سلع الدار فماسيرة 1، تمارة. طلب فواتساب، وكاتخلّص ملي توصل ليك السلعة.", "og_alt": "تيفوين تمارة، سلع الدار والكوزينة من 15 درهم فتمارة", "dh_unit": "درهم", "prix_demande": "الثمن على الطلب", "photo_wa": "التصويرة طلبها فواتساب", "ajouter": "زيد", "ajoute_plus": " تزادت · +1", "fermer": "سدّ", "retirer_aria": "قصّ", "ajouter_aria": "زيد", "ajouter_panier": "زيد فالسلة", "ajouter_voir": "زيد وشوف الرسالة", "tout_retirer": "حيّد الكل", "panier_vide": "السلة فارغة. مرحبا، اختار حاجة من بيت.", "revenir": "رجع للدار", "article_un": "سلعة {n}", "article_pl": "{n} سلعات", "articles_count_suffix": "سلعة", "articles_count_suffix_pl": "سلعات", "ray_the": "اتاي والقهوة", "ray_verres": "الكيسان والقريفات", "ray_paniers": "السلال والسينيات", "ray_cuisson": "الطبخ", "ray_ustensiles": "الأدوات", "ray_vaisselle": "المواعن", "ray_rangement": "الترتيب", "ray_epices": "العطرية والزيت", "ray_electro": "الأجهزة", "ray_maison": "الدار والتنويع", "frais_a_confirmer": "{lib} : كانأكدوها بجوج، حتى مبلغ ما محطوط دابا.", "frais_montant": "{lib} : {n} درهم.", "avance_lib": "تسبق {pct} % : {pct} % ديال {base} درهم = {n} درهم.", "acompte_suite": " غير بوافاكاش أو كاش بلوس. الأثمنة كيف ما ظاهرين، بلا تخفيض. الباقي كيتخلّص قبل ما يتصيفط.", "lib_frais": "المصاريف", "lib_frais_tournee": "مصاريف الدورة", "lib_frais_autre": "مصاريف لمدينة خرا", "wa_info": "سلام تيفوين تمارة، بغيت معلومات على السلع عندكم.", "wa_hello": "سلام تيفوين تمارة،\nبغيت نطلب", "wa_code": " (الكود {code})", "wa_ligne": "• {n} × {nom} ({prix} درهم) = {sous} درهم", "wa_ligne_demande": "• {n} × {nom} (الثمن أكّدوه ليا)", "wa_total": "مجموع السلع : {total} درهم", "wa_hors_demande": " (بلا السلع اللي الثمن ديالهم على الطلب)", "wa_mode_retrait": "نجي ناخدهم من ماسيرة 1، تمارة (الخلصة ملي ناخدهم)", "wa_mode_tournee": "التوصيل بالدورة فالمدينة فتمارة (الخلصة ملي توصل ليا)", "wa_mode_autre": "مدينة خرا (تسبق {pct} % بوافاكاش أو كاش بلوس، الباقي قبل ما يتصيفط، بلا تخفيض)", "wa_zone": "منطقة الدورة : {zone}", "wa_zone_ensemble": "المنطقة نيشان غادي نتأكدو منها بجوج.", "wa_pay_wafa": "غادي نخلّص التسبق عند وافاكاش، والكود ديال الطلب هو المرجع.", "wa_pay_cash": "غادي نخلّص التسبق عند كاش بلوس، والكود ديال الطلب هو المرجع.", "wa_autre_fin": "مور ما تهضرو معايا (سمية اللي غادي يقبض)، كانصيفط تصويرة الوصل (الكود + المبلغ) فالواتساب. الباقي كيتخلّص قبل ما يتصيفط. حتى حاجة ما كاتتصيفط حتى يتأكدو التسبق والباقي. ما كايناش تخفيض.", "wa_prenom": "السمية : {v}", "wa_tel": "التيليفون : {v}", "wa_adresse": "العنوان : {v}", "wa_repere": "علامة باش تتعرّفو البلاصة : {v}", "wa_fin": "تقدر تأكّد ليا واش كاين والموعد. حتى ريّب ولا رقم دلكارت ما كيتحطّش. شكرا.", "cart_kicker": "الطلب ديالك", "cart_title": "الرسالة اللي غادي تمشي", "ligne_prix": "{prix} درهم × {n} = {sous} درهم", "total_articles": "مجموع السلع", "reste_min_autre": "باقي {reste} درهم باش توصل للأقل ديال {min} درهم (تصييفط لمدينة خرا).", "reste_min": "باقي {reste} درهم باش توصل ل {min} درهم.", "chat_aria": "معاينة المحادثة فالواتساب", "chat_meta": "واتساب · تيفوين تمارة", "chat_hint": "ها الرسالة نيشان. حتى حاجة ما كاتتصيفط وحدها.", "envoyer_conv": "صيفط هاد المحادثة فالواتساب", "liv_legend": "كيفاش توصّل الطلب", "liv_opt_retrait": "تجي تاخدهم من ماسيرة 1، تمارة", "liv_opt_retrait_small": "كاتخلّص ساعة ما تاخدهم. ما كاينش مصاريف الدورة.", "liv_opt_tournee": "التوصيل بالدورة فالمدينة (تمارة)", "tournee_payee": "كاتخلّص ملي توصل ليك. ", "tournee_zone": " منطقة : {zone}.", "tournee_zone_ens": " المنطقة نيشان غادي نتأكدو منها بجوج.", "liv_opt_autre": "مدينة خرا", "autre_small": "الأقل {min} درهم. التسبق غير بوافاكاش أو كاش بلوس. {acompte}", "label_prenom": "السمية (ماشي ضروري)", "label_tel": "التيليفون (ماشي ضروري)", "label_adresse": "العنوان أو الحي", "label_repere": "علامة باش تتعرّفو البلاصة (ماشي ضروري)", "pay_legend": "طريقة الخلصة", "pay_remise": "الخلصة ملي توصل ليك السلعة", "pay_remise_small": "فماسيرة 1 أو فالدورة فالمدينة، كاتخلّص ملي توصّل ليك الطلب. حتى فلوس ما كاتاخد فالسيت.", "alerte_min": "التسبق بوافاكاش / كاش بلوس كاين من {min} درهم. زيد باقي {reste} درهم فالسلة، أو اختار تجي تاخدهم / الدورة فتمارة (الخلصة ملي توصل ليك).", "pay_wafa": "التسبق بوافاكاش", "pay_cash": "التسبق بكاش بلوس", "proc_1": "الطلب كيمشي فالواتساب، مع الكود TF-… ديالو", "proc_2": "المحل كيهضر معاك فالتيليفون وكيعطيك سمية اللي غادي يقبض.", "proc_3": "كاتخلّص التسبق ديال {pct} % ({lib}) عند وافاكاش أو كاش بلوس، وكاتكتب الكود TF-… كمرجع.", "proc_4": "كاتصيفط تصويرة الوصل الصحيح (كود التحويل + المبلغ) فالواتساب — ماشي فالسيت.", "proc_5": "تيفوين كاتأكّد، كاتهضر مع الوكالة، كاتخرج الفلوس، أو كاتمشيلها، قبل ما يتصيفط أي حاجة.", "proc_6": "الباقي كيتخلّص قبل ما يتصيفط. حتى حاجة ما كاتتصيفط حتى يتأكدو التسبق والباقي. ما كايناش تخفيض: الأثمنة كيبقاو كيف ما ظاهرين.", "note_no_pay": "حتى خلصة ما مطلوبة فالسيت. عمرنا ما كنطلبو كارت بنكية ولا ريّب. ما كايناش تخفيض على هاد الطريقة.", "note_autre": "ما كاينش الخلصة فالسيت. تسبق {pct} % بوافاكاش / كاش بلوس، والباقي قبل ما يتصيفط. الأثمنة كيف ما ظاهرين، بلا تخفيض.", "note_local": "حتى خلصة ما مطلوبة فالسيت. كاتخلّص ملي توصل ليك السلعة.", "alert_pay": "اختار وافاكاش أو كاش بلوس للتسبق (غير هاد الطرق اللي كاينين).", "prog_ok": "السلة وصلات ل {min} درهم.", "prog_reste": "باقي {reste} درهم باش توصل ل {min} درهم.", "cat_publies": "{n} سلعة منشورة", "cat_all": "الكتالوج · {n} سلعة", "cat_lead_plus": "السلع المنشورة، فاللائحة. {n} سلعات خرا باقي ظاهرين لتحت.", "cat_lead_only": "نفس السلع، فاللائحة، إلا بغيتي تقلّب بالسمية.", "cat_lead_offline": "نفس السلع، فاللائحة، إلا بغيتي تقلّب بالسمية. الكتالوج أونلاين ما قدرش يتحمّل: ها آخر لائحة معروفة.", "search_n": "سلعة {n} على « {q} ».", "search_n_pl": "{n} سلعات على « {q} ».", "search_none": "حتى سلعة ما خرجات بهاد البحث. جرّب كلمة خرا.", "autres_titre": "سلعات خرا فالمحل", "autres_lead": "هاد السلع باقي ظاهرين هنا، تحت السلع المنشورة. الثمن أو واش كاين يتأكّد فواتساب.", "photo_boutique": "تصويرة تصوّرات فالمحل فتمارة", "photo_illu": "صورة للتوضيح", "fiche_note": "واش كاين كيتأكّد فواتساب. فتمارة كاتخلّص ملي توصل ليك السلعة · للمدن الخرا تسبق 50 % بوافاكاش / كاش بلوس، والباقي قبل ما يتصيفط. ما كاينش الخلصة فالسيت.", "toast_note": "تسجّلات · {nom} — {prix}. مرحبا.", "redirect_title": "تحويل · تيفوين تمارة", "redirect_p_html": "هاد صفحة المعاينة ما بقاتش مستعملة. <a href=\"/\">رجوع للمحل</a>.", "catalogue_vide": "سلع جداد غادي يبانو قريب.", "en_traitement": "كاتتسنا التصويرة", "foot_ident": "<strong>تيفوين تمارة</strong> · ماسيرة 1، تمارة · ", "wa_info_vide": "سلام تيفوين تمارة، بغيت معلومات على السلع ديالكم.", "wa_hello_cmd": "سلام تيفوين تمارة،\nبغيت نطلب", "wa_hello_code": " (كود {code})", "wa_ligne_prix": "• {n} × {nom} ({prix} درهم) = {sous} درهم", "wa_ligne_dem": "• {n} × {nom} (الثمن يتأكّد معايا)", "wa_total_line": "مجموع السلع : {total} درهم", "wa_pay_wafa_msg": "غادي نخلّص التسبق عند وافاكاش، بالكود ديال الطلب كمرجع.", "wa_pay_cash_msg": "غادي نخلّص التسبق عند كاش بلوس، بالكود ديال الطلب كمرجع.", "label_prenom_opt": "السمية (اختياري)", "label_tel_opt": "التيليفون (اختياري)", "label_adresse_quartier": "العنوان أو الحي", "label_repere_opt": "نقطة الدلالة (اختياري)", "note_no_pay_rib": "حتى خلصة ما مطلوبة فالسيت. عمرنا ما كنطلبو كارت بنكية ولا ريّب. ما كايناش تخفيض بهاد الطريقة.", "articles_un_suffix": " سلعة", "articles_pl_suffix": " سلعات"}};
+window.TifawinI18n = (function(){
+  var KEY="tifawin-lang";
+  function lang(){ return document.documentElement.dataset.lang === "dar" ? "dar" : "fr"; }
+  function t(key, vars){
+    var dict = (window.TIF_UI && window.TIF_UI[lang()]) || {};
+    var s = dict[key];
+    if(s == null){
+      var fr = (window.TIF_UI && window.TIF_UI.fr) || {};
+      s = fr[key] != null ? fr[key] : key;
+    }
+    if(vars){
+      s = String(s).replace(/\{(\w+)\}/g, function(_,k){ return vars[k] != null ? String(vars[k]) : "{"+k+"}"; });
+    }
+    return s;
+  }
+  function nomArt(p){
+    if(!p) return "";
+    if(lang()==="dar" && p.nom_dar) return p.nom_dar;
+    return p.nom || "";
+  }
+  function descArt(p){
+    if(!p) return "";
+    if(lang()==="dar" && p.description_dar) return p.description_dar;
+    return p.d || p.description || "";
+  }
+  function applyStatic(){
+    document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent = t(el.getAttribute("data-i18n")); });
+    document.querySelectorAll("[data-i18n-html]").forEach(function(el){ el.innerHTML = t(el.getAttribute("data-i18n-html")); });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(function(el){ el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder"))); });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function(el){ el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria"))); });
+    document.querySelectorAll("[data-i18n-alt]").forEach(function(el){ el.setAttribute("alt", t(el.getAttribute("data-i18n-alt"))); });
+    var title = t("title");
+    if(title && title !== "title") document.title = title;
+    var meta = document.querySelector('meta[name="description"]');
+    if(meta){ var d=t("meta_desc"); if(d && d!=="meta_desc") meta.setAttribute("content", d); }
+    document.querySelectorAll("[data-set-lang]").forEach(function(btn){
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-set-lang") === lang() ? "true" : "false");
+    });
+  }
+  function setLang(next){
+    if(next!=="dar" && next!=="fr") next="fr";
+    try{ localStorage.setItem(KEY, next); }catch(e){}
+    var html=document.documentElement;
+    html.lang = next==="dar" ? "ary" : "fr";
+    html.dir = next==="dar" ? "rtl" : "ltr";
+    html.dataset.lang = next;
+    var url=new URL(location.href);
+    url.searchParams.set("lang", next);
+    history.replaceState(null, "", url.pathname + url.search + url.hash);
+    applyStatic();
+    document.dispatchEvent(new CustomEvent("tifawin-lang", { detail:{ lang: next } }));
+  }
+  document.addEventListener("DOMContentLoaded", function(){
+    applyStatic();
+    document.addEventListener("click", function(e){
+      var btn=e.target.closest("[data-set-lang]");
+      if(!btn) return;
+      e.preventDefault();
+      setLang(btn.getAttribute("data-set-lang"));
+    });
+  });
+  return { t:t, nomArt:nomArt, descArt:descArt, setLang:setLang, applyStatic:applyStatic, lang:lang };
+})();
+
+</script>
+<script>
 (() => {
 "use strict";
+
+const t = (k, v) => window.TifawinI18n.t(k, v);
+const nomArt = (p) => window.TifawinI18n.nomArt(p);
+const descArt = (p) => window.TifawinI18n.descArt(p);
 
 const VERSION = "v2026-12-06a";
 const WA = "212641178038";
@@ -579,10 +711,11 @@ const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "\u0026amp;
 // Montants au centime : même valeur affichée dans le panier, la barre et le message WhatsApp (prix numeric(10,2)).
 const centimes = (n) => Math.round((Number(n) || 0) * 100) / 100;
 const dh = (n) => `${centimes(n)} DH`;
+const dhL = (n) => dh(n).replace(/ DH$/, " " + t("dh_unit"));
 const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 const byId = (id) => P.find((p) => p.id === id);
 const byNom = (nom) => P.find((p) => p.nom === nom);
-const rayNom = (id) => (RAYONS.find((r) => r.id === id) || { nom: id }).nom;
+const rayNom = (id) => { const r = RAYONS.find((x) => x.id === id); const k = "ray_" + id; const tr = t(k); return (tr && tr !== k) ? tr : (r ? r.nom : id); };
 const liveN = () => P.filter((p) => p.live).length;
 const hasLive = () => liveN() > 0;
 
@@ -590,7 +723,7 @@ function estManquant(p) {
   return !p || p.manquant || !(p.photoUrl || p.img || p.visuel || p.thumbVisuel);
 }
 function placeholderManquant(extra) {
-  return `<div class="ph manquant"${extra ? " " + extra : ""} role="img" aria-label="En traitement">En traitement</div>`;
+  return `<div class="ph manquant"${extra ? " " + extra : ""} role="img" aria-label="${t("en_traitement")}">${t("en_traitement")}</div>`;
 }
 function thumb(p) {
   if (!p || p.manquant) return "";
@@ -613,7 +746,7 @@ function photoKind(p) {
   return "none";
 }
 function prixTxt(p) {
-  return p.prix == null ? "Prix sur demande" : (p.prix + " DH");
+  return p.prix == null ? t("prix_demande") : (p.prix + " " + t("dh_unit"));
 }
 // Stock ≤ 0 : l’article reste commandable, signalé « Sur commande » (fiche, panier, message WhatsApp). Stock inconnu (null) : rien.
 const SUR_COMMANDE = "Sur commande";
@@ -649,7 +782,7 @@ function minCible() {
   return commande.mode === "autre_ville" ? Number(LIV.minimum_autre_ville_dh || 300) : Number(LIV.minimum_panier_dh || 50);
 }
 function texteFrais(n, lib) {
-  return n == null || n === "" ? (lib + " : à confirmer ensemble, aucun montant n’est fixé pour l’instant.") : (lib + " : " + n + " DH.");
+  return n == null || n === "" ? t("frais_a_confirmer", { lib: lib }) : t("frais_montant", { lib: lib, n: n });
 }
 function arrondiDirham(n) { return Math.round(Number(n) + Number.EPSILON); }
 function pctAvance() {
@@ -660,10 +793,10 @@ function proposerAvance(tot) {
   const base = (tot != null && Number.isFinite(Number(tot))) ? Number(tot) : total();
   const pct = pctAvance();
   const n = arrondiDirham((Number(base) || 0) * pct / 100);
-  return { n, pct, lib: "Avance de " + pct + " % : " + pct + " % de " + base + " DH = " + n + " DH." };
+  return { n, pct, lib: t("avance_lib", { pct: pct, base: base, n: n }) };
 }
 function acompteLib() {
-  return proposerAvance(total()).lib + " Wafacash ou Cash Plus uniquement. Prix tels qu’affichés, sans réduction. Le solde est payé avant l’envoi.";
+  return proposerAvance(total()).lib + t("acompte_suite");
 }
 // Instructions de paiement de l’avance (autre ville), reprises telles quelles dans le message WhatsApp.
 function instructionsPaiement() {
@@ -685,35 +818,37 @@ function instructionsPaiement() {
 }
 function message() {
   const ls = lines();
-  if (!ls.length) return "Bonjour Tifawin Temara, je voudrais des informations sur vos articles.";
+  if (!ls.length) return t("wa_info_vide");
   const nom = ($("#fNom")?.value || commande.nom || "").trim();
   const tel = ($("#fTel")?.value || commande.tel || "").trim();
   const adr = ($("#fAdresse")?.value || commande.adresse || "").trim();
   const rep = ($("#fRepere")?.value || commande.repere || "").trim();
   const modes = {
-    retrait_massira: "Retrait à Massira 1, Témara (paiement à la remise)",
-    tournee_temara: "Livraison tournée locale à Témara (paiement à la remise)",
-    autre_ville: "Autre ville (avance de " + pctAvance() + " % via Wafacash ou Cash Plus, solde avant l’envoi, sans réduction)",
+    retrait_massira: t("wa_mode_retrait"),
+    tournee_temara: t("wa_mode_tournee"),
+    autre_ville: t("wa_mode_autre", { pct: pctAvance() }),
   };
-  let txt = "Salam Tifawin Temara,\nJe voudrais commander" + (commande.code ? " (code " + commande.code + ")" : "") + " :\n";
-  txt += ls.map(({ p, n }) => (p.prix == null ? `• ${n} × ${p.nom} (prix à me confirmer)` : `• ${n} × ${p.nom} (${p.prix} DH) = ${centimes(p.prix * n)} DH`) + (surCommande(p) ? ` — ${SUR_COMMANDE}` : "")).join("\n");
-  txt += `\nTotal des articles : ${total()} DH` + (ls.some((x) => x.p.prix == null) ? " (hors articles à prix sur demande)" : "");
+  let txt = t("wa_hello_cmd") + (commande.code ? t("wa_hello_code", { code: commande.code }) : "") + " :\n";
+  txt += ls.map(({ p, n }) => (p.prix == null
+    ? t("wa_ligne_dem", { n: n, nom: nomArt(p) })
+    : t("wa_ligne_prix", { n: n, nom: nomArt(p), prix: p.prix, sous: centimes(p.prix * n) })) + (surCommande(p) ? ` — ${SUR_COMMANDE}` : "")).join("\n");
+  txt += "\n" + t("wa_total_line", { total: total() }) + (ls.some((x) => x.p.prix == null) ? t("wa_hors_demande") : "");
   txt += "\n" + modes[commande.mode];
   if (commande.mode === "tournee_temara") {
-    txt += "\n" + texteFrais(LIV.frais_tournee_dh, "Frais de tournée");
-    if (LIV.zone_tournee) txt += "\nZone de tournée : " + LIV.zone_tournee;
-    else txt += "\nLa zone exacte sera confirmée ensemble.";
+    txt += "\n" + texteFrais(LIV.frais_tournee_dh, t("lib_frais_tournee"));
+    if (LIV.zone_tournee) txt += "\n" + t("wa_zone", { zone: LIV.zone_tournee });
+    else txt += "\n" + t("wa_zone_ensemble");
   }
   if (commande.mode === "autre_ville") {
-    txt += "\n" + texteFrais(LIV.frais_autre_ville_dh, "Frais vers une autre ville");
+    txt += "\n" + texteFrais(LIV.frais_autre_ville_dh, t("lib_frais_autre"));
     txt += "\n" + acompteLib();
     txt += "\n" + instructionsPaiement();
   }
-  if (nom) txt += "\nPrénom : " + nom;
-  if (tel) txt += "\nTéléphone : " + tel;
-  if (adr) txt += "\nAdresse : " + adr;
-  if (rep) txt += "\nPoint de repère : " + rep;
-  txt += "\nVous pouvez me confirmer la disponibilité et le rendez-vous. Aucun RIB ni numéro de carte n’est demandé. Merci.";
+  if (nom) txt += "\n" + t("label_prenom") + " : " + nom;
+  if (tel) txt += "\n" + t("label_tel") + " : " + tel;
+  if (adr) txt += "\n" + t("label_adresse") + " : " + adr;
+  if (rep) txt += "\n" + t("label_repere") + " : " + rep;
+  txt += "\n" + t("wa_fin");
   return txt;
 }
 const waUrl = (t) => "https://wa.me/" + WA + "?text=" + encodeURIComponent(t);
@@ -727,12 +862,12 @@ function setQty(id, d) {
 }
 
 function tourneeSmall() {
-  const frais = texteFrais(LIV.frais_tournee_dh, "Frais");
-  const zone = LIV.zone_tournee ? (" Zone : " + LIV.zone_tournee + ".") : " La zone exacte sera confirmée ensemble.";
-  return "Payée à la remise. " + frais + zone;
+  const frais = texteFrais(LIV.frais_tournee_dh, t("lib_frais"));
+  const zone = LIV.zone_tournee ? t("tournee_zone", { zone: LIV.zone_tournee }) : t("tournee_zone_ens");
+  return t("tournee_payee") + frais + zone;
 }
 function autreSmall() {
-  return "Minimum " + Number(LIV.minimum_autre_ville_dh || 300) + " DH. Une avance par Wafacash ou Cash Plus seulement. " + acompteLib();
+  return t("autre_small", { min: Number(LIV.minimum_autre_ville_dh || 300), acompte: acompteLib() });
 }
 
 function renduPanier() {
@@ -741,60 +876,62 @@ function renduPanier() {
   const ls = lines(), c = count(), tot = total(), min = minCible(), reste = centimes(Math.max(0, min - tot));
   const aide = tot < min
     ? (commande.mode === "autre_ville"
-      ? `Il reste ${reste} DH pour atteindre le minimum de ${min} DH (envoi vers une autre ville).`
-      : `Il reste ${reste} DH pour atteindre ${min} DH.`)
+      ? t("reste_min_autre", { reste: reste, min: min })
+      : t("reste_min", { reste: reste, min: min }))
     : "";
+  const isFr = window.TifawinI18n.lang() === "fr";
+  const cd = commande.code ? "<b>" + esc(commande.code) + "</b>" : "";
+  const lignePrix = (p, n) => p.prix == null ? t("prix_demande") : t("ligne_prix", { prix: p.prix, n: n, sous: centimes(p.prix * n) });
   box.innerHTML = c ? `
-    <button type="button" class="ghost" data-close-cart>Fermer</button>
-    <p class="kicker">Votre commande</p>
-    <h2>Le message qui partira</h2>
+    <button type="button" class="ghost" data-close-cart>${t("fermer")}</button>
+    <p class="kicker">${t("cart_kicker")}</p>
+    <h2>${t("cart_title")}</h2>
     <ul class="lines">${ls.map(({ p, n }) => `<li class="line">
       ${thumb(p) ? `<img src="${esc(thumb(p))}" alt="${esc(p.nom)}" width="52" height="52">` : placeholderManquant()}
-      <div><b>${esc(p.nom)}</b><div class="note">${p.prix == null ? "Prix sur demande" : `${p.prix} DH × ${n} = <b>${centimes(p.prix * n)} DH</b>`}</div>${badgeSurCommande(p)}</div>
-      <div class="step"><button type="button" data-dec="${esc(p.id)}" aria-label="Retirer">−</button><output>${n}</output><button type="button" data-inc="${esc(p.id)}" aria-label="Ajouter">+</button></div>
+      <div><b>${esc(nomArt(p))}</b><div class="note">${lignePrix(p, n)}</div>${badgeSurCommande(p)}</div>
+      <div class="step"><button type="button" data-dec="${esc(p.id)}" aria-label="${t("retirer_aria")}">−</button><output>${n}</output><button type="button" data-inc="${esc(p.id)}" aria-label="${t("ajouter_aria")}">+</button></div>
     </li>`).join("")}</ul>
-    <div class="total"><span>Total des articles</span><b>${dh(tot)}</b></div>
+    <div class="total"><span>${t("total_articles")}</span><b>${dhL(tot)}</b></div>
     ${aide ? `<p class="note">${aide}</p>` : ""}
-    <div class="chat" aria-label="Aperçu de la conversation WhatsApp">
-      <p class="meta">WhatsApp · Tifawin Temara</p>
+    <div class="chat" aria-label="${t("chat_aria")}">
+      <p class="meta">${t("chat_meta")}</p>
       <div class="bubble" id="msg"></div>
-      <p class="hint">Voici le message exact. Rien n’est envoyé tout seul.</p>
+      <p class="hint">${t("chat_hint")}</p>
     </div>
-    <fieldset class="liv"><legend>Comment recevoir la commande</legend>
-      <label><input type="radio" name="liv" value="retrait_massira" ${commande.mode === "retrait_massira" ? "checked" : ""}> <span>Retrait à Massira 1, Témara</span><small>Vous payez au moment du retrait. Pas de frais de tournée.</small></label>
-      <label><input type="radio" name="liv" value="tournee_temara" ${commande.mode === "tournee_temara" ? "checked" : ""}> <span>Livraison tournée locale (Témara)</span><small>${esc(tourneeSmall())}</small></label>
-      <label><input type="radio" name="liv" value="autre_ville" ${commande.mode === "autre_ville" ? "checked" : ""}> <span>Autre ville</span><small>${esc(autreSmall())}</small></label>
+    <fieldset class="liv"><legend>${t("liv_legend")}</legend>
+      <label><input type="radio" name="liv" value="retrait_massira" ${commande.mode === "retrait_massira" ? "checked" : ""}> <span>${t("liv_opt_retrait")}</span><small>${t("liv_opt_retrait_small")}</small></label>
+      <label><input type="radio" name="liv" value="tournee_temara" ${commande.mode === "tournee_temara" ? "checked" : ""}> <span>${t("liv_opt_tournee")}</span><small>${esc(tourneeSmall())}</small></label>
+      <label><input type="radio" name="liv" value="autre_ville" ${commande.mode === "autre_ville" ? "checked" : ""}> <span>${t("liv_opt_autre")}</span><small>${esc(autreSmall())}</small></label>
     </fieldset>
     <div class="fields">
-      <label>Prénom (facultatif)<input id="fNom" value="${esc(commande.nom)}" autocomplete="given-name"></label>
-      <label>${commande.mode === "autre_ville" ? "Téléphone (obligatoire)" : "Téléphone (facultatif)"}<input id="fTel" type="tel" inputmode="tel" autocomplete="tel" value="${esc(commande.tel)}"${commande.mode === "autre_ville" ? " required" : ""}></label>
-      ${commande.mode !== "retrait_massira" ? `<label>Adresse ou quartier<input id="fAdresse" value="${esc(commande.adresse)}"></label>
-      <label>Point de repère (facultatif)<input id="fRepere" value="${esc(commande.repere)}"></label>` : ""}
+      <label>${t("label_prenom_opt")}<input id="fNom" value="${esc(commande.nom)}" autocomplete="given-name"></label>
+      <label>${commande.mode === "autre_ville" ? "Téléphone (obligatoire)" : t("label_tel_opt")}<input id="fTel" type="tel" inputmode="tel" autocomplete="tel" value="${esc(commande.tel)}"${commande.mode === "autre_ville" ? " required" : ""}></label>
+      ${commande.mode !== "retrait_massira" ? `<label>${t("label_adresse_quartier")}<input id="fAdresse" value="${esc(commande.adresse)}"></label>
+      <label>${t("label_repere_opt")}<input id="fRepere" value="${esc(commande.repere)}"></label>` : ""}
     </div>
-    <fieldset class="liv" data-modalite-paiement><legend>Modalité de paiement</legend>
-      ${commande.mode !== "autre_ville" ? `<label><input type="radio" name="pay-local" value="remise" checked disabled> <span>Paiement à la remise</span><small>À Massira 1 ou lors de la tournée locale, vous payez quand vous recevez la commande. Rien n’est encaissé sur ce site.</small></label>` : (tot < min
-        ? `<p class="note alerte">L’avance Wafacash / Cash Plus est proposée à partir de ${min} DH. Ajoutez encore ${reste} DH au panier, ou choisissez un retrait / une tournée à Témara (paiement à la remise).</p>`
-        : `<label><input type="radio" name="pay" value="wafacash" ${commande.paiement === "wafacash" ? "checked" : ""}> <span>Avance via Wafacash</span><small>${esc(acompteLib())}</small></label>
-      <label><input type="radio" name="pay" value="cash_plus" ${commande.paiement === "cash_plus" ? "checked" : ""}> <span>Avance via Cash Plus</span><small>${esc(acompteLib())}</small></label>
+    <fieldset class="liv" data-modalite-paiement><legend>${t("pay_legend")}</legend>
+      ${commande.mode !== "autre_ville" ? `<label><input type="radio" name="pay-local" value="remise" checked disabled> <span>${t("pay_remise")}</span><small>${t("pay_remise_small")}</small></label>` : (tot < min
+        ? `<p class="note alerte">${t("alerte_min", { min: min, reste: reste })}</p>`
+        : `<label><input type="radio" name="pay" value="wafacash" ${commande.paiement === "wafacash" ? "checked" : ""}> <span>${t("pay_wafa")}</span><small>${esc(acompteLib())}</small></label>
+      <label><input type="radio" name="pay" value="cash_plus" ${commande.paiement === "cash_plus" ? "checked" : ""}> <span>${t("pay_cash")}</span><small>${esc(acompteLib())}</small></label>
       <ol class="proc">
-        <li>La commande part sur WhatsApp, avec son code ${commande.code ? "<b>" + esc(commande.code) + "</b>" : "de commande (TF- suivi de 6 caractères, créé à l’envoi)"}.</li>
-        <li>La boutique vous appelle et vous donne le nom du bénéficiaire.</li>
-        <li>Vous versez l’avance de ${pctAvance()} % (${esc(proposerAvance(tot).lib)}) chez Wafacash ou Cash Plus, en indiquant ${commande.code ? "le code <b>" + esc(commande.code) + "</b>" : "ce code de commande"} comme référence.</li>
-        <li>Vous envoyez la photo du reçu valide (code de transfert + montant) sur WhatsApp — pas sur ce site.</li>
-        <li>Tifawin vérifie en appelant l’agence, en retirant l’argent, ou en s’y rendant, avant tout envoi.</li>
-        <li>Le solde est payé avant l’envoi. Aucun envoi tant que l’avance et le solde n’ont pas été vérifiés. Pas de réduction : les prix restent ceux affichés.</li>
+        <li>${isFr ? "La commande part sur WhatsApp, avec son code " + (cd || "de commande (TF- suivi de 6 caractères, créé à l’envoi)") + "." : t("proc_1").replace("TF-…", cd || "TF-…")}</li>
+        <li>${t("proc_2")}</li>
+        <li>${isFr ? "Vous versez l’avance de " + pctAvance() + " % (" + esc(proposerAvance(tot).lib) + ") chez Wafacash ou Cash Plus, en indiquant " + (cd ? "le code " + cd : "ce code de commande") + " comme référence." : t("proc_3", { pct: pctAvance(), lib: esc(proposerAvance(tot).lib) }).replace("TF-…", cd || "TF-…")}</li>
+        <li>${t("proc_4")}</li>
+        <li>${t("proc_5")}</li>
+        <li>${t("proc_6")}</li>
       </ol>
-      <p class="note">Aucun paiement n’est demandé sur ce site. Nous ne demandons jamais de carte bancaire ni de RIB. Aucune réduction sur ce mode de paiement.</p>`)}
+      <p class="note">${t("note_no_pay_rib")}</p>`)}
     </fieldset>
     <p class="note alerte" id="depotErreur" hidden></p>
-    <a class="btn wa" id="cartWa" href="#" rel="noopener noreferrer">Envoyer cette conversation sur WhatsApp</a>
-    <p class="note center">${commande.mode === "autre_ville" ? "Aucun paiement en ligne. Avance de " + pctAvance() + " % via Wafacash / Cash Plus, solde avant l’envoi. Prix tels qu’affichés, sans réduction." : "Aucun paiement n’est demandé sur ce site. Vous payez à la remise."}</p>
-    <button type="button" class="ghost" id="vider">Tout retirer</button>`
-    : `<p class="note">Votre panier est vide. Marhba, choisissez un objet dans une pièce.</p><button type="button" class="cta" data-close-cart>Revenir à la maison</button>`;
+    <a class="btn wa" id="cartWa" href="#" rel="noopener noreferrer">${t("envoyer_conv")}</a>
+    <p class="note center">${commande.mode === "autre_ville" ? t("note_autre", { pct: pctAvance() }) : t("note_local")}</p>
+    <button type="button" class="ghost" id="vider">${t("tout_retirer")}</button>`
+    : `<p class="note">${t("panier_vide")}</p><button type="button" class="cta" data-close-cart>${t("revenir")}</button>`;
   const m = $("#msg", box); if (m) m.textContent = message();
   const a = $("#cartWa", box); if (a) a.href = waUrl(message());
 }
-
 function sync() {
   const c = count(), tot = total(), min = minCible(), reste = centimes(Math.max(0, min - tot));
   const dock = $("#dock");
@@ -805,17 +942,16 @@ function sync() {
   }
   const cnt = $("#cnt"); if (cnt) cnt.textContent = c;
   const top = $("#cntTop"); if (top) top.textContent = c;
-  const barTot = $("#barTot"); if (barTot) barTot.innerHTML = `${dh(tot)}<small>${c} article${c > 1 ? "s" : ""}</small>`;
+  const barTot = $("#barTot"); if (barTot) barTot.innerHTML = `${dhL(tot)}<small>${c}${c > 1 ? t("articles_pl_suffix") : t("articles_un_suffix")}</small>`;
   const prog = $("#barProg");
   if (prog) {
     prog.innerHTML = tot >= min
-      ? `Le panier atteint ${min} DH.<span class="track"><i style="width:100%"></i></span>`
-      : `Encore ${reste} DH pour atteindre ${min} DH.<span class="track"><i style="width:${Math.min(100, (tot / min) * 100)}%"></i></span>`;
+      ? `${t("prog_ok", { min: min })}<span class="track"><i style="width:100%"></i></span>`
+      : `${t("prog_reste", { reste: reste, min: min })}<span class="track"><i style="width:${Math.min(100, (tot / min) * 100)}%"></i></span>`;
   }
   const wa = $("#barWa"); if (wa) wa.href = waUrl(message());
   document.dispatchEvent(new CustomEvent("panier-maj"));
 }
-
 function ouvrirPanier() {
   renduPanier();
   ouvrirDlg($("#cartDlg"));
@@ -838,7 +974,7 @@ async function deposerPuisWhatsApp(ev) {
   if (commande.mode === "autre_ville") {
     if (total() < Number(LIV.minimum_autre_ville_dh || 300)) { renduPanier(); return; }
     if (commande.paiement !== "wafacash" && commande.paiement !== "cash_plus") {
-      alert("Choisissez Wafacash ou Cash Plus pour l’avance (les seuls moyens proposés).");
+      alert(t("alert_pay"));
       return;
     }
     const tel = ($("#fTel")?.value || commande.tel || "").replace(/\D/g, "");
@@ -917,7 +1053,7 @@ function listFor(roomId) {
   if (!r) return [];
   return P.filter((p) => r.rs.includes(p.r))
     .slice()
-    .sort((a, b) => (!!thumb(b)) - (!!thumb(a)) || a.nom.localeCompare(b.nom, "fr"));
+    .sort((a, b) => (!!thumb(b)) - (!!thumb(a)) || nomArt(a).localeCompare(nomArt(b), document.documentElement.lang === "ary" ? "ar" : "fr"));
 }
 
 function unpublished() {
@@ -925,7 +1061,7 @@ function unpublished() {
 }
 
 function messageVide() {
-  return `<p class="catalogue-vide">Nouveaux articles bientôt disponibles.</p>`;
+  return `<p class="catalogue-vide">${t("catalogue_vide")}</p>`;
 }
 
 function syncFeatured() {
@@ -939,7 +1075,7 @@ function renderTiles() {
   $("#homeTiles").innerHTML = Object.values(ROOM).map((r) =>
     `<button type="button" class="tile" data-room="${r.id}">
       ${picture(r.amb, { alt: "", sizes: "(min-width:700px) 33vw, 100vw", w: 960, h: 720 })}
-      <span>${esc(r.nom)}<small>${esc(r.sous)}</small></span>
+      <span>${esc(t("tile_" + r.id))}<small>${esc(t("tile_" + r.id + "_sous"))}</small></span>
     </button>`
   ).join("");
 }
@@ -954,32 +1090,32 @@ function renderBoard(id) {
     <button type="button" class="obj${cart[p.id] ? " in-cart" : ""}" data-add="${esc(p.id)}">
       ${thumb(p)
         ? `<img src="${esc(thumb(p))}" alt="${esc(p.nom)}" width="400" height="400" loading="${i < 2 ? "eager" : "lazy"}" decoding="async">`
-        : `<div class="ph">Photo à demander sur WhatsApp</div>`}
-      <span class="cap"><b>${esc(p.nom)}</b><i>${esc(prixTxt(p))}</i></span>
+        : `<div class="ph">${t("photo_wa")}</div>`}
+      <span class="cap"><b>${esc(nomArt(p))}</b><i>${esc(prixTxt(p))}</i></span>
     </button>`).join("");
 }
 
 function cardHtml(p) {
   return `<article class="card${cart[p.id] ? " in-cart" : ""}">
-    <button type="button" class="pic" data-open="${esc(p.id)}" aria-label="${esc(p.nom)}">
+    <button type="button" class="pic" data-open="${esc(p.id)}" aria-label="${esc(nomArt(p))}">
       ${thumb(p) ? `<img src="${esc(thumb(p))}" alt="${esc(p.nom)}" width="400" height="400" loading="lazy" decoding="async">` : placeholderManquant()}
     </button>
-    <h3>${esc(p.nom)}</h3>
+    <h3>${esc(nomArt(p))}</h3>
     <p class="prix">${esc(prixTxt(p))}</p>
-    <button type="button" class="add" data-inc="${esc(p.id)}">${cart[p.id] ? "Ajouté · +1" : "Ajouter"}</button>
+    <button type="button" class="add" data-inc="${esc(p.id)}">${cart[p.id] ? t("ajoute_plus") : t("ajouter")}</button>
   </article>`;
 }
 
 function rowHtml(p) {
-  const keys = esc((p.nom + " " + (p.k || "")).toLowerCase());
+  const keys = esc((nomArt(p) + " " + (p.nom || "") + " " + (p.nom_dar || "") + " " + (p.k || "")).toLowerCase());
   return `<article class="row${cart[p.id] ? " in-cart" : ""}" data-nom="${keys}">
-    <button type="button" class="pic" data-open="${esc(p.id)}" aria-label="${esc(p.nom)}">
+    <button type="button" class="pic" data-open="${esc(p.id)}" aria-label="${esc(nomArt(p))}">
       ${thumb(p) ? `<img src="${esc(thumb(p))}" alt="${esc(p.nom)}" width="400" height="400" loading="lazy" decoding="async">` : placeholderManquant()}
     </button>
     <div>
-      <h4>${esc(p.nom)}</h4>
+      <h4>${esc(nomArt(p))}</h4>
       <p class="prix">${esc(prixTxt(p))}</p>
-      <button type="button" class="add" data-inc="${esc(p.id)}">${cart[p.id] ? "Ajouté · +1" : "Ajouter"}</button>
+      <button type="button" class="add" data-inc="${esc(p.id)}">${cart[p.id] ? t("ajoute_plus") : t("ajouter")}</button>
     </div>
   </article>`;
 }
@@ -1008,15 +1144,15 @@ function renderLists() {
     items.forEach((p) => used.add(p.id));
     if (!items.length) return "";
     return `<div class="group" id="liste-${r.id}">
-      <h3>${esc(r.nom)} <span class="note">· ${items.length} article${items.length > 1 ? "s" : ""}</span></h3>
+      <h3>${esc((t("tile_" + r.id) !== "tile_" + r.id) ? t("tile_" + r.id) : (rayNom(r.id) || r.nom))} <span class="note">· ${items.length}${items.length > 1 ? t("articles_pl_suffix") : t("articles_un_suffix")}</span></h3>
       <div class="rows">${items.map(rowHtml).join("")}</div>
     </div>`;
   }).join("");
-  const rest = P.filter((p) => !used.has(p.id)).sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
+  const rest = P.filter((p) => !used.has(p.id)).sort((a, b) => nomArt(a).localeCompare(nomArt(b), document.documentElement.lang === "ary" ? "ar" : "fr"));
   if (rest.length) {
     const byR = RAYONS.map((r) => ({ r, items: rest.filter((p) => p.r === r.id) })).filter((x) => x.items.length);
     html += byR.map(({ r, items }) => `<div class="group" id="liste-${r.id}">
-      <h3>${esc(r.nom)} <span class="note">· ${items.length} article${items.length > 1 ? "s" : ""}</span></h3>
+      <h3>${esc((t("tile_" + r.id) !== "tile_" + r.id) ? t("tile_" + r.id) : (rayNom(r.id) || r.nom))} <span class="note">· ${items.length}${items.length > 1 ? t("articles_pl_suffix") : t("articles_un_suffix")}</span></h3>
       <div class="rows">${items.map(rowHtml).join("")}</div>
     </div>`).join("");
   }
@@ -1030,14 +1166,17 @@ function updateCatTitle() {
   const h = $("#catTitle");
   const lead = $("#catLead");
   const n = P.length;
-  if (h) h.textContent = n ? `Les ${n} articles publiés` : "Le catalogue";
+  if (h) h.textContent = n ? t("cat_publies", { n: n }) : t("cat_title");
   if (lead && !($("#q")?.value || "").trim()) {
-    lead.textContent = n
-      ? "Les mêmes objets, en liste, si vous préférez chercher par le nom."
-      : "Nouveaux articles bientôt disponibles.";
+    if (n) {
+      lead.hidden = false;
+      lead.textContent = t("cat_lead");
+    } else {
+      lead.hidden = true;
+      lead.textContent = "";
+    }
   }
 }
-
 function applySearch(q) {
   const query = (q || "").trim().toLowerCase();
   let n = 0;
@@ -1053,31 +1192,29 @@ function applySearch(q) {
   const lead = $("#catLead");
   if (lead) {
     lead.textContent = query
-      ? (n ? `${n} article${n > 1 ? "s" : ""} pour « ${q.trim()} ».` : "Aucun article pour cette recherche. Essayez un autre mot.")
+      ? (n ? (n === 1 ? t("search_n", { n: n, q: q.trim() }) : t("search_n_pl", { n: n, q: q.trim() })) : t("search_none"))
       : "";
     if (!query) updateCatTitle();
   }
 }
-
 function openSheet(id) {
   const p = byId(id); if (!p) return;
   const kind = photoKind(p);
-  const cap = kind === "real" ? "Photo prise en boutique à Témara" : kind === "illu" ? "Visuel illustratif" : "Photo à demander sur WhatsApp";
+  const cap = kind === "real" ? t("photo_boutique") : kind === "illu" ? t("photo_illu") : t("photo_wa");
   const src = photo(p);
   $("#sheetBox").innerHTML = `
-    <button type="button" class="ghost" data-close-sheet>Fermer</button>
+    <button type="button" class="ghost" data-close-sheet>${t("fermer")}</button>
     ${src ? `<img src="${esc(src)}" alt="${esc(p.nom)}" width="960" height="960">` : placeholderManquant('style="aspect-ratio:1;border-radius:1rem"')}
     <p class="kicker">${esc(rayNom(p.r))} · ${esc(cap)}</p>
-    <h2>${esc(p.nom)}</h2>
+    <h2>${esc(nomArt(p))}</h2>
     <p class="prix"><strong>${esc(prixTxt(p))}</strong></p>
     ${surCommande(p) ? `<p>${badgeSurCommande(p)}</p>` : ""}
-    ${p.d ? `<p class="lead">${esc(p.d)}</p>` : ""}
-    <p class="note">La disponibilité se confirme sur WhatsApp. Paiement à la remise à Témara · Avance de 50 % via Wafacash / Cash Plus pour les autres villes, solde avant l’envoi. Aucun paiement en ligne.</p>
-    <button type="button" class="cta" data-add="${esc(p.id)}" style="margin-top:.8rem">Ajouter au panier</button>
-    <button type="button" class="btn wa" data-add-open="${esc(p.id)}" style="width:100%;margin-top:.5rem">Ajouter et voir le message</button>`;
+    ${descArt(p) ? `<p class="lead">${esc(descArt(p))}</p>` : ""}
+    <p class="note">${t("fiche_note")}</p>
+    <button type="button" class="cta" data-add="${esc(p.id)}" style="margin-top:.8rem">${t("ajouter_panier")}</button>
+    <button type="button" class="btn wa" data-add-open="${esc(p.id)}" style="width:100%;margin-top:.5rem">${t("ajouter_voir")}</button>`;
   ouvrirDlg($("#sheetDlg"));
 }
-
 function toast(txt) {
   const t = $("#toast");
   t.hidden = false;
@@ -1139,7 +1276,7 @@ function markCart() {
     const add = row.querySelector(".add");
     const id = add?.dataset.inc || row.querySelector("[data-open]")?.dataset.open;
     if (id) row.classList.toggle("in-cart", !!cart[id]);
-    if (add) add.textContent = cart[add.dataset.inc] ? "Ajouté · +1" : "Ajouter";
+    if (add) add.textContent = cart[add.dataset.inc] ? t("ajoute_plus") : t("ajouter");
   });
   document.querySelectorAll("[data-add]").forEach((el) => el.classList.toggle("in-cart", !!cart[el.dataset.add]));
 }
@@ -1151,7 +1288,7 @@ function addFrom(id, sourceEl, { open = false } = {}) {
   const btn = $("#openCart");
   btn?.classList.add("pulse");
   setTimeout(() => btn?.classList.remove("pulse"), 400);
-  toast(`C’est noté · ${p.nom} — ${prixTxt(p)}. Marhba.`);
+  toast(t("toast_note", { nom: nomArt(p), prix: prixTxt(p) }));
   if (open) {
     fermerDlg($("#sheetDlg"));
     ouvrirPanier();
@@ -1183,9 +1320,11 @@ function articleDepuisLive(a) {
     id: a.id,
     r: CAT2R[a.categorie] || "maison",
     nom: a.nom,
+    nom_dar: a.nom_dar || null,
+    description_dar: a.description_dar || null,
     prix: Number.isFinite(prix) ? prix : null,
     d: a.description || "",
-    k: norm(a.nom),
+    k: norm((a.nom || "") + " " + (a.nom_dar || "")),
     live: true,
     stock: a.stock == null ? null : Number(a.stock),
     coeur: !!a.coup_de_coeur,
@@ -1227,12 +1366,20 @@ async function chargerLivraison() {
 
 async function chargerCatalogue() {
   try {
-    const r = await fetch(SB + "/rest/v1/catalogue_public?select=id,nom,description,prix_vente_dh,categorie,ordre,photos,coup_de_coeur,stock&order=ordre", {
-      headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY },
-    });
-    if (!r.ok) { viderCatalogue(); return; }
-    const live = await r.json();
-    if (!Array.isArray(live)) { viderCatalogue(); return; }
+    const selects = [
+      "id,nom,nom_dar,description,description_dar,prix_vente_dh,categorie,ordre,photos,coup_de_coeur,stock",
+      "id,nom,description,prix_vente_dh,categorie,ordre,photos,coup_de_coeur,stock"
+    ];
+    let live = null;
+    for (const sel of selects) {
+      const r = await fetch(SB + "/rest/v1/catalogue_public?select=" + sel + "&order=ordre", {
+        headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY },
+      });
+      if (!r.ok) continue;
+      const data = await r.json();
+      if (Array.isArray(data)) { live = data; break; }
+    }
+    if (!live) { viderCatalogue(); return; }
     remplacerCatalogue(live);
     await chargerLivraison();
     rendreCatalogue();
@@ -1240,6 +1387,17 @@ async function chargerCatalogue() {
     viderCatalogue();
   }
 }
+
+
+document.addEventListener("tifawin-lang", () => {
+  renderTiles();
+  rendreCatalogue();
+  const q = $("#q");
+  if (q && q.value) applySearch(q.value);
+  if ($("#cartDlg") && $("#cartDlg").open) renduPanier();
+  const bar = $("#barWa");
+  if (bar) bar.textContent = t("envoyer_wa");
+});
 
 fillAmb();
 renderTiles();
