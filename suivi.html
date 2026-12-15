@@ -141,7 +141,7 @@ const UI = {
 const lang = () => document.documentElement.dataset.lang === "dar" ? "dar" : "fr";
 const t = (k) => (UI[lang()] && UI[lang()][k]) || UI.fr[k] || k;
 const $ = (s) => document.querySelector(s);
-const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (ch) => ({"&":"&","<":"<",">":">","\"":""","'":"&#39;"}[ch]));
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (ch) => ({"&":"\u0026amp;","<":"\u0026lt;",">":"\u0026gt;","\"":"\u0026quot;","'":"\u0026#39;"}[ch]));
 let dernier = null;
 
 function applyStatic(){
