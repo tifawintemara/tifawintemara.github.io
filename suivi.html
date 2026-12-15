@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<script>
+(function(){
+  var KEY="tifawin-lang";
+  var p=null;
+  try{ p=new URLSearchParams(location.search).get("lang"); }catch(e){}
+  var stored=null;
+  try{ stored=localStorage.getItem(KEY); }catch(e){}
+  var lang=(p==="dar"||p==="fr")?p:(stored==="dar"?"dar":"fr");
+  if(p==="dar"||p==="fr"){ try{ localStorage.setItem(KEY,p); }catch(e){} }
+  var html=document.documentElement;
+  html.lang=lang==="dar"?"ary":"fr";
+  html.dir=lang==="dar"?"rtl":"ltr";
+  html.dataset.lang=lang;
+})();
+<\/script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Suivre ma commande · Tifawin Temara</title>
+<meta name="description" content="Suivez votre commande Tifawin Temara avec son numéro et son code de suivi.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14352C">
+<link rel="canonical" href="https://tifawintemara.github.io/suivi.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<style>
+:root{
+  --tea:#14352C; --tea-mid:#1F5346; --tea-bright:#2A6B58;
+  --saffron:#C8890A; --gold:#E8B84A; --ink:#14110E;
+  --ivory:#FBF6EB; --ivory-2:#F3E6CC; --muted:#3E3A32;
+  --line:rgba(20,17,14,.12); --wa:#075E54;
+  --font:ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif;
+  --display:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;
+  --gutter:clamp(1rem,2.6vw,2.25rem);
+}
+html[dir="rtl"]{--font:"Noto Sans Arabic",ui-sans-serif,system-ui,"Segoe UI",Tahoma,sans-serif;--display:"Noto Sans Arabic",Georgia,"Times New Roman",serif;}
+*{box-sizing:border-box} html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--ink);font:clamp(.95rem,.9rem + .25vw,1.05rem)/1.5 var(--font);min-height:100vh;display:flex;flex-direction:column}
+button,input,a{font:inherit;color:inherit}
+.badge{display:block;text-align:center;font:700 .65rem/1 var(--font);letter-spacing:.12em;text-transform:uppercase;background:var(--tea);color:var(--gold);padding:.4rem .6rem}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem var(--gutter);border-bottom:1px solid var(--line);background:var(--ivory)}
+.brand{display:flex;flex-direction:column;text-decoration:none;color:var(--tea);line-height:1.15}
+.brand strong{font:600 clamp(1.1rem,1rem + .6vw,1.4rem)/1.1 var(--display)}
+.brand small{color:var(--muted);font-size:.8rem}
+.lang-switch{display:flex;gap:.25rem;border:1px solid var(--line);border-radius:999px;padding:.2rem}
+.lang-switch button{border:0;background:transparent;border-radius:999px;padding:.35rem .8rem;cursor:pointer;font-size:.85rem}
+.lang-switch button[aria-pressed="true"]{background:var(--tea);color:var(--ivory)}
+main{flex:1;width:100%;max-width:46rem;margin:0 auto;padding:clamp(1.5rem,4vw,3.5rem) var(--gutter)}
+h1{font:600 clamp(1.6rem,1.3rem + 1.6vw,2.6rem)/1.15 var(--display);color:var(--tea);margin:0 0 .4rem}
+.lead{color:var(--muted);margin:0 0 1.6rem}
+form{display:grid;grid-template-columns:1fr;gap:1rem;background:#fff;border:1px solid var(--line);border-radius:1.2rem;padding:clamp(1rem,3vw,1.6rem);box-shadow:0 10px 30px -22px rgba(20,17,14,.5)}
+@media (min-width:40rem){form{grid-template-columns:1.4fr 1fr auto;align-items:end}}
+label{display:flex;flex-direction:column;gap:.35rem;font-weight:600;font-size:.9rem;color:var(--tea)}
+input{border:1px solid var(--line);border-radius:.8rem;padding:.75rem .9rem;background:var(--ivory);font-size:1.05rem;letter-spacing:.04em;width:100%;min-width:0}
+input:focus{outline:2px solid var(--saffron);outline-offset:1px}
+.btn{border:0;border-radius:.9rem;background:var(--tea);color:var(--ivory);padding:.8rem 1.4rem;font-weight:700;cursor:pointer;min-height:3rem}
+.btn:hover{background:var(--tea-mid)} .btn[disabled]{opacity:.6;cursor:wait}
+.msg{margin:1rem 0 0;padding:.8rem 1rem;border-radius:.8rem;background:var(--ivory-2)}
+.res{margin-top:1.8rem;background:#fff;border:1px solid var(--line);border-radius:1.2rem;padding:clamp(1rem,3vw,1.8rem)}
+.res h2{font:600 1.25rem/1.2 var(--display);color:var(--tea);margin:0 0 1rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}
+.num{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;unicode-bidi:isolate}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl li{position:relative;padding:0 0 1.2rem 2.4rem;min-height:2.2rem}
+html[dir="rtl"] .tl li{padding:0 2.4rem 1.2rem 0}
+.tl li::before{content:"";position:absolute;inset-inline-start:.55rem;top:1.4rem;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl .dot{position:absolute;inset-inline-start:0;top:.1rem;width:1.2rem;height:1.2rem;border-radius:50%;border:2px solid var(--line);background:var(--ivory)}
+.tl li.fait .dot{background:var(--tea-bright);border-color:var(--tea-bright)}
+.tl li.fait::before{background:var(--tea-bright)}
+.tl li.actuel .dot{box-shadow:0 0 0 4px rgba(200,137,10,.3);background:var(--saffron);border-color:var(--saffron)}
+.tl b{display:block} .tl small{color:var(--muted)}
+.tl li:not(.fait) b{color:var(--muted);font-weight:500}
+.arts{margin:1.2rem 0 0;padding:1rem 0 0;border-top:1px solid var(--line);list-style:none}
+.arts li{display:flex;justify-content:space-between;gap:1rem;padding:.25rem 0}
+.total{display:flex;justify-content:space-between;font-weight:700;margin-top:.6rem;padding-top:.6rem;border-top:1px dashed var(--line)}
+.annule{color:#8a1c1c;font-weight:700}
+.foot{padding:1.2rem var(--gutter);border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;text-align:center}
+.foot a{color:var(--tea)}
+@media (min-width:90rem){main{max-width:52rem}}
+</style>
+</head>
+<body>
+<span class="badge" data-i18n="badge">Suivi de commande</span>
+<header class="top">
+  <a class="brand" href="/" data-i18n-href="home">
+    <strong data-i18n="brand">Tifawin Temara</strong>
+    <small data-i18n="lieu">Massira 1, Témara</small>
+  </a>
+  <div class="lang-switch" role="group" aria-label="Langue">
+    <button type="button" data-set-lang="fr" lang="fr" aria-pressed="true">FR</button>
+    <button type="button" data-set-lang="dar" lang="ary" aria-pressed="false">الدارجة</button>
+  </div>
+</header>
+<main>
+  <h1 data-i18n="titre">Suivre ma commande</h1>
+  <p class="lead" data-i18n="lead">Entrez le numéro de commande (TF-…) et le code de suivi à 4 chiffres reçus sur WhatsApp.</p>
+  <form id="f" novalidate>
+    <label><span data-i18n="l_num">Numéro de commande</span>
+      <input id="n" name="n" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TF-XXXXXX" maxlength="12" dir="ltr" required>
+    </label>
+    <label><span data-i18n="l_code">Code de suivi</span>
+      <input id="c" name="c" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{4}" maxlength="4" placeholder="0000" dir="ltr" required>
+    </label>
+    <button class="btn" id="go" type="submit" data-i18n="voir">Voir le suivi</button>
+  </form>
+  <p class="msg" id="msg" role="status" hidden></p>
+  <section class="res" id="res" hidden aria-live="polite"></section>
+</main>
+<footer class="foot">
+  <p><span data-i18n="aide">Une question ? Écrivez-nous sur WhatsApp :</span> <a href="https://wa.me/212641178038" dir="ltr">06 41 17 80 38</a> · <a href="/" data-i18n="retour">Retour à la boutique</a></p>
+</footer>
+<script>
+(() => {
+"use strict";
+const SB = "https://cdwhuixkqwhbzgiomeuj.supabase.co";
+const SB_KEY = "sb_publishable_xmhBFFlT7QtTOz5yh-hv7g_r3Fw6QXZ";
+const UI = {
+  fr: { badge:"Suivi de commande", brand:"Tifawin Temara", lieu:"Massira 1, Témara", titre:"Suivre ma commande",
+    lead:"Entrez le numéro de commande (TF-…) et le code de suivi à 4 chiffres reçus sur WhatsApp.",
+    l_num:"Numéro de commande", l_code:"Code de suivi", voir:"Voir le suivi", aide:"Une question ? Écrivez-nous sur WhatsApp :", retour:"Retour à la boutique",
+    titre_page:"Suivre ma commande · Tifawin Temara", charge:"Recherche…",
+    introuvable:"Commande introuvable. Vérifiez le numéro et le code (après plusieurs essais, attendez une heure).",
+    format:"Entrez un numéro TF-XXXXXX et un code à 4 chiffres.", reseau:"Connexion impossible. Réessayez dans un instant.",
+    trop:"Trop de tentatives. Réessayez dans 15 minutes.", commande:"Commande", annulee:"Commande annulée",
+    recue:"Reçue", avance:"Avance reçue", preparation:"En préparation", prete:"Prête", expediee:"Expédiée", livree:"Livrée",
+    par:"par", articles:"Articles", total:"Total", attente:"En attente" },
+  dar: { badge:"تتبع الطلبية", brand:"تيفوين تمارة", lieu:"ماسيرة 1، تمارة", titre:"تابع الطلبية ديالي",
+    lead:"دخل نمرة الطلبية (TF-…) والكود ديال 4 الأرقام اللي وصلوك فالواتساب.",
+    l_num:"نمرة الطلبية", l_code:"كود التتبع", voir:"شوف التتبع", aide:"عندك سؤال؟ كتب لينا فالواتساب :", retour:"رجع للحانوت",
+    titre_page:"تابع الطلبية ديالي · تيفوين تمارة", charge:"كنقلبو…",
+    introuvable:"ما لقيناش الطلبية. تأكد من النمرة والكود (إلا جربتي بزاف، تسنى ساعة).",
+    format:"دخل نمرة بحال TF-XXXXXX وكود فيه 4 الأرقام.", reseau:"ما كاينش الاتصال. عاود جرب من بعد شوية.",
+    trop:"جربتي بزاف. عاود من بعد 15 دقيقة.", commande:"الطلبية", annulee:"الطلبية تلغات",
+    recue:"توصلنا بيها", avance:"توصلنا بالتسبيق", preparation:"كنوجدوها", prete:"واجدة", expediee:"تصيفطات", livree:"توصلات",
+    par:"مع", articles:"السلعة", total:"المجموع", attente:"باقي" }
+};
+const lang = () => document.documentElement.dataset.lang === "dar" ? "dar" : "fr";
+const t = (k) => (UI[lang()] && UI[lang()][k]) || UI.fr[k] || k;
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (ch) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
+let dernier = null;
+
+function applyStatic(){
+  document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.getAttribute("data-i18n")); });
+  document.title = t("titre_page");
+  document.querySelectorAll("[data-set-lang]").forEach((b) => b.setAttribute("aria-pressed", b.getAttribute("data-set-lang") === lang() ? "true" : "false"));
+  document.querySelectorAll('a[href="/"]').forEach((a) => a.setAttribute("href", lang() === "dar" ? "/?lang=dar" : "/?lang=fr"));
+  if (dernier) afficher(dernier);
+}
+function setLang(next){
+  if (next !== "dar" && next !== "fr") next = "fr";
+  try{ localStorage.setItem("tifawin-lang", next); }catch(e){}
+  const html = document.documentElement;
+  html.lang = next === "dar" ? "ary" : "fr"; html.dir = next === "dar" ? "rtl" : "ltr"; html.dataset.lang = next;
+  const url = new URL(location.href); url.searchParams.set("lang", next);
+  history.replaceState(null, "", url.pathname + url.search);
+  applyStatic();
+}
+function date(iso){
+  try { return new Date(iso).toLocaleString(lang() === "dar" ? "ar-MA" : "fr-FR", { day:"numeric", month:"long", hour:"2-digit", minute:"2-digit" }); }
+  catch(e){ return iso; }
+}
+function dh(v){ const n = Number(v); return (Number.isFinite(n) ? n.toLocaleString("fr-FR", { maximumFractionDigits:2 }) : "0") + " DH"; }
+function msg(k){ const m = $("#msg"); if (!k) { m.hidden = true; return; } m.textContent = t(k); m.hidden = false; }
+
+function afficher(d){
+  const e = d.etapes || {};
+  const etapes = [["recue", e.recue]];
+  if (d.avance_requise) etapes.push(["avance", e.avance_recue]);
+  etapes.push(["preparation", e.en_preparation]);
+  if (e.expediee) etapes.push(["expediee", e.expediee]); else etapes.push(["prete", e.prete]);
+  etapes.push(["livree", e.livree]);
+  let actuel = -1; etapes.forEach((x, i) => { if (x[1]) actuel = i; });
+  const items = etapes.map((x, i) => {
+    const cls = x[1] ? (i === actuel ? "fait actuel" : "fait") : "";
+    let lib = t(x[0]);
+    if (x[0] === "expediee" && d.transporteur) lib += " · " + t("par") + " " + esc(d.transporteur);
+    return '<li class="' + cls + '"><span class="dot" aria-hidden="true"></span><b>' + lib + '</b><small>' + (x[1] ? esc(date(x[1])) : t("attente")) + "</small></li>";
+  }).join("");
+  const arts = (d.articles || []).map((a) => "<li><span>" + esc(a.nom) + '</span><span dir="ltr">× ' + esc(a.quantite) + "</span></li>").join("");
+  $("#res").innerHTML = "<h2><span>" + t("commande") + ' <span class="num">' + esc(d.numero) + "</span></span>" + (d.annulee ? '<span class="annule">' + t("annulee") + "</span>" : "") + "</h2>"
+    + '<ol class="tl">' + items + "</ol>"
+    + '<ul class="arts" aria-label="' + t("articles") + '">' + arts + "</ul>"
+    + '<div class="total"><span>' + t("total") + '</span><span dir="ltr">' + dh(d.total_dh) + "</span></div>";
+  $("#res").hidden = false;
+}
+
+async function chercher(ev){
+  if (ev) ev.preventDefault();
+  const n = $("#n").value.trim().toUpperCase().replace(/\s+/g, "");
+  const c = $("#c").value.replace(/\D/g, "");
+  dernier = null; $("#res").hidden = true;
+  if (!/^(TF-)?[0-9A-F]{6}$/.test(n) || !/^[0-9]{4}$/.test(c)) return msg("format");
+  const b = $("#go"); b.disabled = true; msg("charge");
+  try {
+    const r = await fetch(SB + "/rest/v1/rpc/commande_suivre", {
+      method: "POST",
+      headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_numero: n, p_code: c })
+    });
+    const d = await r.json().catch(() => null);
+    if (!r.ok) msg(d && d.code === "54000" ? "trop" : "reseau");
+    else if (!d) msg("introuvable");
+    else { msg(null); dernier = d; afficher(d); }
+  } catch (e) { msg("reseau"); }
+  b.disabled = false;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const p = new URLSearchParams(location.search);
+  if (p.get("n")) $("#n").value = p.get("n").slice(0, 12);
+  applyStatic();
+  $("#f").addEventListener("submit", chercher);
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-set-lang]"); if (b) { e.preventDefault(); setLang(b.getAttribute("data-set-lang")); } });
+  if (p.get("n")) $("#c").focus();
+});
+})();
+<\/script>
+</body>
+</html>
