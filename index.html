@@ -482,17 +482,18 @@ body.panier-actif{padding-bottom:calc(var(--dock-h,6.5rem) + 1.2rem + env(safe-a
 html.porte-js:not(.sans-porte) .porte{position:fixed;inset:0;z-index:90;display:flex;align-items:stretch;justify-content:center;background:#4A2E1E;transition:opacity .8s ease,visibility .8s;overflow:hidden}
 html.porte-js:not(.sans-porte) body:not(.porte-ok){overflow:hidden}
 .porte.partie{opacity:0;visibility:hidden;pointer-events:none}
-.porte-cadre{position:relative;height:100dvh;width:min(100vw,calc(100dvh * .6));flex:0 0 auto;z-index:2}
-.porte-arc{position:absolute;inset:0;width:100%;height:100%}
-.porte-baie{position:absolute;left:15.5%;right:15.5%;top:9.8%;bottom:0;overflow:hidden;perspective:1600px;border-radius:46% 46% 0 0/22% 22% 0 0}
-.porte-dedans{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 70%,#F6E3B4 0%,#C99A55 30%,#5B3A6E 70%,#22103A 100%)}
+.porte-cadre{position:relative;height:100dvh;width:min(100vw,calc(100dvh * .75));flex:0 0 auto;z-index:2;display:flex;align-items:center;justify-content:center;overflow:hidden;container-type:size;background:#2A1A12}
+.porte-scene{position:relative;flex:none;width:min(100cqw,calc(100cqh * .75));aspect-ratio:864/1152;overflow:hidden;perspective:1800px}
+.porte-dedans{position:absolute;left:25.5%;right:25.6%;top:24.8%;bottom:9%;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 70%,#F6E3B4 0%,#C99A55 30%,#5B3A6E 70%,#22103A 100%)}
 .porte-dedans span{font-family:var(--deco);font-size:clamp(2rem,7vw,4rem);color:var(--tea);margin-top:-20%}
-.battant{position:absolute;top:0;bottom:0;width:50.2%;background-repeat:no-repeat;background-size:100% 100%;transition:transform 2s cubic-bezier(.65,.02,.25,1);backface-visibility:hidden}
-.battant-g{left:0;transform-origin:left center;background-image:url("/img/porte/porte-gauche.svg")}
-.battant-d{right:0;transform-origin:right center;background-image:url("/img/porte/porte-droite.svg")}
+.porte-img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none}
+.porte-fixe{z-index:3}
+.battant{z-index:2;transition:transform 2s cubic-bezier(.65,.02,.25,1);backface-visibility:hidden}
+.battant-g{transform-origin:25.5% center}
+.battant-d{transform-origin:74.4% center}
 .porte.ouverte .battant-g{transform:rotateY(-108deg)}
 .porte.ouverte .battant-d{transform:rotateY(108deg)}
-.porte-texte{position:absolute;left:0;right:0;bottom:0;padding:4.5rem 8% calc(1.6rem + env(safe-area-inset-bottom));text-align:center;color:#FBF1DC;background:linear-gradient(180deg,transparent,rgba(20,8,10,.82) 38%,rgba(20,8,10,.95));transition:opacity .5s}
+.porte-texte{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:2.2rem 8% calc(1rem + env(safe-area-inset-bottom));text-align:center;color:#FBF1DC;background:linear-gradient(180deg,transparent,rgba(20,8,10,.78) 42%,rgba(20,8,10,.94));transition:opacity .5s}
 .porte.ouverte .porte-texte{opacity:0;pointer-events:none}
 .porte-ar{margin:0;font-family:var(--deco);font-size:clamp(1.6rem,6vw,2.6rem);color:var(--gold);line-height:1.1}
 .porte-titre{margin:.1rem 0 .3rem;font-family:var(--deco);font-weight:700;font-size:clamp(2.3rem,9vw,4.4rem);line-height:1.05;color:#FFF6E3;text-shadow:0 4px 24px rgba(0,0,0,.6)}
@@ -503,7 +504,6 @@ html.porte-js:not(.sans-porte) body:not(.porte-ok){overflow:hidden}
 .porte-passer{background:none;border:0;color:#EBDDC4;text-decoration:underline;text-underline-offset:3px;padding:.4rem .8rem;min-height:2.5rem;cursor:pointer}
 .porte-mur{display:none}
 @media(min-width:700px){
-  .porte-cadre{width:min(58vw,calc(100dvh * .62))}
   .porte-mur{display:flex;flex-direction:column;align-items:center;flex:1 1 0;min-width:0;padding-top:4vh;background:linear-gradient(180deg,rgba(20,8,10,.15),rgba(20,8,10,.55)),repeating-linear-gradient(0deg,rgba(58,36,24,.9) 0 2px,transparent 2px 54px),repeating-linear-gradient(90deg,rgba(58,36,24,.9) 0 2px,transparent 2px 108px),#5A3826}
   .porte-mur-g{border-right:8px solid #3E2618}
   .porte-mur-d{border-left:8px solid #3E2618}
@@ -512,9 +512,7 @@ html.porte-js:not(.sans-porte) body:not(.porte-ok){overflow:hidden}
   .porte-lanterne::after{content:"";position:absolute;left:50%;top:30px;transform:translateX(-50%);width:40px;height:80px;background:linear-gradient(180deg,#8C5524 0 12%,#C98A3A 12% 88%,#8C5524 88%);clip-path:polygon(50% 0,100% 16%,88% 86%,100% 100%,0 100%,12% 86%,0 16%);box-shadow:0 0 40px rgba(255,214,130,.55)}
   .porte-panneau{width:min(72%,260px);flex:1 1 auto;margin:1.4rem 0 8vh;border:3px solid #C99A4E;border-radius:140px 140px 10px 10px;background:repeating-linear-gradient(45deg,rgba(217,179,106,.35) 0 2px,transparent 2px 22px),repeating-linear-gradient(-45deg,rgba(217,179,106,.35) 0 2px,transparent 2px 22px),var(--tea);box-shadow:inset 0 0 0 8px rgba(31,95,76,.85),inset 0 0 0 11px #C99A4E}
 }
-@media(min-width:1100px){.porte-cadre{width:min(46vw,calc(100dvh * .64))}}
 @media(min-width:700px) and (orientation:landscape){.porte-texte{padding-top:2.5rem}.porte-titre{font-size:clamp(1.7rem,4.4dvh,2.6rem);white-space:nowrap}.porte-ar{font-size:clamp(1.2rem,3dvh,1.6rem);margin:0}}
-@media(max-width:699px) and (max-height:600px){.porte-cadre{width:100vw}}
 @media (prefers-reduced-motion:reduce){.battant,.porte,.porte-texte{transition:none}}
 .card{position:relative}
 </style>
@@ -524,21 +522,11 @@ html.porte-js:not(.sans-porte) body:not(.porte-ok){overflow:hidden}
   <div class="porte" id="porte" role="dialog" aria-modal="true" aria-label="Entrée de la boutique" data-i18n-aria="porte_aria">
     <div class="porte-mur porte-mur-g" aria-hidden="true"><span class="porte-lanterne"></span><span class="porte-panneau"></span></div>
     <div class="porte-cadre">
-      <svg class="porte-arc" viewBox="0 0 600 1000" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <pattern id="porteZellige" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#1F5F4C"/><path d="M20 2 L25 15 L38 20 L25 25 L20 38 L15 25 L2 20 L15 15 Z" fill="#2E8A6E" stroke="#D9B36A" stroke-width="1.2"/></pattern>
-          <pattern id="portePlatre" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="#E9D9BE"/><path d="M30 6 L36 24 L54 30 L36 36 L30 54 L24 36 L6 30 L24 24 Z" fill="none" stroke="#C9AE84" stroke-width="1.2"/></pattern>
-        </defs>
-        <rect width="600" height="1000" fill="url(#portePlatre)"/>
-        <path d="M40 1000 V330 C40 150 170 40 300 40 C430 40 560 150 560 330 V1000 Z" fill="#8C5524"/>
-        <path d="M62 1000 V334 C62 168 180 64 300 64 C420 64 538 168 538 334 V1000 Z" fill="url(#porteZellige)"/>
-        <path d="M92 1000 V340 C92 190 196 96 300 96 C404 96 508 190 508 340 V1000 Z" fill="#5A3416"/>
-      </svg>
-      <div class="porte-baie">
+      <div class="porte-scene">
         <div class="porte-dedans" aria-hidden="true"><span lang="ary" dir="rtl">مرحبا</span></div>
-        <div class="battant battant-g" aria-hidden="true"></div>
-        <div class="battant battant-d" aria-hidden="true"></div>
-      </div>
+        <img class="porte-img battant battant-g" src="/img/porte/porte-riad-battant-gauche.webp" alt="" aria-hidden="true" width="864" height="1152" decoding="async">
+        <img class="porte-img battant battant-d" src="/img/porte/porte-riad-battant-droit.webp" alt="" aria-hidden="true" width="864" height="1152" decoding="async">
+        <img class="porte-img porte-fixe" src="/img/porte/porte-riad-cadre.webp" alt="" aria-hidden="true" width="864" height="1152" decoding="async">
       <div class="porte-texte">
         <p class="porte-ar" lang="ary" dir="rtl">تيفوين</p>
         <p class="porte-titre">Tifawin <em>Temara</em></p>
@@ -547,6 +535,7 @@ html.porte-js:not(.sans-porte) body:not(.porte-ok){overflow:hidden}
           <button type="button" class="porte-entrer" id="porteEntrer" data-i18n="porte_entrer">Entrer</button>
           <button type="button" class="porte-passer" id="portePasser" data-i18n="porte_passer">Passer l’animation</button>
         </div>
+      </div>
       </div>
     </div>
     <div class="porte-mur porte-mur-d" aria-hidden="true"><span class="porte-lanterne"></span><span class="porte-panneau"></span></div>
