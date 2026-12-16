@@ -12,7 +12,7 @@ import { execFileSync } from 'node:child_process'
 
 const racine = new URL('../../', import.meta.url)
 const chemin = (p) => new URL(p, racine)
-const IMAGE = 'https://tifawintemara.github.io/img/og-tifawin.jpg'
+const IMAGE = 'https://tifawintemara.github.io/img/og-riad-souk-2026-12-16.jpg?v=2'
 const erreurs = []
 
 // 1) Images de partage en URL absolue
