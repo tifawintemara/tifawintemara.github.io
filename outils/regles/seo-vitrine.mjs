@@ -12,14 +12,14 @@ import { execFileSync } from 'node:child_process'
 
 const racine = new URL('../../', import.meta.url)
 const chemin = (p) => new URL(p, racine)
-const IMAGE = 'https://tifawintemara.github.io/img/og-tifawin.jpg'
 const erreurs = []
 
 // 1) Images de partage en URL absolue
 const html = readFileSync(chemin('index.html'), 'utf8')
 const meta = (attr, nom) => (html.match(new RegExp('<meta\\s+' + attr + '="' + nom + '"\\s+content="([^"]*)"')) || [])[1]
-if (meta('property', 'og:image') !== IMAGE) erreurs.push('og:image = ' + meta('property', 'og:image') + ' (attendu ' + IMAGE + ')')
-if (meta('name', 'twitter:image') !== IMAGE) erreurs.push('twitter:image = ' + meta('name', 'twitter:image') + ' (attendu ' + IMAGE + ')')
+// og:image et twitter:image : URL absolues du site ; le fichier pointé et la cible commune sont vérifiés plus bas (aucun nom de fichier imposé).
+for (const [quoi, u] of [['og:image', meta('property', 'og:image')], ['twitter:image', meta('name', 'twitter:image')]])
+  if (!u || !u.startsWith('https://tifawintemara.github.io/')) erreurs.push(quoi + ' = ' + u + ' (URL absolue https://tifawintemara.github.io/… attendue)')
 const blocsLd = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1])
 let graphe = null
 if (blocsLd.length !== 1) erreurs.push(blocsLd.length + ' bloc(s) JSON-LD dans index.html (attendu : un seul @graph)')
@@ -30,7 +30,19 @@ else {
     else graphe = donnees['@graph']
   } catch (e) { erreurs.push('JSON-LD invalide : ' + e.message) }
 }
-if (!existsSync(chemin('img/og-tifawin.jpg'))) erreurs.push('img/og-tifawin.jpg absent')
+// Le fichier réellement pointé par og:image doit exister (paramètres ?v=… ignorés), et twitter:image doit viser la même cible.
+{
+  const SITE = 'https://tifawintemara.github.io/'
+  const og = meta('property', 'og:image'), tw = meta('name', 'twitter:image')
+  const cible = (u) => { if (!u || !u.startsWith(SITE)) return null; const r = decodeURIComponent(u.slice(SITE.length).split('?')[0].split('#')[0]); return r && !r.includes('..') ? r : null }
+  const fOg = cible(og), fTw = cible(tw)
+  if (!og) erreurs.push('og:image absent')
+  else if (!fOg) erreurs.push('og:image doit être une URL absolue du site vers un fichier : ' + og)
+  else if (!existsSync(chemin(fOg))) erreurs.push('fichier pointé par og:image absent : ' + fOg)
+  if (!tw) erreurs.push('twitter:image absent')
+  else if (!fTw) erreurs.push('twitter:image doit être une URL absolue du site vers un fichier : ' + tw)
+  if (fOg && fTw && fOg !== fTw) erreurs.push('twitter:image (' + fTw + ') ne vise pas la même cible que og:image (' + fOg + ')')
+}
 
 // 2) alt = nom de l'article sur toutes les photos d'articles
 // Photos d'articles = balises <img> à source dynamique, hors images d'ambiance de picture() (src="${a.src}").
@@ -104,7 +116,7 @@ if (graphe) {
   for (const [de, prop, vers] of liens) if (noeuds.get(ID(de))?.[prop]?.['@id'] !== ID(vers)) erreurs.push('JSON-LD : ' + de + '.' + prop + ' doit pointer vers ' + ID(vers))
   const store = noeuds.get(ID('store'))
   if (store) {
-    if (store.image !== IMAGE) erreurs.push('JSON-LD image = ' + store.image + ' (attendu ' + IMAGE + ')')
+    if (store.image !== meta('property', 'og:image')) erreurs.push('JSON-LD image = ' + store.image + ' (doit être la même que og:image : ' + meta('property', 'og:image') + ')')
     if (store.currenciesAccepted !== 'MAD') erreurs.push('JSON-LD : currenciesAccepted doit valoir MAD')
     const zones = [].concat(store.areaServed || [])
     if (!zones.some((z) => z && (z.identifier === 'MA' || z.name === 'Maroc'))) erreurs.push('JSON-LD : areaServed doit inclure le Maroc')

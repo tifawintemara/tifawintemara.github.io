@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url'
 
 const RACINE = fileURLToPath(new URL('../../', import.meta.url))
 const SITE = 'https://tifawintemara.github.io'
-const IMAGE_PAR_DEFAUT = SITE + '/img/og-tifawin.jpg'
+const IMAGE_PAR_DEFAUT = SITE + '/img/og-riad-souk-2026-12-16.jpg?v=2'
 const DEBUT = '<!-- catalogue:debut -->'
 const FIN = '<!-- catalogue:fin -->'
 const FIN_SCRIPT = '<' + '/script>'
