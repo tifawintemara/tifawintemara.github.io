@@ -18,6 +18,7 @@
 })();
 </script>
 <script>(function(){var h=document.documentElement;h.classList.add("porte-js");try{var vue=localStorage.getItem("tifawin-porte-vue")==="1";var robot=/bot|crawl|spider|slurp|lighthouse|headless|pagespeed|preview/i.test(navigator.userAgent);if(vue||robot||location.hash||/[?&]porte=0/.test(location.search))h.classList.add("sans-porte");}catch(e){h.classList.add("sans-porte");}})();</script>
+<script>(function(){try{var h=document.documentElement;if(h.classList.contains("sans-porte"))return;var K="tifawin-zellige-panneaux";var n=parseInt(localStorage.getItem(K)||"0",10)||0;localStorage.setItem(K,String((n+1)%8));var m=["01-khatam-8","02-rosace-12","03-rosace-16","04-entrelacs","05-chevrons","06-hexagrammes","07-damier-etoiles","08-octogones-croix"];var g=m[((n%8)+8)%8],d=m[(((n%8)+8)%8+1)%8];var c=document.createElement("style");c.textContent=(g!==m[0]?'.porte-mur-g .porte-panneau{background-image:url(/img/zellige/zellige-'+g+'.webp)!important}':'')+(d!==m[1]?'.porte-mur-d .porte-panneau{background-image:url(/img/zellige/zellige-'+d+'.webp)!important}':'');if(c.textContent)document.head.appendChild(c);}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tifawin Temara · La maison Tifawin à Massira 1, Témara</title>
 <meta name="description" content="Boutique d’articles de maison à Massira 1, Témara. Paiement à la remise à Témara. Avance de 50 % via Wafacash / Cash Plus pour les autres villes, solde avant l’envoi.">
@@ -510,7 +511,8 @@ html.porte-js:not(.sans-porte) body:not(.porte-ok){overflow:hidden}
   .porte-lanterne{position:relative;width:46px;height:128px;flex:none}
   .porte-lanterne::before{content:"";position:absolute;left:50%;top:0;width:2px;height:30px;background:#D9B36A;transform:translateX(-50%)}
   .porte-lanterne::after{content:"";position:absolute;left:50%;top:30px;transform:translateX(-50%);width:40px;height:80px;background:linear-gradient(180deg,#8C5524 0 12%,#C98A3A 12% 88%,#8C5524 88%);clip-path:polygon(50% 0,100% 16%,88% 86%,100% 100%,0 100%,12% 86%,0 16%);box-shadow:0 0 40px rgba(255,214,130,.55)}
-  .porte-panneau{width:min(72%,260px);flex:1 1 auto;margin:1.4rem 0 8vh;border:3px solid #C99A4E;border-radius:140px 140px 10px 10px;background:repeating-linear-gradient(45deg,rgba(217,179,106,.35) 0 2px,transparent 2px 22px),repeating-linear-gradient(-45deg,rgba(217,179,106,.35) 0 2px,transparent 2px 22px),var(--tea);box-shadow:inset 0 0 0 8px rgba(31,95,76,.85),inset 0 0 0 11px #C99A4E}
+  .porte-mur-d .porte-panneau{background-image:url(/img/zellige/zellige-02-rosace-12.webp)}
+  .porte-panneau{width:min(72%,260px);flex:1 1 auto;margin:1.4rem 0 8vh;border:3px solid #C99A4E;border-radius:140px 140px 10px 10px;background:#EFE6D2 url(/img/zellige/zellige-01-khatam-8.webp) 50% 0/auto 110px repeat;box-shadow:inset 0 0 0 8px rgba(31,95,76,.85),inset 0 0 0 11px #C99A4E}
 }
 @media(min-width:700px) and (orientation:landscape){.porte-texte{padding-top:2.5rem}.porte-titre{font-size:clamp(1.7rem,4.4dvh,2.6rem);white-space:nowrap}.porte-ar{font-size:clamp(1.2rem,3dvh,1.6rem);margin:0}}
 @media (prefers-reduced-motion:reduce){.battant,.porte,.porte-texte{transition:none}}
