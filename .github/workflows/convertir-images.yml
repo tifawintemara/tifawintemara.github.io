@@ -25,7 +25,8 @@ jobs:
           while IFS= read -r -d '' f; do
             cible="${f#_b64/}"; cible="${cible%.b64}"
             if [[ "$cible" == *.tar ]]; then
-              base64 -d "$f" | tar -x -v -f - | while read -r x; do [ -f "$x" ] && git add "$x"; done
+              mapfile -t extraits < <(base64 -d "$f" | tar -x -v -f -)
+      for x in "${extraits[@]}"; do [ -f "$x" ] && git add -- "$x"; done
             else
               mkdir -p "$(dirname "$cible")"; base64 -d "$f" > "$cible"; git add "$cible"
             fi
