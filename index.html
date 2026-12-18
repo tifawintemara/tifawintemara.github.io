@@ -17,8 +17,8 @@
   html.dataset.lang=lang;
 })();
 </script>
-<script>(function(){var h=document.documentElement;h.classList.add("porte-js");try{var vue=localStorage.getItem("tifawin-porte-vue")==="1";var robot=/bot|crawl|spider|slurp|lighthouse|headless|pagespeed|preview/i.test(navigator.userAgent);if(vue||robot||location.hash||/[?&]porte=0/.test(location.search))h.classList.add("sans-porte");}catch(e){h.classList.add("sans-porte");}})();</script>
-<script>(function(){try{var h=document.documentElement;if(h.classList.contains("sans-porte"))return;if(!matchMedia("(min-width:920px)").matches)return;var K="tifawin-zellige-panneaux";var n=parseInt(localStorage.getItem(K)||"0",10)||0;localStorage.setItem(K,String((n+1)%8));var m=["01-khatam8","02-rosace12","03-rosace16","04-entrelacs","05-chevrons","06-hexagrammes","07-damier","08-octogones"];var a=((n%8)+8)%8,g=m[a],d=m[(a+1)%8];var W=matchMedia("(min-resolution:1.5dppx)").matches?560:400;function u(x,e){return "/img/zellige/zellige-"+x+"-"+W+"."+e}function s(x){return "background-image:url("+u(x,"webp")+")!important;background-image:image-set(url("+u(x,"avif")+") type('image/avif'),url("+u(x,"webp")+") type('image/webp'))!important"}var c=document.createElement("style");c.textContent=(g!==m[0]?".porte-mur-g .porte-panneau{"+s(g)+"}":"")+(d!==m[1]?".porte-mur-d .porte-panneau{"+s(d)+"}":"");if(c.textContent)document.head.appendChild(c);}catch(e){}})();</script>
+<script>(function(){var h=document.documentElement;h.classList.add("porte-js");try{var vue=localStorage.getItem("tifawin-porte-vue")==="1";var robot=/bot|crawl|spider|slurp|lighthouse|headless|pagespeed|preview/i.test(navigator.userAgent);var accueil=/[?&]accueil=1(?:&|$)/.test(location.search);if(accueil&&!robot){try{history.replaceState(null,"",location.pathname+location.search.replace(/([?&])accueil=1(&|$)/,function(m,a,b){return b?a:"";}).replace(/\?$/,"")+location.hash);}catch(e){}}else if(vue||robot||location.hash||/[?&]porte=0/.test(location.search))h.classList.add("sans-porte");}catch(e){h.classList.add("sans-porte");}})();</script>
+<script>window.tifawinZelligePanneaux=(function(){var choisir=function(){try{if(!matchMedia("(min-width:920px)").matches)return;var K="tifawin-zellige-panneaux";var n=parseInt(localStorage.getItem(K)||"0",10)||0;localStorage.setItem(K,String((n+1)%8));var m=["01-khatam8","02-rosace12","03-rosace16","04-entrelacs","05-chevrons","06-hexagrammes","07-damier","08-octogones"];var a=((n%8)+8)%8,g=m[a],d=m[(a+1)%8];var W=matchMedia("(min-resolution:1.5dppx)").matches?560:400;function u(x,e){return "/img/zellige/zellige-"+x+"-"+W+"."+e}function s(x){return "background-image:url("+u(x,"webp")+")!important;background-image:image-set(url("+u(x,"avif")+") type('image/avif'),url("+u(x,"webp")+") type('image/webp'))!important"}var c=document.createElement("style");c.textContent=(g!==m[0]?".porte-mur-g .porte-panneau{"+s(g)+"}":"")+(d!==m[1]?".porte-mur-d .porte-panneau{"+s(d)+"}":"");if(c.textContent)document.head.appendChild(c);}catch(e){}};if(!document.documentElement.classList.contains("sans-porte"))choisir();return choisir;})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tifawin Temara · La maison Tifawin à Massira 1, Témara</title>
 <meta name="description" content="Boutique d’articles de maison à Massira 1, Témara. Paiement à la remise à Témara. Avance de 50 % via Wafacash / Cash Plus pour les autres villes, solde avant l’envoi.">
@@ -484,6 +484,7 @@ body.panier-actif{padding-bottom:calc(var(--dock-h,6.5rem) + 1.2rem + env(safe-a
 html.porte-js:not(.sans-porte) .porte{position:fixed;inset:0;z-index:90;display:flex;align-items:stretch;justify-content:center;background:#4A2E1E;transition:opacity .8s ease,visibility .8s;overflow:hidden}
 html.porte-js:not(.sans-porte) body:not(.porte-ok){overflow:hidden}
 .porte.partie{opacity:0;visibility:hidden;pointer-events:none}
+.porte.porte-reset,.porte.porte-reset *{transition:none!important}
 .porte-cadre{position:relative;height:100dvh;width:min(100vw,calc(100dvh * .75));flex:0 0 auto;z-index:2;display:flex;align-items:center;justify-content:center;overflow:hidden;container-type:size;background:#2A1A12}
 .porte-scene{position:relative;flex:none;width:max(100cqw,calc(100cqh * .75));aspect-ratio:864/1152;overflow:hidden;perspective:1800px}
 .porte-dedans{position:absolute;left:25.5%;right:25.6%;top:24.8%;bottom:9%;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 70%,#F6E3B4 0%,#C99A55 30%,#5B3A6E 70%,#22103A 100%)}
@@ -1731,17 +1732,18 @@ const porte = document.getElementById("porte");
 const CLE_PORTE = "tifawin-porte-vue";
 const calme = matchMedia("(prefers-reduced-motion: reduce)");
 const entrerBtn = document.getElementById("porteEntrer");
+let minuteurOuverture = 0, minuteurFin = 0;
 function finirPorte() {
   if (!porte) return;
   porte.classList.add("partie");
   document.body.classList.add("porte-ok");
   try { localStorage.setItem(CLE_PORTE, "1"); } catch (e) {}
-  setTimeout(() => { html.classList.add("sans-porte"); porte.setAttribute("aria-hidden", "true"); porteModale(false); if (porte.contains(document.activeElement)) { const m = document.getElementById("haut"); if (m) { m.setAttribute("tabindex", "-1"); m.focus({ preventScroll: true }); } } }, calme.matches ? 0 : 800);
+  minuteurFin = setTimeout(() => { html.classList.add("sans-porte"); porte.setAttribute("aria-hidden", "true"); porteModale(false); if (porte.contains(document.activeElement)) { const m = document.getElementById("haut"); if (m) { m.setAttribute("tabindex", "-1"); m.focus({ preventScroll: true }); } } }, calme.matches ? 0 : 800);
 }
 function entrerPorte() {
   if (!porte || porte.classList.contains("ouverte")) return;
   porte.classList.add("ouverte");
-  setTimeout(finirPorte, calme.matches ? 150 : 2200);
+  minuteurOuverture = setTimeout(finirPorte, calme.matches ? 150 : 2200);
 }
 entrerBtn?.addEventListener("click", entrerPorte);
 document.getElementById("portePasser")?.addEventListener("click", () => { porte?.classList.add("ouverte"); finirPorte(); });
@@ -1762,6 +1764,36 @@ porte?.addEventListener("keydown", (e) => {
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && porte && !html.classList.contains("sans-porte")) { porte.classList.add("ouverte"); finirPorte(); } });
 if (porte && !html.classList.contains("sans-porte")) setTimeout(() => entrerBtn?.focus({ preventScroll: true }), 80);
 else porte?.setAttribute("aria-hidden", "true");
+// « Accueil » (logo Tifawin en haut du site) : la porte revient fermée, comme à la première visite.
+function porteCommePremiereFois() {
+  if (!porte) return;
+  clearTimeout(minuteurOuverture); clearTimeout(minuteurFin);
+  document.querySelectorAll("dialog[open]").forEach((d) => { try { d.close(); } catch (e) {} d.removeAttribute("open"); d.classList.remove("is-fallback-open"); });
+  // Si une piece (The, Cuisine, Rangement) etait ouverte, on revient a la page d'accueil du site sous la porte.
+  if (document.querySelector("section.scene:not([hidden])")) {
+    document.querySelectorAll("section.scene").forEach((sc) => { sc.hidden = true; });
+    document.querySelectorAll(".hero, .how, #pieces, .une, .ensembles, .livraison").forEach((el) => { el.hidden = false; });
+  }
+  try { if (location.hash) history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  porte.classList.add("porte-reset");
+  porte.classList.remove("ouverte", "partie");
+  porte.removeAttribute("aria-hidden");
+  document.body.classList.remove("porte-ok");
+  html.classList.add("porte-js");
+  html.classList.remove("sans-porte");
+  if (typeof window.tifawinZelligePanneaux === "function") window.tifawinZelligePanneaux();
+  void porte.offsetWidth;
+  requestAnimationFrame(() => requestAnimationFrame(() => porte.classList.remove("porte-reset")));
+  porteModale(true);
+  entrerBtn?.focus({ preventScroll: true });
+}
+document.addEventListener("click", (e) => {
+  const lien = e.target.closest("a.brand");
+  if (!lien || !porte || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  porteCommePremiereFois();
+});
 document.addEventListener("click", (e) => {
   if (!e.target.closest("[data-revoir-porte]") || !porte) return;
   porte.classList.remove("ouverte", "partie");

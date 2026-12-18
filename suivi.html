@@ -148,7 +148,7 @@ function applyStatic(){
   document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.getAttribute("data-i18n")); });
   document.title = t("titre_page");
   document.querySelectorAll("[data-set-lang]").forEach((b) => b.setAttribute("aria-pressed", b.getAttribute("data-set-lang") === lang() ? "true" : "false"));
-  document.querySelectorAll('a[href="/"]').forEach((a) => a.setAttribute("href", lang() === "dar" ? "/?lang=dar" : "/?lang=fr"));
+  document.querySelectorAll('a[href="/"]').forEach((a) => a.setAttribute("href", (lang() === "dar" ? "/?lang=dar" : "/?lang=fr") + (a.matches('[data-i18n-href="home"]') ? "&accueil=1" : "")));
   if (dernier) afficher(dernier);
 }
 function setLang(next){
