@@ -1,0 +1,17 @@
+name: Règle · liens WhatsApp mis à jour ensemble
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verifier:
+    name: regle-liens-whatsapp
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node outils/regles/liens-whatsapp.mjs
