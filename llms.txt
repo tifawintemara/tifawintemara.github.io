@@ -1,0 +1,32 @@
+# Tifawin Temara
+
+> Tifawin Temara (« La maison Tifawin ») est une boutique d’articles de maison et de cuisine située au 876, rue Tantan, Massira 1, Témara, Maroc. Commande et renseignements uniquement par WhatsApp au 06 41 17 80 38 (+212 6 41 17 80 38). Aucun paiement en ligne.
+
+## Boutique
+
+- Adresse : 876, rue Tantan, Massira 1, Témara, Maroc
+- Itinéraire : https://maps.app.goo.gl/xL4tgYLpPGDwKBeL8
+- WhatsApp : 06 41 17 80 38 (https://wa.me/212641178038)
+- Instagram : @tifawintemara (https://www.instagram.com/tifawintemara/)
+- Facebook : Tifawin Témara (https://www.facebook.com/806212702576789)
+- Horaires : pas encore saisis, ils se confirment sur WhatsApp.
+
+## Pièces de la vitrine
+
+- Thé à la marocaine : le plateau, les verres, la théière.
+- La cuisine : casseroles, poêle, ustensiles.
+- Le rangement : boîtes, bocaux, panier de frigo.
+
+## Commande, paiement et remise
+
+- Commande : choisir les articles sur la vitrine, puis envoyer le message sur WhatsApp. Rien ne part tout seul.
+- Retrait à Massira 1, Témara : minimum 150 DH TTC, paiement au comptoir, pas de frais de livraison.
+- Livraison, Témara comprise (tournée locale) et autres villes : minimum 300 DH d’articles, 100 % payé d’avance par Wafacash ou Cash Plus seulement, avec 50 DH de livraison payés d’avance (à payer = articles + 50 DH). Aucun paiement à la livraison. Rien ne part avant la vérification du paiement.
+- Un prix négocié, s’il y en a un, est fixé avec la boutique avant la commande. Aucune carte ni RIB. Prix en dirhams marocains (DH).
+
+## Liens
+
+- [Vitrine](https://tifawintemara.github.io/) : pièces, catalogue et panier WhatsApp
+- [Mentions](https://tifawintemara.github.io/mentions.html) : informations de la boutique
+- [Plan du site](https://tifawintemara.github.io/sitemap.xml)
+- [Version détaillée](https://tifawintemara.github.io/llms-full.txt)

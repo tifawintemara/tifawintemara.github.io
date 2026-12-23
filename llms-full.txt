@@ -1,0 +1,59 @@
+# Tifawin Temara · version détaillée
+
+> Boutique d’articles de maison et de cuisine à Massira 1, Témara, Maroc. Commande uniquement par WhatsApp, livraison payée 100 % d’avance par Wafacash ou Cash Plus (Témara comprise), retrait à Massira 1 payé au comptoir. Ce fichier reprend uniquement les informations publiées sur https://tifawintemara.github.io/ et https://tifawintemara.github.io/mentions.html.
+
+## Identité
+
+- Nom : Tifawin Temara
+- Autre nom : La maison Tifawin
+- Activité : boutique d’articles de maison et de cuisine
+- Site : https://tifawintemara.github.io/
+- Identifiants légaux (ICE, registre du commerce) : pas encore communiqués.
+
+## Localisation
+
+- Adresse : 876, rue Tantan, Massira 1, Témara, Maroc
+- Coordonnées GPS : 33.931708, -6.896021
+- Itinéraire : https://maps.app.goo.gl/xL4tgYLpPGDwKBeL8
+- Horaires d’ouverture : pas encore saisis, ils se confirment sur WhatsApp.
+
+## Contact
+
+- WhatsApp : 06 41 17 80 38, soit +212 6 41 17 80 38 (https://wa.me/212641178038)
+- Instagram : @tifawintemara (https://www.instagram.com/tifawintemara/)
+- Facebook : Tifawin Témara (https://www.facebook.com/806212702576789)
+
+## Pièces de la vitrine
+
+- Thé à la marocaine (https://tifawintemara.github.io/#scene-the) : le plateau, les verres, la théière.
+- La cuisine (https://tifawintemara.github.io/#scene-cuisine) : casseroles, poêle, ustensiles.
+- Le rangement (https://tifawintemara.github.io/#scene-rangement) : boîtes, bocaux, panier de frigo.
+
+Les grandes photos de pièce sont des images d’ambiance, pas des articles en vente. Les photos des articles ont été prises en boutique à Témara.
+
+## Commander
+
+1. Choisir les articles dans une pièce ou dans tout le catalogue.
+2. Envoyer le message sur WhatsApp : le message exact s’affiche avant l’envoi, rien ne part tout seul.
+3. Payer au comptoir pour un retrait à Massira 1, ou payer 100 % d’avance par Wafacash ou Cash Plus pour une livraison.
+
+Un prix peut être confirmé par message, notamment lorsqu’il est indiqué « prix sur demande ».
+
+## Remise et livraison
+
+- Retrait à Massira 1, Témara : minimum 150 DH TTC, paiement au comptoir, pas de frais de livraison.
+- Tournée locale à Témara : minimum 300 DH d’articles, 100 % payé d’avance par Wafacash ou Cash Plus, avec 50 DH de livraison payés d’avance. La zone exacte se confirme ensemble.
+- Autre ville : minimum 300 DH d’articles. 100 % payé d’avance par Wafacash ou Cash Plus seulement, avec 50 DH de livraison payés d’avance (à payer = articles + 50 DH). Aucun paiement à la livraison. Rien ne part avant la vérification du paiement.
+
+## Paiement
+
+- Aucun paiement en ligne sur le site.
+- Aucune carte ni RIB.
+- Un prix négocié, s’il y en a un, est fixé avec la boutique avant la commande.
+- Prix en dirhams marocains (DH).
+
+## Catalogue
+
+<!-- catalogue:debut -->
+Nouveaux articles bientôt disponibles.
+<!-- catalogue:fin -->
